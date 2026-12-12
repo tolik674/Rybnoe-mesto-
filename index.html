@@ -137,27 +137,31 @@ html.game-fallback .toast{z-index:60}
 @media(max-width:520px){.quick-gear{left:9px;bottom:calc(env(safe-area-inset-bottom) + 12px);flex-direction:column;gap:6px}.quick-gear button{width:52px;height:57px;border-radius:14px}.quick-gear svg{width:26px;height:26px}.quick-gear span{font-size:8px}}
 @media(max-width:360px){.quick-gear button{width:46px;height:53px}}
 
-/* Видимая экранная удочка и анимации — независимый слой, работает и без WebGL */
+/* Снасть: удочка внизу по центру, леска от вершинки к точке ловли */
 #fishingOverlay{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-#fishingRod{position:absolute;width:min(72vw,390px);height:auto;left:50%;bottom:8%;transform:translateX(-50%) rotate(-7deg);transform-origin:82% 88%;filter:drop-shadow(0 5px 5px #07130f99);transition:transform .25s ease}
-#fishingLine{position:absolute;left:50%;bottom:23%;width:34vw;height:28vh;opacity:.88;overflow:visible}
-#fishingFloat{position:absolute;left:72%;top:48%;width:10px;height:35px;border-radius:8px;background:linear-gradient(#d94a35 0 42%,#f5ead0 43% 100%);box-shadow:0 2px 5px #0009;opacity:0;transform:translate(-50%,-50%)}
-#fishingOverlay.casting #fishingRod{animation:rodCast .7s ease-out}
-#fishingOverlay.casting #fishingLine{animation:lineCast .7s ease-out}
+#fishingRod{position:absolute;width:min(82vw,410px);height:auto;left:50%;bottom:3.5%;transform:translateX(-50%) rotate(-4deg);transform-origin:83% 86%;filter:drop-shadow(0 5px 5px #07130f99)}
+#fishingLine{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#fishingFloat{position:absolute;left:73%;top:49%;width:9px;height:34px;border-radius:8px;background:linear-gradient(#d94a35 0 42%,#f5ead0 43%);box-shadow:0 2px 5px #0009;opacity:0;transform:translate(-50%,-50%)}
+#fishingHook{position:absolute;left:73.3%;top:53%;width:17px;height:24px;opacity:0;transform:translate(-50%,-10%)}
+#fishingOverlay.casting #fishingRod{animation:rodCast .72s ease-out}
+#fishingOverlay.casting #fishingLine{animation:lineCast .72s ease-out}
 #fishingOverlay.waiting #fishingFloat{opacity:1;animation:floatIdle 2s ease-in-out infinite}
-#fishingOverlay.biting #fishingRod{animation:rodBite .32s ease-in-out 3}
-#fishingOverlay.biting #fishingFloat{opacity:1;animation:floatBite .55s ease-in forwards}
-#fishingOverlay.pulling #fishingRod{animation:rodPull .5s ease-in-out infinite alternate}
-#fishingOverlay.pulling #fishingLine{animation:linePull .5s ease-in-out infinite alternate}
-@keyframes rodCast{0%{transform:translateX(-50%) rotate(-7deg)}35%{transform:translateX(-50%) rotate(13deg)}100%{transform:translateX(-50%) rotate(-7deg)}}
-@keyframes lineCast{0%{opacity:0;transform:scale(.2);transform-origin:0 0}100%{opacity:.9;transform:scale(1)}}
-@keyframes floatIdle{0%,100%{margin-top:0}50%{margin-top:5px}}
-@keyframes rodBite{0%,100%{transform:translateX(-50%) rotate(-7deg)}50%{transform:translateX(-50%) rotate(-19deg)}}
-@keyframes floatBite{0%{opacity:1;top:48%}100%{opacity:0;top:57%}}
-@keyframes rodPull{from{transform:translateX(-50%) rotate(-13deg)}to{transform:translateX(-50%) rotate(-24deg)}}
-@keyframes linePull{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
-@media(max-height:700px){#fishingRod{bottom:6%;width:min(68vw,330px)}#fishingLine{bottom:19%}}
-
+#fishingOverlay.waiting #fishingHook{opacity:1}
+#fishingOverlay.biting #fishingRod{animation:rodBite .3s ease-in-out 3}
+#fishingOverlay.biting #fishingFloat{opacity:1;animation:floatBite .5s ease-in forwards}
+#fishingOverlay.biting #fishingHook{opacity:1}
+#fishingOverlay.pulling #fishingRod{animation:rodPull .48s ease-in-out infinite alternate}
+#fishingOverlay.pulling #fishingLine{animation:linePull .48s ease-in-out infinite alternate}
+#fishingOverlay.pulling #fishingHook{opacity:1;transform:translate(-50%,-10%) rotate(-18deg)}
+@keyframes rodCast{0%{transform:translateX(-50%) rotate(-4deg)}32%{transform:translateX(-50%) rotate(12deg)}100%{transform:translateX(-50%) rotate(-4deg)}}
+@keyframes lineCast{0%{opacity:0}100%{opacity:1}}
+@keyframes floatIdle{0%,100%{margin-top:0}50%{margin-top:4px}}
+@keyframes rodBite{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(-16deg)}}
+@keyframes floatBite{0%{opacity:1;top:49%}100%{opacity:0;top:56%}}
+@keyframes rodPull{from{transform:translateX(-50%) rotate(-11deg)}to{transform:translateX(-50%) rotate(-20deg)}}
+@keyframes linePull{from{opacity:.8}to{opacity:1}}
+@media(max-width:520px){#fishingRod{width:86vw;bottom:4.5%}#fishingFloat{left:72%;top:48%}#fishingHook{left:72.3%;top:52%}}
+@media(max-height:700px){#fishingRod{width:min(76vw,360px);bottom:2.5%}}
 </style>
 </head>
 <body>
@@ -178,19 +182,12 @@ html.game-fallback .toast{z-index:60}
 </div>
 \n
 <div id="fishingOverlay" aria-hidden="true">
- <svg id="fishingRod" viewBox="0 0 420 150">
-  <defs><linearGradient id="rodCarbon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#101c20"/><stop offset=".45" stop-color="#536c68"/><stop offset=".7" stop-color="#182b2d"/><stop offset="1" stop-color="#a2b0a0"/></linearGradient><linearGradient id="rodCork"><stop stop-color="#795537"/><stop offset=".5" stop-color="#d0a879"/><stop offset="1" stop-color="#8d6541"/></linearGradient></defs>
-  <path d="M350 126 Q245 88 12 8" fill="none" stroke="#081516" stroke-width="11" stroke-linecap="round"/>
-  <path d="M350 126 Q245 88 12 8" fill="none" stroke="url(#rodCarbon)" stroke-width="7" stroke-linecap="round"/>
-  <path d="M351 126 L398 143" stroke="url(#rodCork)" stroke-width="17" stroke-linecap="round"/>
-  <path d="M335 119 L365 131" stroke="#b7c2b5" stroke-width="4" stroke-linecap="round"/>
-  <ellipse cx="318" cy="112" rx="17" ry="12" fill="#9da9a1" stroke="#263536" stroke-width="5"/>
-  <ellipse cx="318" cy="112" rx="7" ry="5" fill="#263536"/>
-  <path d="M316 112 Q302 96 310 89" fill="none" stroke="#c4c9bb" stroke-width="4" stroke-linecap="round"/>
-  <g fill="none" stroke="#d4d8c9" stroke-width="2"><path d="M55 22l-4 13 10 4"/><path d="M112 42l-5 13 10 4"/><path d="M177 64l-5 12 10 4"/><path d="M245 88l-5 10 10 4"/></g>
- </svg>
- <svg id="fishingLine" viewBox="0 0 150 220"><path d="M4 2 Q35 70 100 190" fill="none" stroke="#f4f0dc" stroke-width="1.7" opacity=".9"/></svg>
- <div id="fishingFloat"></div>
+<svg id="fishingRod" viewBox="0 0 420 150">
+<defs><linearGradient id="rodCarbon" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#101c20"/><stop offset=".45" stop-color="#536c68"/><stop offset=".7" stop-color="#182b2d"/><stop offset="1" stop-color="#a2b0a0"/></linearGradient><linearGradient id="rodCork"><stop stop-color="#795537"/><stop offset=".5" stop-color="#d0a879"/><stop offset="1" stop-color="#8d6541"/></linearGradient></defs>
+<path d="M350 126 Q245 88 12 8" fill="none" stroke="#081516" stroke-width="11" stroke-linecap="round"/><path d="M350 126 Q245 88 12 8" fill="none" stroke="url(#rodCarbon)" stroke-width="7" stroke-linecap="round"/><path d="M351 126 L398 143" stroke="url(#rodCork)" stroke-width="17" stroke-linecap="round"/><path d="M335 119 L365 131" stroke="#b7c2b5" stroke-width="4" stroke-linecap="round"/><ellipse cx="318" cy="112" rx="17" ry="12" fill="#9da9a1" stroke="#263536" stroke-width="5"/><ellipse cx="318" cy="112" rx="7" ry="5" fill="#263536"/><path d="M316 112 Q302 96 310 89" fill="none" stroke="#c4c9bb" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#d4d8c9" stroke-width="2"><path d="M55 22l-4 13 10 4"/><path d="M112 42l-5 13 10 4"/><path d="M177 64l-5 12 10 4"/><path d="M245 88l-5 10 10 4"/></g>
+</svg>
+<svg id="fishingLine" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M160 815 Q340 690 520 570 T730 490" fill="none" stroke="#f4f0dc" stroke-width="1.7" opacity=".95"/><path d="M730 490 Q738 515 733 535" fill="none" stroke="#f4f0dc" stroke-width="1.7"/></svg>
+<div id="fishingFloat"></div><svg id="fishingHook" viewBox="0 0 24 32"><path d="M12 2v17c0 9-12 9-12 1 0-3 2-5 5-6" fill="none" stroke="#d8d9cc" stroke-width="2.4" stroke-linecap="round"/><path d="M7 14l-3 1 2 3" fill="none" stroke="#d8d9cc" stroke-width="2"/></svg>
 </div>
 
 <div class="credit">Пейзаж: Deep Doshi / Unsplash</div>
@@ -509,16 +506,12 @@ window.__RYBNOE_STARTED=true;
 
 <script>
 (function(){
- const overlay=document.getElementById('fishingOverlay'),button=document.getElementById('action');
- if(!overlay||!button)return;
- let visualState='ready',biteTimer=null;
- function mode(s){visualState=s;overlay.className=s;}
- button.addEventListener('click',function(){
-  if(visualState==='ready'||visualState==='caught'){
-   clearTimeout(biteTimer);mode('casting');
-   setTimeout(()=>{if(visualState!=='casting')return;mode('waiting');biteTimer=setTimeout(()=>{if(visualState==='waiting')mode('biting')},2600+Math.random()*2200)},700);
-  }else if(visualState==='biting'){mode('pulling')}
-  else if(visualState==='pulling'){mode('pulling')}
+ const o=document.getElementById('fishingOverlay'),b=document.getElementById('action');if(!o||!b)return;
+ let state='ready',timer;
+ const mode=s=>{state=s;o.className=s};
+ document.addEventListener('click',e=>{if(e.target!==b&&!b.contains(e.target))return;const t=b.textContent.trim();
+ if(t.includes('Забросить')){clearTimeout(timer);mode('casting');setTimeout(()=>{if(state!=='casting')return;mode('waiting');timer=setTimeout(()=>{if(state==='waiting')mode('biting')},4200+Math.random()*3800)},720)}
+ else if(t.includes('Подсечь')||t.includes('Тянуть')){clearTimeout(timer);mode('pulling')}
  },true);
  document.getElementById('catchModal')?.addEventListener('click',()=>mode('caught'));
 })();
