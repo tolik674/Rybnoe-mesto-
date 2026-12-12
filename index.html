@@ -140,10 +140,10 @@ html.game-fallback .toast{z-index:60}
 
 /* Снасть: удочка внизу по центру, леска от вершинки к точке ловли */
 #fishingOverlay{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-#fishingRod{position:absolute;width:min(27vw,108px);height:auto;left:50%;bottom:1.5%;transform:translateX(-50%) rotate(0deg);transform-origin:50% 92%;filter:drop-shadow(0 5px 5px #06110fc9) drop-shadow(0 0 2px #d5d9c866)}
+#fishingRod{position:absolute;width:min(18vw,72px);height:auto;left:50%;bottom:1.5%;transform:translateX(-50%) rotate(0deg);transform-origin:50% 92%;filter:drop-shadow(0 5px 5px #06110fc9) drop-shadow(0 0 2px #d5d9c866)}
 #fishingLine{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#fishingFloat{position:absolute;left:73%;top:49%;width:9px;height:34px;border-radius:8px;background:linear-gradient(#d94a35 0 42%,#f5ead0 43%);box-shadow:0 2px 5px #0009;opacity:0;transform:translate(-50%,-50%)}
-#fishingHook{position:absolute;left:73.3%;top:53%;width:17px;height:24px;opacity:0;transform:translate(-50%,-10%)}
+#fishingFloat{position:absolute;left:58%;top:79%;width:9px;height:34px;border-radius:8px;background:linear-gradient(#d94a35 0 42%,#f5ead0 43%);box-shadow:0 2px 5px #0009;opacity:0;transform:translate(-50%,-50%)}
+#fishingHook{position:absolute;left:58.3%;top:83%;width:17px;height:24px;opacity:0;transform:translate(-50%,-10%)}
 #fishingOverlay.casting #fishingRod{animation:rodCast .72s ease-out}
 #fishingOverlay.casting #fishingLine{animation:lineCast .72s ease-out}
 #fishingOverlay.waiting #fishingFloat{opacity:1;animation:floatIdle 2s ease-in-out infinite}
@@ -164,8 +164,8 @@ html.game-fallback .toast{z-index:60}
 @keyframes floatBite{0%{opacity:1;top:49%}100%{opacity:0;top:56%}}
 @keyframes rodPull{from{transform:translateX(-50%) rotate(-7deg)}to{transform:translateX(-50%) rotate(-15deg)}}
 @keyframes linePull{from{opacity:.8}to{opacity:1}}
-@media(max-width:520px){#fishingRod{width:min(28vw,108px);bottom:1.5%}#fishingFloat{left:72%;top:48%}#fishingHook{left:72.3%;top:52%}}
-@media(max-height:700px){#fishingRod{width:min(26vw,102px);bottom:1%}}
+@media(max-width:520px){#fishingRod{width:min(18vw,72px);bottom:1.5%}#fishingFloat{left:58%;top:79%}#fishingHook{left:58.3%;top:83%}}
+@media(max-height:700px){#fishingRod{width:min(17vw,68px);bottom:1%}}
 </style>
 </head>
 <body>
@@ -196,7 +196,7 @@ html.game-fallback .toast{z-index:60}
  <path d="M351 126L398 143" stroke="#39291f" stroke-width="20" stroke-linecap="round" opacity=".55"/><path d="M351 126L398 143" stroke="url(#rodCork)" stroke-width="15" stroke-linecap="round"/>
  <g fill="none" stroke="#ead0a7" stroke-width="1.1" opacity=".8"><path d="M362 132l-3 7m8-5-3 7m8-4-3 7m8-4-3 7m8-4-3 7"/></g><path d="M367 132l23 9" stroke="#f0d8b0" stroke-width="1.5" opacity=".65"/>
 </g></svg>
-<svg id="fishingLine" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M500 745 Q575 650 650 560 T730 490" fill="none" stroke="#f4f0dc" stroke-width="1.7" opacity=".95"/><path d="M730 490 Q738 515 733 535" fill="none" stroke="#f4f0dc" stroke-width="1.7"/></svg>
+<svg id="fishingLine" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M500 860 Q540 825 580 790" fill="none" stroke="#f4f0dc" stroke-width="1.7" opacity=".95"/><path d="M580 790 Q586 800 583 810" fill="none" stroke="#f4f0dc" stroke-width="1.7"/></svg>
 <div id="fishingFloat"></div><svg id="fishingHook" viewBox="0 0 24 32"><path d="M12 2v17c0 9-12 9-12 1 0-3 2-5 5-6" fill="none" stroke="#d8d9cc" stroke-width="2.4" stroke-linecap="round"/><path d="M7 14l-3 1 2 3" fill="none" stroke="#d8d9cc" stroke-width="2"/></svg>
 </div>
 
@@ -237,7 +237,7 @@ const handleKnob=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.14,12),rub
 reel.position.set(.13,.72,.2);rod.add(reel);
 const guideParts=[];
 for(let i=1;i<=8;i++){const u=i/9;const guide=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(.035*(1-u*.55),.009,8,18),metal);ring.rotation.x=Math.PI/2;guide.add(ring);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.006,.009,.11,7),darkMetal);foot.position.y=-.055;guide.add(foot);rod.add(guide);guideParts.push({guide,u})}
-rod.position.set(0,-.5,5.35);rod.rotation.set(-.08,-.06,-.14);scene.add(rod);
+rod.position.set(0,-.5,5.35);rod.scale.setScalar(.78);rod.rotation.set(-.08,-.06,-.14);scene.add(rod);
 function rodPoint(u,bend=0){return new THREE.Vector3(Math.sin(u*.18)*.10+bend*u*u, .18+u*rodLength, .08-u*1.45)}
 function placeCylinder(mesh,a,b){const d=new THREE.Vector3().subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());mesh.scale.set(1,d.length(),1)}
 function updateRod(bend=0){const pts=[];for(let i=0;i<=10;i++)pts.push(rodPoint(i/10,bend));for(let i=0;i<10;i++)placeCylinder(rodSegments[i],pts[i],pts[i+1]);guideParts.forEach(({guide,u})=>{const p=rodPoint(u,bend);guide.position.copy(p);guide.rotation.z=-bend*u*.35})}
@@ -258,7 +258,7 @@ let castFrom=new THREE.Vector3(),castTo=new THREE.Vector3(1,.24,-11);
 const ripples=[]; // Decorative surface rings removed.
 let biteKind='real',state='ready',biteTimer=null,biteWindowTimer=null,biteStarted=0,pullStart=0,pullProgress=0,pullPosition=.9,pullHeld=false,castStart=0,fishNames=['Карась','Плотва','Окунь','Лещ'];const action=document.querySelector('#action'),hint=document.querySelector('#hint'),toast=document.querySelector('#toast'),gauge=document.querySelector('#gauge'),marker=document.querySelector('#marker');
 function setState(s){state=s;const overlay=document.querySelector('#fishingOverlay');if(overlay)overlay.className=s==='bite'?'biting':s==='pull'?'pulling':s==='strike'?'striking':s;gauge.classList.toggle('show',s==='pull');if(s==='bite'){clearTimeout(biteWindowTimer);biteWindowTimer=setTimeout(()=>{if(state==='bite'){player.stats.misses++;document.querySelector('#catchArt').textContent='〰️';document.querySelector('#catchTitle').textContent='Не успели подсечь!';document.querySelector('#catchText').textContent='Рыба выплюнула наживку. Следите за поплавком и нажимайте вовремя.';toast.classList.add('show');setState('caught');saveGame()}},2600)}if(s==='strike'){action.textContent='Подсечка…';hint.textContent='Резкое движение удочкой — фиксируем рыбу на крючке!';clearTimeout(biteWindowTimer)}if(s==='pull'){clearTimeout(biteWindowTimer);pullProgress=0;pullPosition=.9;pullHeld=false;pullStart=performance.now()}if(s==='ready'){action.textContent='Забросить удочку';hint.textContent='Тихое утро на берегу. Забросьте удочку.'}if(s==='casting'){action.textContent='Заброс…';hint.textContent='Леска летит к выбранной точке.'}if(s==='waiting'){action.textContent='Ждём поклёвку…';hint.textContent='Следите за поплавком — вода почти неподвижна.'}if(s==='bite'){biteStarted=performance.now();action.textContent='Тянуть';hint.textContent='Поклёвка! Нажмите и удерживайте «Тянуть», чтобы подтянуть рыбу.'}if(s==='pull'){action.textContent='Тянуть';hint.textContent='Нажимайте «Тянуть» короткими движениями, чтобы подтянуть рыбу к берегу.';pullStart=performance.now()}if(s==='caught'){action.textContent='Забросить снова';hint.textContent='Улов в садке. Можно продолжать рыбалку.'}}
-function cast(){clearTimeout(biteTimer);clearTimeout(biteWindowTimer);toast.classList.remove('show');const baitCount=player.inventory[player.equipped.bait]||0;if(baitCount<=0){hint.textContent='Наживка закончилась. Откройте магазин и пополните запас.';openPanel('shop');return}player.inventory[player.equipped.bait]=baitCount-1;saveGame();float.visible=true;splashRing.visible=true;splashRing.scale.setScalar(.1);castFrom=tipWorld();castTo.set(1,.24,-11);float.position.copy(castFrom);castStart=performance.now();setState('casting');player.stats.casts++;saveGame();biteTimer=setTimeout(()=>{if(state==='waiting'){player.stats.bites++;biteKind=Math.random()<.12?'false':'real';setState('bite');if(biteKind==='false')hint.textContent='Лёгкое движение поплавка… возможно, это ложная поклёвка.'}},4200+Math.random()*10500)}
+function cast(){clearTimeout(biteTimer);clearTimeout(biteWindowTimer);toast.classList.remove('show');const baitCount=player.inventory[player.equipped.bait]||0;if(baitCount<=0){hint.textContent='Наживка закончилась. Откройте магазин и пополните запас.';openPanel('shop');return}player.inventory[player.equipped.bait]=baitCount-1;saveGame();float.visible=true;splashRing.visible=true;splashRing.scale.setScalar(.1);castFrom=tipWorld();castTo.copy(castFrom).lerp(new THREE.Vector3(1,.24,-11),1/3);float.position.copy(castFrom);castStart=performance.now();setState('casting');player.stats.casts++;saveGame();biteTimer=setTimeout(()=>{if(state==='waiting'){player.stats.bites++;biteKind=Math.random()<.12?'false':'real';setState('bite');if(biteKind==='false')hint.textContent='Лёгкое движение поплавка… возможно, это ложная поклёвка.'}},4200+Math.random()*10500)}
 action.addEventListener('click',()=>{if(state==='ready'||state==='caught')cast();else if(state==='waiting'){hint.textContent='Пока поклёвки нет. Немного терпения.'}else if(state==='bite'){if(biteKind==='false'){player.stats.misses++;document.querySelector('#catchArt').textContent='〰️';document.querySelector('#catchTitle').textContent='Пустая поклёвка';document.querySelector('#catchText').textContent='Рыба лишь тронула наживку. Попробуйте ещё раз.';toast.classList.add('show');setState('caught');saveGame()}else{setState('pull')}}});
 action.addEventListener('pointerdown',e=>{if(state==='bite'&&biteKind==='real'){e.preventDefault();setState('pull');pullHeld=true}else if(state==='pull'){pullHeld=true}},{passive:false});
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>action.addEventListener(ev,()=>{pullHeld=false}));document.addEventListener('pointerup',()=>{pullHeld=false}); 
