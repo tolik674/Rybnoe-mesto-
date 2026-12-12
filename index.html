@@ -111,8 +111,9 @@ html,body{min-height:100%;height:100%;height:100dvh}
 @media(max-width:520px){.item-card{gap:9px;padding:10px}.item-art{width:56px;height:56px;flex-basis:56px;font-size:28px}.item-card button{padding:8px 10px;font-size:11px}}
 
 
-.item-art{overflow:hidden;position:relative}
-.item-art svg{width:88%;height:88%;display:block;filter:drop-shadow(0 3px 3px #17251e66)}
+.item-art{overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(circle at 35% 22%,#f0dfb9 0%,#8da58c 38%,#315448 100%);box-shadow:inset 0 1px 9px #fff5,inset 0 -8px 16px #142c2688,0 3px 9px #0004}
+.item-art:before{content:"";position:absolute;inset:5px;border:1px solid #f8e9c47a;border-radius:12px;box-shadow:inset 0 0 12px #f9eac833;pointer-events:none;z-index:2}
+.item-art svg{width:94%;height:94%;display:block;filter:drop-shadow(0 4px 3px #17251e99);position:relative;z-index:1}
 .gear-summary{padding:12px 14px;margin-bottom:3px;border-radius:15px;background:linear-gradient(120deg,#d9c08a20,#ffffff08);border:1px solid #e8d5a544;color:#e8e0ca;font-size:12px;line-height:1.5}
 .gear-summary b{color:#f4d99f}
 .bag-summary{margin-bottom:2px}.bag-cats{margin:0 0 3px}.bag-item .item-art{background:radial-gradient(circle at 30% 22%,#e5d4a9,#78927a 52%,#294b40 100%)}.bag-item button{margin-left:auto}.item-card .slot-label{display:block;color:#d8bd83;text-transform:uppercase;font-size:9px;letter-spacing:1.1px;margin-bottom:3px}
@@ -129,13 +130,13 @@ html.game-fallback .panel{pointer-events:auto;max-height:88dvh;overflow:auto}
 html.game-fallback .toast{z-index:60}
 
 /* Быстрый доступ к основным рыболовным снастям внизу слева */
-.quick-gear{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+.quick-gear{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 94px);left:auto;z-index:6;display:flex;flex-direction:column;gap:7px;pointer-events:auto;align-items:flex-end}
 .quick-gear button{width:58px;height:62px;border:1px solid #e8d5a58a;border-radius:16px;background:linear-gradient(155deg,rgba(42,72,59,.94),rgba(12,34,29,.94));color:#f7e7c2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 18px #0008,inset 0 1px #ffffff25;backdrop-filter:blur(10px);touch-action:manipulation}
 .quick-gear button:active{transform:translateY(2px);background:linear-gradient(155deg,#6a805d,#294b3e)}
 .quick-gear svg{width:29px;height:29px;fill:none;stroke:#efd9a8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .quick-gear span{font-size:9px;font-weight:750;letter-spacing:.2px;color:#f3e8ce}
-@media(max-width:520px){.quick-gear{left:9px;bottom:calc(env(safe-area-inset-bottom) + 12px);flex-direction:column;gap:6px}.quick-gear button{width:52px;height:57px;border-radius:14px}.quick-gear svg{width:26px;height:26px}.quick-gear span{font-size:8px}}
-@media(max-width:360px){.quick-gear button{width:46px;height:53px}}
+@media(max-width:520px){.quick-gear{right:10px;bottom:calc(env(safe-area-inset-bottom) + 91px);left:auto;flex-direction:column;gap:6px}.quick-gear button{width:48px;height:52px;border-radius:14px}.quick-gear svg{width:25px;height:25px}.quick-gear span{font-size:8px}.bottom{right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(250px,70vw)}.gauge{left:auto;right:10px;bottom:calc(env(safe-area-inset-bottom) + 77px);transform:none;width:min(230px,65vw)}}
+@media(max-width:360px){.quick-gear button{width:44px;height:49px}.quick-gear{right:8px;bottom:calc(env(safe-area-inset-bottom) + 86px)}.gauge{right:8px;width:62vw}}
 
 /* Снасть: удочка внизу по центру, леска от вершинки к точке ловли */
 #fishingOverlay{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
@@ -391,6 +392,10 @@ function fishCard(f,known){const art=known?f[8]:'?';return '<div class="item-car
 function tackleArt(type,name=''){
  const t=String(type||'').toLowerCase(),n=String(name||'').toLowerCase();
  let body='';
+ let hash=0;for(let i=0;i<n.length;i++)hash=(hash*31+n.charCodeAt(i))>>>0;
+ const accents=['#d8bd83','#b7d3c2','#d7a17d','#d5d9e0','#e2c56e'];
+ const accent=accents[hash%accents.length],dark=['#243b34','#34444b','#49372e','#263c4a'][hash%4];
+ const detail='<path d="M18 18Q50 2 82 18" fill="none" stroke="'+accent+'" stroke-width="1.8" opacity=".85"/><circle cx="77" cy="23" r="3" fill="'+accent+'"/>';
  if(t==='rod'||t==='sea'||n.includes('удоч')||n.includes('спиннинг')) body='<path d="M20 78L81 12" stroke="#d8c39a" stroke-width="5" stroke-linecap="round"/><path d="M20 78L34 64" stroke="#754d32" stroke-width="8" stroke-linecap="round"/><path d="M81 12l4-5" stroke="#e9e1c9" stroke-width="2"/><path d="M39 58l4-4m8-8 4-4m8-8 4-4m8-8 4-4" stroke="#a9c8b4" stroke-width="2"/><path d="M40 57q-7-8-1-12m15-7q-7-8-1-12m15-7q-7-8-1-12" fill="none" stroke="#d8bd83" stroke-width="2"/>';
  else if(t==='reel') body='<circle cx="50" cy="48" r="25" fill="#71877a" stroke="#d8c39a" stroke-width="5"/><circle cx="50" cy="48" r="13" fill="#263d35" stroke="#d8bd83" stroke-width="4"/><path d="M68 60l12 13-6 5-13-12" fill="none" stroke="#e0d1ad" stroke-width="5" stroke-linecap="round"/><path d="M50 23v50" stroke="#d6c49c" stroke-width="2"/>';
  else if(t==='line') body='<circle cx="50" cy="48" r="27" fill="none" stroke="#d8bd83" stroke-width="7"/><circle cx="50" cy="48" r="17" fill="none" stroke="#9fc6b1" stroke-width="4"/><path d="M72 55q13 5 11 17" fill="none" stroke="#f0e7ca" stroke-width="2"/>';
@@ -401,7 +406,11 @@ function tackleArt(type,name=''){
  else if(t==='net') body='<path d="M50 17v59" stroke="#d8bd83" stroke-width="7" stroke-linecap="round"/><path d="M50 18q-33-18-35 13 0 24 35 24 35 0 35-24-2-31-35-13z" fill="#9db5a0" fill-opacity=".4" stroke="#e6d5ad" stroke-width="4"/><path d="M25 20l50 29M75 20L25 49M50 4v51" stroke="#d8d0b5" stroke-width="1.5"/>';
  else if(t==='lure') body='<path d="M19 48q15-24 34 0t34 0" fill="none" stroke="#e3c987" stroke-width="8" stroke-linecap="round"/><path d="M20 48l-8-9m8 9-8 9m67-9 10-10m-10 10 10 10" stroke="#e9e0ca" stroke-width="3"/><circle cx="51" cy="48" r="5" fill="#b8d1c2"/>';
  else body='<path d="M24 70l26-48 26 48z" fill="#9eb5a2" stroke="#e3d0a2" stroke-width="3"/><path d="M34 55h32" stroke="#e3d0a2" stroke-width="3"/>';
- return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4bd"/><stop offset="1" stop-color="#8d9e8b"/></linearGradient></defs>'+body+'</svg>';
+ if(t==='rod'||t==='sea'||n.includes('удоч')||n.includes('спиннинг')){const wraps='<path d="M28 68L74 22" stroke="'+accent+'" stroke-width="1.8"/><path d="M36 60l5 4m8-13 5 4m8-13 5 4" stroke="#f2e5c7" stroke-width="2.4"/>';body=body.replace('stroke="#d8c39a"','stroke="'+accent+'"').replace('stroke="#754d32"','stroke="'+dark+'"')+wraps+(hash%2?'<circle cx="30" cy="68" r="5" fill="'+dark+'" stroke="'+accent+'" stroke-width="2"/>':'<path d="M19 78l12-12" stroke="'+accent+'" stroke-width="3"/>');}
+ if(t==='reel')body=body.replace('fill="#71877a"','fill="'+dark+'"').replace('stroke="#d8c39a"','stroke="'+accent+'"');
+ if(t==='hook')body=body.replace('stroke="#e5dfc9"','stroke="'+accent+'"');
+ if(t==='float')body=body.replace('fill="#d64e3d"','fill="'+(hash%2?'#d65a43':'#e4b84f')+'"');
+ return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4bd"/><stop offset="1" stop-color="#8d9e8b"/></linearGradient><linearGradient id="itemFinish" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+accent+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="url(#itemFinish)" opacity=".12"/>'+body+detail+'</svg>';
 }
 
 function renderPanel(){
