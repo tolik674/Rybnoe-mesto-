@@ -284,7 +284,16 @@ html.game-fallback .toast{z-index:60}
 
 /* 2.5D scene and fishing canvas */
 #fishingCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;display:block;pointer-events:none}
-.hud,.quick-gear{z-index:5!important}#fishingOverlay{display:none!important}#scene{background:#183b3b!important}
+#fishingOverlay{display:block!important;position:fixed!important;inset:0;z-index:4!important;pointer-events:none;overflow:hidden}
+#fishingRod{display:block!important;width:min(22vw,92px)!important;max-height:88vh;left:50%!important;bottom:0.5%!important;transform:translateX(-50%);transform-origin:50% 92%;filter:drop-shadow(0 6px 7px #06110fdd)!important;will-change:transform}
+#fishingLine{display:block!important;opacity:1}
+#fishingFloat{z-index:4!important}
+#fishingHook{z-index:4!important}
+.hud,.quick-gear{z-index:6!important}#scene{background:#183b3b!important}
+#fishingOverlay.casting #fishingRod{animation:rodCast .82s cubic-bezier(.2,.75,.2,1) both}
+#fishingOverlay.pulling #fishingRod{animation:rodPull .42s ease-in-out infinite alternate}
+@keyframes rodCast{0%{transform:translateX(-50%) rotate(0deg)}20%{transform:translateX(-50%) rotate(19deg)}48%{transform:translateX(-50%) rotate(-12deg)}76%{transform:translateX(-50%) rotate(4deg)}100%{transform:translateX(-50%) rotate(0deg)}}
+@keyframes rodPull{from{transform:translateX(-50%) rotate(-5deg) skewX(-1deg)}to{transform:translateX(-50%) rotate(-13deg) skewX(1deg)}}
 @media(orientation:landscape){.hud{padding-left:calc(env(safe-area-inset-left) + 14px);padding-right:calc(env(safe-area-inset-right) + 14px)}}
 
 /* Unified bronze-and-wood 2.5D equipment icons */
@@ -750,21 +759,10 @@ if(player.location==='Камышевое озеро'){
  x.save();x.translate(w*.22,h*.755);x.rotate(-.035);let plank=x.createLinearGradient(0,0,0,h*.035);plank.addColorStop(0,'#c49a68');plank.addColorStop(.35,'#8c6240');plank.addColorStop(1,'#493522');x.fillStyle=plank;x.fillRect(-w*.11,0,w*.29,h*.027);x.fillStyle='#67472e';x.fillRect(-w*.09,h*.027,w*.018,h*.075);x.fillRect(w*.14,h*.027,w*.018,h*.075);x.strokeStyle='#d8b27d';x.lineWidth=2;x.beginPath();x.moveTo(-w*.10,-h*.025);x.lineTo(w*.17,-h*.025);x.moveTo(-w*.10,-h*.025);x.lineTo(-w*.10,h*.008);x.moveTo(w*.17,-h*.025);x.lineTo(w*.17,h*.008);x.stroke();for(let k=0;k<9;k++){x.strokeStyle='rgba(55,35,22,.35)';x.beginPath();x.moveTo(-w*.1+k*w*.034,2);x.lineTo(-w*.1+k*w*.034,h*.023);x.stroke()}x.restore();
 }
 return hz}
-function drawRod(t,s){let force=s==='pull'?.95:s==='bite'?.7:s==='cast'?.25:.1,sw=s==='cast'?Math.sin(clamp((t*1000-castAt)/900,0,1)*Math.PI):0;
-let p0={x:w*.93,y:h*1.03},p1={x:w*(.86-force*.13)-sw*w*.06,y:h*(.7+force*.13)},p2={x:w*.69-sw*w*.09,y:h*(.25+force*.13)};
-function pt(u){let v=1-u;return{x:v*v*p0.x+2*v*u*p1.x+u*u*p2.x,y:v*v*p0.y+2*v*u*p1.y+u*u*p2.y}}
-let gr=x.createLinearGradient(p0.x,p0.y,p2.x,p2.y);[['#171e1b',0],['#c49a68',.22],['#52665a',.4],['#172a27',.75],['#ded3a9',1]].forEach(a=>gr.addColorStop(a[1],a[0]));
-x.lineCap='round';x.beginPath();for(let i=0;i<=48;i++){let q=pt(i/48);i?x.lineTo(q.x,q.y):x.moveTo(q.x,q.y)}x.strokeStyle='#08151399';x.lineWidth=Math.max(7,w*.009);x.stroke();x.strokeStyle=gr;x.lineWidth=Math.max(3,w*.0045);x.stroke();
-for(let i=2;i<=11;i++){let q=pt(i/12);x.beginPath();x.ellipse(q.x,q.y,3.5-i*.2,5-i*.25,-.35,0,7);x.fillStyle='#c4b18a';x.fill();x.strokeStyle='#293a32';x.lineWidth=1;x.stroke()}
-let a=pt(.07),b=pt(.29);x.strokeStyle='#533821';x.lineWidth=20;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();x.strokeStyle='#c09262';x.lineWidth=14;x.stroke();
-for(let i=0;i<9;i++){let q=pt(.09+i*.022);x.strokeStyle='#704d32';x.lineWidth=1;x.beginPath();x.moveTo(q.x-5,q.y-2);x.lineTo(q.x+5,q.y+2);x.stroke()}
-let r=pt(.36);x.save();x.translate(r.x,r.y);x.rotate(-.4);let rg=x.createRadialGradient(-4,-5,2,0,0,18);rg.addColorStop(0,'#e8dfc4');rg.addColorStop(.4,'#82958a');rg.addColorStop(1,'#142521');x.fillStyle=rg;x.beginPath();x.ellipse(0,0,14,18,0,0,7);x.fill();x.strokeStyle='#d4bb8d';x.lineWidth=2;x.stroke();x.fillStyle='#b99662';x.beginPath();x.arc(0,0,5,0,7);x.fill();x.strokeStyle='#d8c59d';x.lineWidth=3;x.beginPath();x.moveTo(10,2);x.lineTo(22,9);x.stroke();x.fillStyle='#573b27';x.beginPath();x.arc(23,10,4,0,7);x.fill();x.restore();return p2}
+function drawRod(t,s){return{x:w*.5,y:h*.28}}
 function float(x0,y0,t,bite){x.save();x.translate(x0,y0+Math.sin(t*2.2)*2+(bite?8+Math.sin(t*25)*4:0));x.fillStyle='#102a2890';x.beginPath();x.ellipse(0,8,10,3,0,0,7);x.fill();x.strokeStyle='#e8e3d2';x.lineWidth=1.2;x.beginPath();x.moveTo(0,-17);x.lineTo(0,-7);x.stroke();let g=x.createLinearGradient(-4,-14,4,6);g.addColorStop(0,'#fa6550');g.addColorStop(.48,'#b52c25');g.addColorStop(.52,'#fff1d5');g.addColorStop(1,'#c5b38e');x.fillStyle=g;x.beginPath();x.moveTo(0,-14);x.quadraticCurveTo(5,-7,3,3);x.quadraticCurveTo(0,8,-3,3);x.quadraticCurveTo(-5,-7,0,-14);x.fill();x.strokeStyle='#fff2d2';x.stroke();x.restore()}
 function ring(px,py,a){let rr=a*34;x.strokeStyle='rgba(226,240,223,'+clamp(.5-a*.2,0,.5)+')';x.lineWidth=1.2;x.beginPath();x.ellipse(px,py,rr,rr*.28,0,0,7);x.stroke()}
-function frame(now){let t=now/1000,dt=Math.min((now-last)/1000,.04);last=now;let s=mode();if(s!==prev){if(s==='cast'){castAt=now}if(s==='wait'||s==='bite')rings.push({x:w*.60,y:h*.59,a:0});prev=s}
-let hz=scene(t),tip=drawRod(t,s),tx=w*.60,ty=hz+h*.035;if(s==='cast'){let p=clamp((now-castAt)/900,0,1),e=p*p*(3-2*p);fx=tip.x+(tx-tip.x)*e;fy=tip.y+(ty-tip.y)*e-Math.sin(p*Math.PI)*h*.2}else{fx=tx+Math.sin(t*1.6)*3;fy=ty+Math.sin(t*2)*2}
-if(s!=='idle'&&s!=='caught'){let sag=s==='wait'?h*.045:s==='pull'?h*.002:h*.012;x.beginPath();x.moveTo(tip.x,tip.y);x.quadraticCurveTo((tip.x+fx)/2,(tip.y+fy)/2+sag,fx,fy-8);x.strokeStyle='rgba(239,244,223,.92)';x.lineWidth=1.2;x.stroke();x.strokeStyle='#182e29';x.lineWidth=.45;x.stroke();float(fx,fy,t,s==='bite')}
-if((s==='wait'||s==='bite'||s==='pull')&&now-lastRipple>760){rings.push({x:fx,y:fy+5,a:0});lastRipple=now}for(let i=rings.length-1;i>=0;i--){rings[i].a+=dt;if(rings[i].a>2.2)rings.splice(i,1);else ring(rings[i].x,rings[i].y,rings[i].a)}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function frame(now){let t=now/1000,dt=Math.min((now-last)/1000,.04);last=now;let s=mode();if(s!==prev){if(s==='cast')castAt=now;if(s==='wait'||s==='bite')rings.push({x:w*.60,y:h*.59,a:0});prev=s}scene(t);if((s==='wait'||s==='bite'||s==='pull')&&now-lastRipple>620){rings.push({x:w*.60+Math.sin(t)*3,y:h*.59,a:0});lastRipple=now}for(let i=rings.length-1;i>=0;i--){rings[i].a+=dt;if(rings[i].a>2.2)rings.splice(i,1);else ring(rings[i].x,rings[i].y,rings[i].a)}requestAnimationFrame(frame)}
 })();
 </script></body></html>
 <!-- redeploy refresh: 2026-12-13 -->
