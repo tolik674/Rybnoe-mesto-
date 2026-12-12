@@ -11,7 +11,7 @@
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.brand,.level,.menu-btn{background:#10231fce;border:1px solid #d6b77a66;border-radius:13px;padding:9px 12px;backdrop-filter:blur(8px);box-shadow:0 4px 18px #0002}.brand b{display:block;font-size:15px;letter-spacing:.7px}.brand small,.level small{color:#c8c5ad;font-size:11px}.level{text-align:right;font-size:13px}.menu-btn{pointer-events:auto;color:#f5e7c6;font-size:19px;min-width:42px;min-height:42px}
 .bottom{display:flex;flex-direction:column;align-items:center;gap:10px}.hint{background:#10231fce;border:1px solid #d6b77a66;border-radius:12px;padding:9px 13px;font-size:12px;color:#e4dec8;text-align:center;max-width:94%;box-shadow:0 4px 18px #0003}
 .action{pointer-events:auto;border:0;border-radius:16px;padding:14px 30px;min-width:220px;background:linear-gradient(180deg,#ead3a0,#b98b4d);color:#17251e;font-weight:800;font-size:17px;box-shadow:0 5px 0 #76552f,0 10px 28px #0006;touch-action:manipulation}.action:active{transform:translateY(3px);box-shadow:0 2px 0 #76552f}
-.gauge{display:none;width:min(270px,75vw);height:12px;border-radius:20px;border:1px solid #fff8;background:linear-gradient(90deg,#54a66b 0%,#b8bd54 55%,#cf654b 100%);position:relative;box-shadow:0 3px 12px #0006}.gauge.show{display:block}.marker{position:absolute;top:-5px;left:90%;width:5px;height:20px;border-radius:5px;background:#fff7d5;box-shadow:0 0 7px #fff}
+.gauge{display:none;width:min(290px,78vw);height:13px;border-radius:20px;border:1px solid #fff9;background:linear-gradient(90deg,#398b59 0%,#78ad58 34%,#c4b64d 62%,#cf654b 100%);position:relative;box-shadow:0 3px 12px #0008,inset 0 1px 3px #0005}.gauge.show{display:block}.marker{position:absolute;top:-13px;left:90%;width:24px;height:24px;border-radius:50%;font-size:19px;line-height:24px;text-align:center;filter:drop-shadow(0 2px 2px #0009)}.marker:after{content:'🐟';position:absolute;inset:0}
 .toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#10231ff2;border:1px solid #e7c98c;border-radius:18px;padding:20px 24px;text-align:center;display:none;min-width:230px;box-shadow:0 12px 45px #0008;pointer-events:none}.toast.show{display:block}.toast b{font-size:20px}.toast p{margin:7px 0 0;color:#d6d0b9}
 @media(min-width:700px){.hud{padding:22px 28px}.bottom{padding-bottom:8px}}
 </style>
@@ -27,7 +27,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const host=document.querySelector('#scene');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bbab7);scene.fog=new THREE.Fog(0x9bbab7,28,85);
-const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,140);camera.position.set(0,7.2,15.5);camera.lookAt(0,2,-7);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,140);camera.position.set(0,2.65,9.5);camera.lookAt(0,1.45,-18);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;host.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe5f3ed,0x45533e,2.1));
 const sun=new THREE.DirectionalLight(0xffdfb0,2.5);sun.position.set(-12,18,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
@@ -64,6 +64,7 @@ document.querySelector('#bag').addEventListener('click',()=>{document.querySelec
 let t=0,last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;t+=dt;
 const pos=waterGeo.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getY(i);pos.setZ(i,Math.sin(x*.22+t*.7)*.045+Math.cos(z*.25+t*.55)*.035)}pos.needsUpdate=true;waterGeo.computeVertexNormals();
 if(float.visible){if(state==='bite')float.position.y=-.05+Math.sin(t*9)*.025;else float.position.y=.24+Math.sin(t*1.8)*.035}
+lineGeo.setFromPoints([new THREE.Vector3(2.7,3.1,5.2),new THREE.Vector3(float.position.x,float.position.y,-11)]);lineGeo.attributes.position.needsUpdate=true;
 ripples.forEach((r,i)=>{const pulse=(t*.17+i/3)%1;r.scale.setScalar(.65+pulse*1.9);r.material.opacity=float.visible ? 0.22*(1-pulse) : 0});
 rod.rotation.z=state==='pull'?-.3+Math.sin(t*3)*.012:-.2;
 if(state==='pull'){const p=Math.min((now-pullStart)/2600,1);marker.style.left=(90-p*82)+'%';if(p>=1){const name=fishNames[Math.floor(Math.random()*fishNames.length)];document.querySelector('#catchTitle').textContent=name+' поймана!';document.querySelector('#catchText').textContent='Рыба добавлена в садок.';toast.classList.add('show');float.visible=false;ripples.forEach(r=>r.visible=false);setState('caught')}}
