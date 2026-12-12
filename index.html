@@ -130,13 +130,13 @@ html.game-fallback .panel{pointer-events:auto;max-height:88dvh;overflow:auto}
 html.game-fallback .toast{z-index:60}
 
 /* Быстрый доступ к основным рыболовным снастям внизу слева */
-.quick-gear{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 94px);left:auto;z-index:6;display:flex;flex-direction:column;gap:7px;pointer-events:auto;align-items:flex-end}
+.quick-gear{position:fixed;left:12px;right:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;display:flex;flex-direction:column;gap:8px;pointer-events:auto;align-items:center}
 .quick-gear button{width:58px;height:62px;border:1px solid #e8d5a58a;border-radius:16px;background:linear-gradient(155deg,rgba(42,72,59,.94),rgba(12,34,29,.94));color:#f7e7c2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 18px #0008,inset 0 1px #ffffff25;backdrop-filter:blur(10px);touch-action:manipulation}
 .quick-gear button:active{transform:translateY(2px);background:linear-gradient(155deg,#6a805d,#294b3e)}
 .quick-gear svg{width:29px;height:29px;fill:none;stroke:#efd9a8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .quick-gear span{font-size:9px;font-weight:750;letter-spacing:.2px;color:#f3e8ce}
-@media(max-width:520px){.quick-gear{right:10px;bottom:calc(env(safe-area-inset-bottom) + 91px);left:auto;flex-direction:column;gap:6px}.quick-gear button{width:48px;height:52px;border-radius:14px}.quick-gear svg{width:25px;height:25px}.quick-gear span{font-size:8px}.bottom{right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(250px,70vw)}.gauge{left:auto;right:10px;bottom:calc(env(safe-area-inset-bottom) + 77px);transform:none;width:min(230px,65vw)}}
-@media(max-width:360px){.quick-gear button{width:44px;height:49px}.quick-gear{right:8px;bottom:calc(env(safe-area-inset-bottom) + 86px)}.gauge{right:8px;width:62vw}}
+@media(max-width:520px){.quick-gear{left:9px;right:auto;bottom:calc(env(safe-area-inset-bottom) + 12px);flex-direction:column;gap:6px}.quick-gear button{width:52px;height:57px;border-radius:14px}.quick-gear svg{width:26px;height:26px}.quick-gear span{font-size:8px}.bottom{right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);width:min(250px,70vw)}.bottom .action{align-self:flex-end;width:clamp(145px,48vw,230px);min-width:0;padding:clamp(10px,3vw,14px);font-size:clamp(13px,4vw,16px)}.gauge{left:50%;right:auto;bottom:calc(env(safe-area-inset-bottom) + 88px);transform:translateX(-50%);width:min(300px,82vw)}}
+@media(max-width:360px){.quick-gear button{width:46px;height:53px}.quick-gear{left:8px;right:auto}.bottom .action{width:clamp(138px,48vw,180px);font-size:13px}.gauge{left:50%;right:auto;width:82vw}}
 
 /* Снасть: удочка внизу по центру, леска от вершинки к точке ловли */
 #fishingOverlay{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
