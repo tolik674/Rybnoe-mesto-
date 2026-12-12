@@ -353,7 +353,32 @@ function renderPanel(){
  panelContent.querySelectorAll('[data-bag-equip]').forEach(b=>b.addEventListener('click',()=>equipShopItem(b.dataset.bagEquip)));
  panelContent.querySelectorAll('[data-feed-use]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.feedUse;if((player.inventory[name]||0)<1)return;const item=SHOP_DB.find(x=>x.name===name);player.inventory[name]--;player.feedType=name;const mins=item&&item.power.match(/(\d+) минут/);player.feedUntil=Date.now()+(mins?Number(mins[1]):10)*60*1000;saveGame();renderPanel();hint.textContent='Прикормка рассыпана: '+name+'. Эффект действует ограниченное время.'}));
 }
-function chooseFish(){let pool=FISH_DB.filter(f=>f[0]!=='Форель'&&f[0]!=='Осётр');const feedActive=player.feedUntil>Date.now(),bait=player.equipped.bait||'Червь';let weights=pool.map(f=>{let w=f[1]==='Обычная'?38:f[1]==='Необычная'?23:f[1]==='Редкая'?9:3;const preferred=(f[6]||'').split(',').map(x=>x.trim().toLowerCase());if(preferred.some(x=>bait.toLowerCase().includes(x)||x.includes(bait.toLowerCase())))w*=2.1;if(feedActive){const mix=(player.feedType||'Универсальная прикормка').toLowerCase();const peaceful=['Карась','Карп','Лещ','Линь','Белый амур','Толстолобик'];const predator=['Окунь','Щука','Сом'];if(mix.includes('хищник')){if(predator.includes(f[0]))w*=2.5;else w*=.72}else if(mix.includes('карпов')){if(['Карп','Лещ','Линь'].includes(f[0]))w*=2.7;else if(peaceful.includes(f[0]))w*=1.25}else if(mix.includes('преми')){if(peaceful.includes(f[0]))w*=2.15}else if(peaceful.includes(f[0]))w*=1.55}return w});let sum=weights.reduce((a,b)=>a+b,0),r=Math.random()*sum;for(let i=0;i<pool.length;i++){r-=weights[i];if(r<=0)return pool[i]}return pool[0]}
+function chooseFish(){
+  // Редкие речные виды становятся доступны по мере роста уровня.
+  const pool=FISH_DB.filter(f=>(f[0]!=='Форель'||player.level>=10)&&(f[0]!=='Осётр'||player.level>=15));
+  const feedActive=player.feedUntil>Date.now(),bait=player.equipped.bait||'Червь';
+  let weights=pool.map(f=>{
+    let w=f[1]==='Обычная'?38:f[1]==='Необычная'?23:f[1]==='Редкая'?9:f[1]==='Эпическая'?3.5:1.4;
+    if(f[0]==='Форель')w*=.72;
+    if(f[0]==='Осётр')w*=.38;
+    const preferred=(f[6]||'').split(',').map(x=>x.trim().toLowerCase());
+    if(preferred.some(x=>bait.toLowerCase().includes(x)||x.includes(bait.toLowerCase())))w*=2.1;
+    if(feedActive){
+      const mix=(player.feedType||'Универсальная прикормка').toLowerCase();
+      const peaceful=['Карась','Карп','Лещ','Линь','Белый амур','Толстолобик'];
+      const predator=['Окунь','Щука','Сом'];
+      if(mix.includes('хищник')){if(predator.includes(f[0]))w*=2.5;else w*=.72}
+      else if(mix.includes('карпов')){if(['Карп','Лещ','Линь'].includes(f[0]))w*=2.7;else if(peaceful.includes(f[0]))w*=1.25}
+      else if(mix.includes('преми')){if(peaceful.includes(f[0]))w*=2.15}
+      else if(peaceful.includes(f[0]))w*=1.55;
+    }
+    return w;
+  });
+  const sum=weights.reduce((a,b)=>a+b,0);
+  let roll=Math.random()*sum;
+  for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0)return pool[i]}
+  return pool[0];
+}
 function finishCatch(){const f=chooseFish(),weight=+(f[2]+Math.random()*(f[3]-f[2])).toFixed(2);const net=SHOP_DB.find(x=>x.name===player.equipped.net);const maxWeight=net?Number((net.power.match(/[0-9.]+/)||[0])[0]):Infinity;if(weight>maxWeight){player.stats.misses++;document.querySelector('#catchTitle').textContent='Слишком тяжёлый улов!';document.querySelector('#catchText').textContent=f[0]+' весом '+weight+' кг не выдержит ваш сачок. Нужен сачок мощнее.';toast.classList.add('show');setState('caught');saveGame();return}const reward=Math.round(f[4]+weight*f[5]/2),xp=Math.round(12+weight*4);player.caught++;player.coins+=reward;player.inventory[f[0]]=(player.inventory[f[0]]||0)+1;if(!player.fish.includes(f[0]))player.fish.push(f[0]);if(weight>player.biggest)player.biggest=weight;if(f[1]==='Редкая'||f[1]==='Эпическая'||f[1]==='Легендарная')player.rare++;player.history.unshift({name:f[0],weight,date:new Date().toLocaleDateString('ru-RU')});player.history=player.history.slice(0,30);addXP(xp);document.querySelector('#catchArt').textContent=f[8]||'🐟';document.querySelector('#catchTitle').textContent=f[0]+' поймана!';document.querySelector('#catchText').textContent=weight+' кг • '+f[1]+' • +'+reward+' монет • +'+xp+' опыта';toast.classList.add('show');setState('caught');saveGame()}
 
 </script>
