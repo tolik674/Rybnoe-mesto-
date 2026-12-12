@@ -414,7 +414,7 @@ function tackleArt(type,name=''){
  if(t==='rod'||t==='sea'||n.includes('удоч')||n.includes('спиннинг')){const wraps='<path d="M28 68L74 22" stroke="'+accent+'" stroke-width="1.8"/><path d="M36 60l5 4m8-13 5 4m8-13 5 4" stroke="#f2e5c7" stroke-width="2.4"/>';body=body.replace('stroke="#d8c39a"','stroke="'+accent+'"').replace('stroke="#754d32"','stroke="'+dark+'"')+wraps+(hash%2?'<circle cx="30" cy="68" r="5" fill="'+dark+'" stroke="'+accent+'" stroke-width="2"/>':'<path d="M19 78l12-12" stroke="'+accent+'" stroke-width="3"/>');}
  if(t==='reel')body=body.replace('fill="#71877a"','fill="'+dark+'"').replace('stroke="#d8c39a"','stroke="'+accent+'"');
  if(t==='hook')body=body.replace('stroke="#e5dfc9"','stroke="'+accent+'"');
- if(t==='float')body=body.replace('fill="#d64e3d"','fill="'+(hash%2?'#d65a43':'#e4b84f')+'");
+ if(t==='float')body=body.replace('fill="#d64e3d"','fill="'+(hash%2?'#d65a43':'#e4b84f')+'"');
  let finishDetails='';
  if(t==='rod'||t==='sea'||n.includes('удоч')||n.includes('спиннинг'))finishDetails='<path d="M35 63l5-5m10-10 5-5m10-10 5-5" stroke="#fff1d2" stroke-width="1" opacity=".75"/><path d="M17 82l16-17" stroke="#171f1c" stroke-width="2" opacity=".5"/><circle cx="40" cy="56" r="2" fill="#f5e8c8"/><circle cx="55" cy="41" r="2" fill="#f5e8c8"/><circle cx="69" cy="27" r="2" fill="#f5e8c8"/>';
  else if(t==='reel')finishDetails='<circle cx="50" cy="48" r="20" fill="none" stroke="#dfe6dc" stroke-width="1.4" opacity=".75"/><circle cx="50" cy="48" r="7" fill="#aebdb0" stroke="#f4e6c6" stroke-width="2"/><path d="M50 28v40M30 48h40M36 34l28 28M64 34L36 62" stroke="#e6d7b5" stroke-width="1" opacity=".45"/><circle cx="72" cy="65" r="3" fill="#e8d8b2"/><path d="M72 65l8 9" stroke="#f0e3c5" stroke-width="3" stroke-linecap="round"/>';
