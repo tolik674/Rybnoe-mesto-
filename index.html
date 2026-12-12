@@ -250,6 +250,17 @@ html.game-fallback .toast{z-index:60}
  .credit{bottom:3px!important;right:8px!important;font-size:8px!important}
 }
 
+/* Bobber badge with player level and adjacent XP bar */
+.hud-left{display:flex;align-items:center;gap:9px;min-width:0}
+.float-level-badge{position:relative;flex:0 0 42px;width:42px;height:58px;display:grid;place-items:center;border-radius:15px;background:rgba(10,29,29,.72);border:1px solid rgba(237,222,185,.32);box-shadow:0 6px 18px #0005;backdrop-filter:blur(12px)}
+.float-badge-art{font-size:35px;line-height:1;filter:drop-shadow(0 2px 3px #0008)}
+.float-level-badge b{position:absolute;top:21px;left:0;right:0;text-align:center;color:#fff7dc;font-size:12px;font-weight:900;text-shadow:0 1px 3px #18251c,0 0 5px #18251c}
+.player-progress{justify-self:start;width:min(230px,34vw);padding:7px 10px 6px;text-align:left}
+.player-progress-head{justify-content:flex-start;font-size:10px}
+.xp-track{height:8px;margin-top:5px}
+.xp-caption{font-size:9px}
+@media(max-width:520px){.top{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand tools" "stats stats"!important}.hud-left{grid-area:brand;gap:7px}.float-level-badge{flex-basis:37px;width:37px;height:52px}.float-badge-art{font-size:31px}.float-level-badge b{top:19px;font-size:11px}.player-progress{width:min(190px,calc(100vw - 150px));padding:6px 8px}.player-progress-head{font-size:9px}.xp-caption{font-size:8px}}
+@media(orientation:landscape) and (max-height:600px){.float-level-badge{height:48px;width:36px;flex-basis:36px}.float-badge-art{font-size:29px}.float-level-badge b{top:17px;font-size:10px}.player-progress{width:min(220px,30vw);padding:5px 8px}.player-progress-head{font-size:9px}.xp-caption{font-size:8px}}
 </style>
 </head>
 <body>
@@ -257,13 +268,12 @@ html.game-fallback .toast{z-index:60}
 <div class="hud">
  <div class="top">
   <div class="hud-left">
-   <div class="level">УР. 1<small>Рыбак</small></div>
-   <div class="float-chip" id="floatChip"><span class="float-icon">🎈</span><span id="floatName">Поплавок</span></div>
-  </div>
-  <div class="player-progress" id="playerProgress">
-   <div class="player-progress-head">УРОВЕНЬ ИГРОКА <b id="playerLevel">1</b></div>
-   <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
-   <small class="xp-caption" id="xpCaption">0 / 100 опыта</small>
+   <div class="float-level-badge" aria-label="Уровень игрока"><span class="float-badge-art">🎈</span><b id="floatBadgeLevel">1</b></div>
+   <div class="player-progress" id="playerProgress">
+    <div class="player-progress-head">ОПЫТ <b id="playerLevel">1 ур.</b></div>
+    <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+    <small class="xp-caption" id="xpCaption">0 / 100 опыта</small>
+   </div>
   </div>
   <div class="stats"><div class="wallet">◈ 1 250</div><div class="tools"><button class="menu-btn" id="shopQuick" aria-label="Магазин">🏪</button><button class="menu-btn" id="bag" aria-label="Рюкзак">🎒</button><button class="menu-btn" id="music" aria-label="Музыка" style="font-size:13px">♫</button></div></div>
  </div>
@@ -436,7 +446,7 @@ const SAVE_KEY='rybnoe_mesto_save_v1';
 const defaultSave={level:1,xp:0,coins:1250,gold:5,caught:0,biggest:0,rare:0,location:'Тихая заводь',inventory:{'Поплавочная удочка «Ивовая»':1,'Червь':10},equipped:{rod:'Поплавочная удочка «Ивовая»',bait:'Червь'},fish:[],history:[],stats:{casts:0,bites:0,misses:0},feedUntil:0};
 let player;try{player={...defaultSave,...JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')};}catch(e){player={...defaultSave}}
 player.inventory=player.inventory||{};player.equipped=player.equipped||{};player.stats=player.stats||{casts:0,bites:0,misses:0};player.fish=player.fish||[];player.history=player.history||[];player.trophies=Array.isArray(player.trophies)?player.trophies:[];player.feedUntil=player.feedUntil||0;player.location=player.location||'Тихая заводь';if(player.equipped.rod==='Стартовая поплавочная удочка'){player.equipped.rod='Поплавочная удочка «Ивовая»';player.inventory['Поплавочная удочка «Ивовая»']=(player.inventory['Поплавочная удочка «Ивовая»']||0)+1}if(!player.equipped.rod)player.equipped.rod='Поплавочная удочка «Ивовая»';if(!player.equipped.bait)player.equipped.bait='Червь';if(!player.inventory[player.equipped.bait])player.inventory[player.equipped.bait]=10;const starterGear=[['reel','Катушка «Старт 1000»'],['line','Леска моно 0,18 мм'],['hook','Крючки №8'],['float','Поплавок «Перо»']];starterGear.forEach(([slot,name])=>{if(!player.inventory[name])player.inventory[name]=1;if(!player.equipped[slot])player.equipped[slot]=name});
-function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(player))}catch(e){};const levelEl=document.querySelector('.level');if(levelEl)levelEl.innerHTML='УР. '+player.level+'<small>Рыбак</small>';const xpNeed=player.level*100,xpNow=Math.max(0,player.xp||0),xpPct=Math.max(0,Math.min(100,xpNow/xpNeed*100));const playerLevelEl=document.querySelector('#playerLevel'),xpFill=document.querySelector('#xpFill'),xpCaption=document.querySelector('#xpCaption');if(playerLevelEl)playerLevelEl.textContent=player.level;if(xpFill)xpFill.style.width=xpPct+'%';if(xpCaption)xpCaption.textContent=xpNow+' / '+xpNeed+' опыта';const floatName=document.querySelector('#floatName');if(floatName)floatName.textContent=(player.equipped&&player.equipped.float)||'Поплавок «Перо»';document.querySelector('.wallet').textContent='◈ '+player.coins.toLocaleString('ru-RU');const sceneHost=document.querySelector('#scene');if(sceneHost){sceneHost.classList.remove('loc-lake','loc-mountain','loc-river','loc-forest','loc-canal');sceneHost.classList.add(player.location==='Горная река'?'loc-mountain':player.location==='Большая река'?'loc-river':player.location==='Лесное озеро'?'loc-forest':player.location==='Старый канал'?'loc-canal':'loc-lake')}}
+function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(player))}catch(e){};const xpNeed=player.level*100,xpNow=Math.max(0,player.xp||0),xpPct=Math.max(0,Math.min(100,xpNow/xpNeed*100));const badgeLevel=document.querySelector('#floatBadgeLevel'),playerLevelEl=document.querySelector('#playerLevel'),xpFill=document.querySelector('#xpFill'),xpCaption=document.querySelector('#xpCaption');if(badgeLevel)badgeLevel.textContent=player.level;if(playerLevelEl)playerLevelEl.textContent=player.level+' ур.';if(xpFill)xpFill.style.width=xpPct+'%';if(xpCaption)xpCaption.textContent=xpNow+' / '+xpNeed+' опыта';document.querySelector('.wallet').textContent='◈ '+player.coins.toLocaleString('ru-RU');const sceneHost=document.querySelector('#scene');if(sceneHost){sceneHost.classList.remove('loc-lake','loc-mountain','loc-river','loc-forest','loc-canal');sceneHost.classList.add(player.location==='Горная река'?'loc-mountain':player.location==='Большая река'?'loc-river':player.location==='Лесное озеро'?'loc-forest':player.location==='Старый канал'?'loc-canal':'loc-lake')}}
 saveGame();
 
 const SHOP_DB=[
@@ -506,7 +516,7 @@ function openPanel(mode='bag'){panelMode=mode;modal.classList.add('open');render
 function closePanel(){modal.classList.remove('open')}
 document.querySelector('#closePanel').addEventListener('click',closePanel);
 modal.addEventListener('click',e=>{if(e.target===modal)closePanel()});
-function addXP(amount){player.xp+=amount;while(player.xp>=player.level*100){player.xp-=player.level*100;player.level++;player.coins+=player.level*80;document.querySelector('#hint').textContent='Новый уровень! Теперь вы рыбак '+player.level+' уровня.'}saveGame()}
+const FISH_XP={'Карась':12,'Плотва':9,'Окунь':17,'Лещ':22,'Карп':34,'Линь':25,'Щука':42,'Сом':55,'Толстолобик':31,'Белый амур':29,'Форель':48,'Голец':27,'Хариус':39,'Таймень':72,'Язь':20,'Жерех':36,'Судак':46,'Белуга':95,'Краснопёрка':10,'Ротан':8,'Золотой карась':58,'Угорь':33,'Налим':51};function addXP(amount){player.xp+=amount;while(player.xp>=player.level*100){player.xp-=player.level*100;player.level++;player.coins+=player.level*80;document.querySelector('#hint').textContent='Новый уровень! Теперь вы рыбак '+player.level+' уровня.'}saveGame()}
 function fishCard(f,known){const art=known?f[8]:'?';return '<div class="item-card"><div class="item-art">'+art+'</div><div><b>'+f[0]+'</b><small>'+(known?f[1]+' • '+f[2]+'–'+f[3]+' кг • '+f[6]:'Неизвестный вид — поймайте эту рыбу')+'</small></div></div>'}
 
 function tackleArt(type,name=''){
@@ -610,7 +620,7 @@ function chooseFish(){
   for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0)return pool[i]}
   return pool[0];
 }
-function finishCatch(){const f=chooseFish(),weight=+(f[2]+Math.random()*(f[3]-f[2])).toFixed(2);const net=SHOP_DB.find(x=>x.name===player.equipped.net);const maxWeight=net?Number((net.power.match(/[0-9.]+/)||[0])[0]):Infinity;if(weight>maxWeight){player.stats.misses++;showCatchMessage('Слишком тяжёлый улов!',f[0]+' не выдержит ваш сачок. Нужен сачок мощнее.');setState('caught');saveGame();return}const reward=Math.round(f[4]+weight*f[5]/2),xp=Math.round(12+weight*4);player.caught++;if(!player.fish.includes(f[0]))player.fish.push(f[0]);if(weight>player.biggest)player.biggest=weight;if(['Редкая','Эпическая','Легендарная'].includes(f[1]))player.rare++;player.history.unshift({name:f[0],weight,date:new Date().toLocaleDateString('ru-RU')});player.history=player.history.slice(0,30);addXP(xp);pendingCatch={fish:f,weight,reward,xp};document.querySelector('#catchArt').textContent=f[8]||'🐟';document.querySelector('#catchRarity').textContent=f[1]+' • '+weight+' кг';document.querySelector('#catchTitle').textContent=f[0]+' поймана!';document.querySelector('#catchText').textContent='Выберите, что сделать с уловом. Продажа принесёт '+reward+' монет.';catchModal.classList.add('open');setState('caught');saveGame()}
+function finishCatch(){const f=chooseFish(),weight=+(f[2]+Math.random()*(f[3]-f[2])).toFixed(2);const net=SHOP_DB.find(x=>x.name===player.equipped.net);const maxWeight=net?Number((net.power.match(/[0-9.]+/)||[0])[0]):Infinity;if(weight>maxWeight){player.stats.misses++;showCatchMessage('Слишком тяжёлый улов!',f[0]+' не выдержит ваш сачок. Нужен сачок мощнее.');setState('caught');saveGame();return}const reward=Math.round(f[4]+weight*f[5]/2),xp=FISH_XP[f[0]]||12;player.caught++;if(!player.fish.includes(f[0]))player.fish.push(f[0]);if(weight>player.biggest)player.biggest=weight;if(['Редкая','Эпическая','Легендарная'].includes(f[1]))player.rare++;player.history.unshift({name:f[0],weight,date:new Date().toLocaleDateString('ru-RU')});player.history=player.history.slice(0,30);addXP(xp);pendingCatch={fish:f,weight,reward,xp};document.querySelector('#catchArt').textContent=f[8]||'🐟';document.querySelector('#catchRarity').textContent=f[1]+' • '+weight+' кг';document.querySelector('#catchTitle').textContent=f[0]+' поймана!';document.querySelector('#catchText').textContent='Выберите, что сделать с уловом. Продажа принесёт '+reward+' монет.';catchModal.classList.add('open');setState('caught');saveGame()}
 
 window.__RYBNOE_STARTED=true;
 </script>
@@ -626,12 +636,12 @@ window.__RYBNOE_STARTED=true;
   const hint=$('hint'),action=$('action'),visual=$('fishingOverlay'),modal=$('gameModal'),title=$('panelTitle'),tabs=$('panelTabs'),content=$('panelContent');
   const bag=$('bag'),shopQuick=$('shopQuick'),close=$('closePanel'),music=$('music'),catchModal=$('catchModal');
   if(!hint||!action||!modal||!title||!tabs||!content||!bag||!close){console.error('Fallback UI: required elements are missing');return}
-  let page='bag',coins=1250,catches=0,level=1,fish=['Карась','Плотва','Окунь','Лещ','Карп','Щука','Сом','Линь','Толстолобик','Белый амур','Форель','Голец','Хариус','Таймень','Язь','Жерех','Судак','Белуга','Краснопёрка','Ротан','Золотой карась','Угорь','Налим'],caught=[],kept=[],trophies=[],bait=10,castState='ready',fallbackPull=0,fallbackFishPos=.9,fallbackHeld=false,pendingFallback=null,location='Тихая заводь';
+  let page='bag',coins=1250,catches=0,level=1,xp=0,fish=['Карась','Плотва','Окунь','Лещ','Карп','Щука','Сом','Линь','Толстолобик','Белый амур','Форель','Голец','Хариус','Таймень','Язь','Жерех','Судак','Белуга','Краснопёрка','Ротан','Золотой карась','Угорь','Налим'],caught=[],kept=[],trophies=[],bait=10,castState='ready',fallbackPull=0,fallbackFishPos=.9,fallbackHeld=false,pendingFallback=null,location='Тихая заводь';
   const waters=[['Тихая заводь',1,'Спокойное озеро: карась, плотва, окунь, карп, щука.','🌿'],['Лесное озеро',5,'Краснопёрка, ротан, золотой карась.','🌲'],['Горная река',10,'Форель, голец, хариус, таймень.','🏞️'],['Старый канал',12,'Угорь и налим среди глубоких ям.','🌊'],['Большая река',15,'Язь, жерех, судак и белуга.','🏞️']];
   const fishByWater={'Тихая заводь':['Карась','Плотва','Окунь','Лещ','Карп','Линь','Щука','Сом','Толстолобик','Белый амур'],'Лесное озеро':['Краснопёрка','Ротан','Золотой карась'],'Горная река':['Форель','Голец','Хариус','Таймень'],'Старый канал':['Угорь','Налим'],'Большая река':['Язь','Жерех','Судак','Белуга']};
-  try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');if(Number.isFinite(p.coins))coins=p.coins;if(Number.isFinite(p.catches))catches=p.catches;if(Number.isFinite(p.level))level=p.level;if(Array.isArray(p.caught))caught=p.caught;if(Array.isArray(p.kept))kept=p.kept;if(Array.isArray(p.trophies))trophies=p.trophies;if(Number.isFinite(p.bait))bait=p.bait}catch(e){}
+  try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');if(Number.isFinite(p.coins))coins=p.coins;if(Number.isFinite(p.catches))catches=p.catches;if(Number.isFinite(p.level))level=p.level;if(Number.isFinite(p.xp))xp=p.xp;if(Array.isArray(p.caught))caught=p.caught;if(Array.isArray(p.kept))kept=p.kept;if(Array.isArray(p.trophies))trophies=p.trophies;if(Number.isFinite(p.bait))bait=p.bait}catch(e){}
   const safe=(el,fn)=>{if(el)fn(el)};
-  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught,kept,trophies,bait}))}catch(e){};safe(document.querySelector('.level'),el=>el.innerHTML='УР. '+level+'<small>Рыбак</small>');safe(document.querySelector('#playerLevel'),el=>el.textContent=level);safe(document.querySelector('#xpFill'),el=>el.style.width=((catches%5)/5*100)+'%');safe(document.querySelector('#xpCaption'),el=>el.textContent=(catches%5)+' / 5 уловов до уровня');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
+  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,xp,caught,kept,trophies,bait}))}catch(e){};safe(document.querySelector('#floatBadgeLevel'),el=>el.textContent=level);safe(document.querySelector('#playerLevel'),el=>el.textContent=level+' ур.');safe(document.querySelector('#xpFill'),el=>el.style.width=(xp/(level*100)*100)+'%');safe(document.querySelector('#xpCaption'),el=>el.textContent=xp+' / '+(level*100)+' опыта');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
   function open(p){page=p;modal.classList.add('open');render()}
   function render(){
    const labels={bag:'Рюкзак рыбака',shop:'Магазин снастей',places:'Водоёмы',fish:'Энциклопедия рыб',history:'История улова',profile:'Профиль и статистика',gear:'Экипировка'};
@@ -652,7 +662,7 @@ window.__RYBNOE_STARTED=true;
   bag.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bag')},true);
   if(shopQuick)shopQuick.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('shop')},true);
   document.querySelectorAll('#quickGear [data-gear]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('shop')},true));
-  function showFallbackCatch(name){pendingFallback=name;if(catchModal){const art=name==='Щука'?'🐊':name==='Угорь'?'🐍':name==='Форель'?'🐟':'🐠';$('catchArt').textContent=art;$('catchRarity').textContent='Улов • '+location;$('catchTitle').textContent=name+' поймана!';$('catchText').textContent='Выберите действие: продать рыбу, положить в рюкзак или сделать чучело. Чучело сохранится в профиле.';catchModal.classList.add('open')}else{coins+=35;hint.textContent='Улов: '+name+'. Начислено 35 монет.';pendingFallback=null;save()}}
+  function showFallbackCatch(name){pendingFallback=name;xp+=({'Карась':12,'Плотва':9,'Окунь':17,'Лещ':22,'Карп':34,'Линь':25,'Щука':42,'Сом':55,'Толстолобик':31,'Белый амур':29,'Форель':48,'Голец':27,'Хариус':39,'Таймень':72,'Язь':20,'Жерех':36,'Судак':46,'Белуга':95,'Краснопёрка':10,'Ротан':8,'Золотой карась':58,'Угорь':33,'Налим':51})[name]||12;while(xp>=level*100){xp-=level*100;level++;coins+=level*80;hint.textContent='Новый уровень! Теперь вы рыбак '+level+' уровня.'}save();if(catchModal){const art=name==='Щука'?'🐊':name==='Угорь'?'🐍':name==='Форель'?'🐟':'🐠';$('catchArt').textContent=art;$('catchRarity').textContent='Улов • '+location;$('catchTitle').textContent=name+' поймана!';$('catchText').textContent='Выберите действие: продать рыбу, положить в рюкзак или сделать чучело. Чучело сохранится в профиле.';catchModal.classList.add('open')}else{coins+=35;hint.textContent='Улов: '+name+'. Начислено 35 монет.';pendingFallback=null;save()}}
   function resolveFallbackCatch(choice){if(!pendingFallback)return;const name=pendingFallback;pendingFallback=null;if(catchModal)catchModal.classList.remove('open');if(choice==='sell'){coins+=35;hint.textContent=''}else if(choice==='keep'){kept.unshift(name);hint.textContent=name+' добавлена в рюкзак.'}else{trophies.unshift(name);hint.textContent='Чучело '+name+' сохранено в профиле.'}save()}
   ['sellCatch','keepCatch','mountCatch'].forEach((id,i)=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();resolveFallbackCatch(['sell','keep','mount'][i])},true)});
   close.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();modal.classList.remove('open')},true);
