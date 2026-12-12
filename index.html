@@ -484,6 +484,7 @@ window.__RYBNOE_STARTED=true;
   if(window.__RYBNOE_STARTED===true)return;
   const root=document.documentElement;
   root.classList.add('game-fallback');
+  const lostDialog=document.querySelector('#lostModal'),lostClose=document.querySelector('#closeLost');if(lostClose&&lostDialog){lostClose.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();lostDialog.classList.remove('open')},true);lostDialog.addEventListener('click',e=>{if(e.target===lostDialog)lostDialog.classList.remove('open')},true);}
   const $=id=>document.getElementById(id);
   const hint=$('hint'),action=$('action'),visual=$('fishingOverlay'),modal=$('gameModal'),title=$('panelTitle'),tabs=$('panelTabs'),content=$('panelContent');
   const bag=$('bag'),shopQuick=$('shopQuick'),close=$('closePanel'),music=$('music'),catchModal=$('catchModal');
