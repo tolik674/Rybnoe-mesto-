@@ -191,7 +191,30 @@ if(state==='casting'){const p=Math.min((now-castStart)/680,1),e=p*p*(3-2*p);cons
 if(state==='pull'){marker.style.left=(90-pullProgress*82)+'%';rodBend=.12+pullProgress*.22+Math.sin(t*3)*.025;if(pullProgress>=1){float.visible=false;splashRing.visible=false;setState('landing');if(Math.random()<.94){finishCatch()}else{player.stats.misses++;document.querySelector('#catchArt').textContent='〰️';document.querySelector('#catchTitle').textContent='Эх, сорвалась!';document.querySelector('#catchText').textContent='Рыба сошла у самого берега. Попробуйте ещё раз.';toast.classList.add('show');setState('caught');saveGame()}}}
 renderer.render(scene,camera)}
 requestAnimationFrame(animate);
-let musicContext=null,musicEnabled=false,musicTimeout=null;document.querySelector('#music').addEventListener('click',()=>{musicEnabled=!musicEnabled;document.querySelector('#music').textContent=musicEnabled?'♫':'♫';document.querySelector('#music').style.color=musicEnabled?'#f4d58c':'#fff4d7';if(!musicEnabled){clearTimeout(musicTimeout);return}if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();musicContext.resume();const notes=[196,246.94,293.66,246.94,220,261.63,293.66,220];let note=0;const play=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.012,musicContext.currentTime+1);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+4);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+4.1);musicTimeout=setTimeout(play,4300)};play()});
+let musicContext=null,musicEnabled=false,musicTimeout=null,ambientSource=null,ambientGain=null,birdTimeout=null;
+function startNatureAmbience(){
+ if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();
+ if(!ambientSource){
+  const length=musicContext.sampleRate*3,buffer=musicContext.createBuffer(1,length,musicContext.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.45;
+  ambientSource=musicContext.createBufferSource();ambientSource.buffer=buffer;ambientSource.loop=true;
+  const filter=musicContext.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;
+  ambientGain=musicContext.createGain();ambientGain.gain.value=.006;
+  ambientSource.connect(filter);filter.connect(ambientGain);ambientGain.connect(musicContext.destination);ambientSource.start();
+ }
+ ambientGain.gain.setTargetAtTime(.006,musicContext.currentTime,.8);
+ const chirp=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(2300+Math.random()*900,musicContext.currentTime);osc.frequency.exponentialRampToValueAtTime(1500+Math.random()*500,musicContext.currentTime+.16);gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.0018,musicContext.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+.22);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+.24);birdTimeout=setTimeout(chirp,3500+Math.random()*5000)};
+ clearTimeout(birdTimeout);birdTimeout=setTimeout(chirp,1200);
+}
+document.querySelector('#music').addEventListener('click',()=>{
+ musicEnabled=!musicEnabled;document.querySelector('#music').style.color=musicEnabled?'#f4d58c':'#fff4d7';
+ if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();
+ musicContext.resume();
+ if(!musicEnabled){clearTimeout(musicTimeout);clearTimeout(birdTimeout);if(ambientGain)ambientGain.gain.setTargetAtTime(.0001,musicContext.currentTime,.25);return}
+ startNatureAmbience();
+ const notes=[196,246.94,293.66,246.94,220,261.63,293.66,220];let note=0;
+ const play=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.003,musicContext.currentTime+1);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+4);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+4.1);musicTimeout=setTimeout(play,4300)};play();
+});
 function resizeGame(){
  const w=Math.max(1,document.documentElement.clientWidth||innerWidth);
  const h=Math.max(1,document.documentElement.clientHeight||innerHeight);
