@@ -64,7 +64,7 @@ document.querySelector('#bag').addEventListener('click',()=>{document.querySelec
 let t=0,last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;t+=dt;
 const pos=waterGeo.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getY(i);pos.setZ(i,Math.sin(x*.22+t*.7)*.045+Math.cos(z*.25+t*.55)*.035)}pos.needsUpdate=true;waterGeo.computeVertexNormals();
 if(float.visible){if(state==='bite')float.position.y=-.05+Math.sin(t*9)*.025;else float.position.y=.24+Math.sin(t*1.8)*.035}
-ripples.forEach((r,i)=>{const pulse=(t*.17+i/3)%1;r.scale.setScalar(.65+pulse*1.9);r.material.opacity=float.visible?.22*(1-pulse):0});
+ripples.forEach((r,i)=>{const pulse=(t*.17+i/3)%1;r.scale.setScalar(.65+pulse*1.9);r.material.opacity=float.visible ? 0.22*(1-pulse) : 0});
 rod.rotation.z=state==='pull'?-.3+Math.sin(t*3)*.012:-.2;
 if(state==='pull'){const p=Math.min((now-pullStart)/2600,1);marker.style.left=(90-p*82)+'%';if(p>=1){const name=fishNames[Math.floor(Math.random()*fishNames.length)];document.querySelector('#catchTitle').textContent=name+' поймана!';document.querySelector('#catchText').textContent='Рыба добавлена в садок.';toast.classList.add('show');float.visible=false;ripples.forEach(r=>r.visible=false);setState('caught')}}
 renderer.render(scene,camera)}
