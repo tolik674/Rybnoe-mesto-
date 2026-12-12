@@ -169,8 +169,10 @@ function resizeGame(){
  camera.position.set(0,portrait?2.75:2.65,9.5);
  camera.lookAt(0,1.45,-18);
  camera.updateProjectionMatrix();
- rod.position.set(portrait?1.15:2.65,portrait?-.62:-.5,portrait?5.65:5.35);
- rod.scale.setScalar(portrait?.82:1);
+ // На узком вертикальном экране уменьшаем удочку и опускаем её,
+ // чтобы рукоять и вершинка целиком оставались в пределах кадра.
+ rod.position.set(portrait?1.02:2.65,portrait?-.92:-.5,portrait?5.65:5.35);
+ rod.scale.setScalar(portrait?.58:1);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,portrait?1.35:1.5));
  renderer.setSize(w,h);
 }
