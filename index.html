@@ -82,6 +82,30 @@ html,body{min-height:100%;height:100%;height:100dvh}
 .item-card b{display:block;color:#f7e7c2;font-size:14px}.item-card small{display:block;color:#c6d2c5;font-size:11px;line-height:1.4;margin-top:3px}
 .item-card button{margin-left:auto;border:0;border-radius:11px;background:#d7b779;color:#20352d;padding:9px 11px;font-weight:800}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.statbox{padding:12px;border-radius:14px;background:#ffffff10}.statbox b{display:block;color:#f2d69d;font-size:20px}.statbox small{color:#c7d2c5}
+
+/* Обновлённый магазин снастей: природная палитра, выразительные карточки и удобные вкладки */
+.panel{background:radial-gradient(ellipse at 90% 0%,#496b54 0%,transparent 42%),linear-gradient(155deg,#29483d 0%,#172f29 58%,#10231f 100%);border:1px solid #d8bd83aa;box-shadow:0 22px 70px #000c,inset 0 1px #fff2}
+.panel-head{position:sticky;top:-17px;z-index:3;padding:12px 0 10px;background:linear-gradient(180deg,#29483d 72%,transparent)}
+.panel-head h2{font-size:clamp(21px,5vw,27px);letter-spacing:.2px;text-shadow:0 2px 12px #0006}
+.tabs{scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-weight:650;white-space:nowrap;background:linear-gradient(180deg,#ffffff16,#ffffff08);border-color:#d7c18b66;transition:background .18s,transform .18s}
+.tab:active{transform:scale(.96)}
+.tab.active{background:linear-gradient(145deg,#f0d49a,#bd9257);border-color:#f7dfad;color:#23392e;box-shadow:0 3px 0 #805f39,inset 0 1px #fff9}
+#shopCats{margin:0 0 4px;padding:2px 0 10px}
+#shopCats .tab{font-size:11px;padding:9px 11px;border-radius:20px}
+.panel-content{gap:10px}
+.item-card{position:relative;overflow:hidden;gap:12px;padding:12px;border-radius:18px;background:linear-gradient(115deg,#ffffff15,#ffffff08 58%,#d9bd7910);border:1px solid #e8d5a52b;box-shadow:0 5px 16px #0002;transition:transform .18s,border-color .18s}
+.item-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#e8d09a,#9b7445);opacity:.85}
+.item-art{width:64px;height:64px;flex-basis:64px;border:1px solid #f3dfb45c;border-radius:16px;background:radial-gradient(circle at 30% 22%,#e5d4a9,#78927a 52%,#294b40 100%);box-shadow:inset 0 2px 7px #fff5,0 5px 12px #0003;font-size:32px}
+.item-card b{font-size:14px;line-height:1.3;color:#ffedc9}
+.item-card small{font-size:11px;color:#d1ddcf;line-height:1.5}
+.item-card button{flex:0 0 auto;min-height:40px;margin-left:0;padding:9px 12px;border:1px solid #f6dfad88;background:linear-gradient(145deg,#f2d59a,#bd9257);color:#263a2e;box-shadow:0 3px 0 #795832;font-size:12px}
+.item-card button:disabled{opacity:.48;filter:grayscale(.65);box-shadow:none}
+.item-card button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #795832}
+#panelContent>.item-card{min-height:86px}
+@media(max-width:520px){.item-card{gap:9px;padding:10px}.item-art{width:56px;height:56px;flex-basis:56px;font-size:28px}.item-card button{padding:8px 10px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -208,6 +232,21 @@ const SHOP_DB=[
  {id:'net_mid',name:'Сачок «Речной»',type:'net',cat:'Сачки',price:780,level:5,power:'Рыба до 10 кг',desc:'Усиленная сетка и прочная рукоять.',art:'🥅'},
  {id:'net_big',name:'Сачок «Профессионал»',type:'net',cat:'Сачки',price:1850,level:12,power:'Рыба до 30 кг',desc:'Для тяжёлых трофеев.',art:'🥅'},
  {id:'spinner_1',name:'Вращающаяся блесна №1',type:'lure',cat:'Искусственные приманки',price:350,level:10,power:'Щука и окунь',desc:'Откроется вместе со спиннинговой ловлей.',art:'🪝'},
+
+ {id:'reel_2',name:'Катушка «Волжская 2000»',type:'reel',cat:'Катушки',price:460,level:4,power:'Скорость 1.2×',desc:'Плавный ход и увеличенная шпуля для дальней ловли.',art:'⚙️'},
+ {id:'reel_3',name:'Катушка «Трофей 4000»',type:'reel',cat:'Катушки',price:1250,level:9,power:'Скорость 1.5×',desc:'Усиленный механизм для крупной рыбы.',art:'⚙️'},
+ {id:'line_3',name:'Плетёный шнур 0,16 мм',type:'line',cat:'Лески',price:520,level:7,power:'Прочность 10 кг',desc:'Малорастяжимый шнур для точной передачи поклёвки.',art:'〰️'},
+ {id:'line_4',name:'Флюорокарбон 0,30 мм',type:'line',cat:'Лески',price:680,level:9,power:'Прочность 8 кг',desc:'Практически незаметен в воде.',art:'〰️'},
+ {id:'hook_2',name:'Крючки №6 усиленные',type:'hook',cat:'Крючки',price:110,level:3,power:'Размер №6',desc:'Крепкие крючки для карпа и леща.',art:'🪝'},
+ {id:'hook_3',name:'Крючки №2 карповые',type:'hook',cat:'Крючки',price:190,level:7,power:'Размер №2',desc:'Широкое жало для крупной рыбы.',art:'🪝'},
+ {id:'bait_bloodworm',name:'Мотыль',type:'bait',cat:'Натуральные наживки',price:22,level:2,power:'10 шт. в покупке',desc:'Любимая наживка окуня и плотвы в прохладной воде.',art:'🪱',qty:10},
+ {id:'bait_peas',name:'Горох',type:'bait',cat:'Натуральные наживки',price:28,level:3,power:'10 шт. в покупке',desc:'Подходит карпу и белому амуру.',art:'🟢',qty:10},
+ {id:'bait_boilie',name:'Карповый бойл',type:'bait',cat:'Натуральные наживки',price:65,level:8,power:'5 шт. в покупке',desc:'Питательная насадка для крупного карпа.',art:'🟤',qty:5},
+ {id:'feed_carp',name:'Карповая прикормка',type:'feed',cat:'Подкормки',price:145,level:5,power:'Действует 15 минут',desc:'Специальная смесь для карпа, линя и леща.',art:'🥣',qty:1},
+ {id:'feed_predator',name:'Прикормка для хищника',type:'feed',cat:'Подкормки',price:190,level:8,power:'Действует 10 минут',desc:'Ароматная смесь для привлечения окуня и щуки.',art:'🥣',qty:1},
+ {id:'feed_premium',name:'Премиальная речная смесь',type:'feed',cat:'Подкормки',price:360,level:12,power:'Действует 20 минут',desc:'Насыщенная смесь для редкой и крупной мирной рыбы.',art:'🥣',qty:1},
+ {id:'spinner_2',name:'Колеблющаяся блесна «Щука»',type:'lure',cat:'Искусственные приманки',price:490,level:12,power:'Щука и крупный окунь',desc:'Тяжёлая приманка для активной хищной рыбы.',art:'🪝'},
+ {id:'spinner_3',name:'Силиконовая рыбка',type:'lure',cat:'Искусственные приманки',price:620,level:15,power:'Окунь и судак',desc:'Мягкая приманка для спиннинговой ловли.',art:'🐟'},
  {id:'sea_rod',name:'Морское удилище «Шторм»',type:'sea',cat:'Морские удилища',price:5200,level:20,power:'Усиленный класс',desc:'Для будущей морской локации.',art:'🎣'}
 ];
 const SHOP_CATS=['Все','Поплавочные удочки','Катушки','Лески','Крючки','Поплавки','Натуральные наживки','Искусственные приманки','Подкормки','Сачки','Морские удилища'];
