@@ -487,7 +487,8 @@ window.__RYBNOE_STARTED=true;
    else if(page==='gear')content.innerHTML='<div class="gear-summary">Удочка «Ивовая»<br>Катушка • леска • крючок • поплавок</div>';
    else if(page==='bag')content.innerHTML='<div class="gear-summary">Наживка: червь ×'+bait+'</div>'+kept.map(n=>'<div class="item-card"><div class="item-art">🐟</div><b>'+n+'</b></div>').join('');
    else content.innerHTML='<div class="gear-summary">Ваша снасть готова к рыбалке.</div>';
-   tabs.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.page)));\n   content.querySelectorAll('[data-water]').forEach(b=>b.addEventListener('click',()=>{const w=waters.find(x=>x[0]===b.dataset.water);if(!w||level<w[1])return;location=w[0];hint.textContent='Вы выбрали водоём: '+location+'.';open('places')}));
+   tabs.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.page)));
+   content.querySelectorAll('[data-water]').forEach(b=>b.addEventListener('click',()=>{const w=waters.find(x=>x[0]===b.dataset.water);if(!w||level<w[1])return;location=w[0];hint.textContent='Вы выбрали водоём: '+location+'.';open('places')}));
    content.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const cost=b.dataset.buy==='bait'?20:420;if(coins<cost){hint.textContent='Недостаточно монет.';return}coins-=cost;if(b.dataset.buy==='bait')bait+=10;save();hint.textContent='Покупка добавлена.';b.textContent='Куплено';b.disabled=true}));
   }
   bag.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bag')},true);
