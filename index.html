@@ -82,7 +82,7 @@ html,body{min-height:100%;height:100%;height:100dvh}
 .tab.active{background:#d6b477;color:#20342d;font-weight:800}
 .panel-content{display:grid;grid-template-columns:1fr;gap:9px}
 .item-card{display:flex;gap:11px;align-items:center;padding:10px;border-radius:15px;background:#ffffff0d;border:1px solid #ffffff1c}
-.item-art{width:62px;height:62px;flex:0 0 62px;border-radius:13px;background:linear-gradient(145deg,#a9c8b4,#31564c);display:grid;place-items:center;font-size:31px}
+.item-art{width:68px;height:68px;flex:0 0 68px;border-radius:16px;background:radial-gradient(circle at 32% 24%,#6f9480 0%,#355b4d 52%,#1b342e 100%);border:1px solid #d8c18b55;box-shadow:inset 0 1px 8px #ffffff18,0 5px 14px #0003;display:grid;place-items:center;font-size:31px;overflow:hidden}.item-art svg{width:100%;height:100%;filter:drop-shadow(0 3px 3px #0006);}
 .item-card b{display:block;color:#f7e7c2;font-size:14px}.item-card small{display:block;color:#c6d2c5;font-size:11px;line-height:1.4;margin-top:3px}
 .item-card button{margin-left:auto;border:0;border-radius:11px;background:#d7b779;color:#20352d;padding:9px 11px;font-weight:800}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.statbox{padding:12px;border-radius:14px;background:#ffffff10}.statbox b{display:block;color:#f2d69d;font-size:20px}.statbox small{color:#c7d2c5}
@@ -423,7 +423,12 @@ function tackleArt(type,name=''){
  else if(t==='float')finishDetails='<path d="M43 31q7-4 14 0" stroke="#fff4d7" stroke-width="3" stroke-linecap="round"/><path d="M43 48h14" stroke="#fff4d7" stroke-width="2" opacity=".8"/><circle cx="46" cy="37" r="2" fill="#fff" opacity=".6"/>';
  else if(t==='bait')finishDetails='<circle cx="37" cy="42" r="2" fill="#f6e6c9"/><circle cx="57" cy="48" r="2" fill="#f6e6c9"/><path d="M29 64q18 8 37-2" fill="none" stroke="#8d6244" stroke-width="1.5" opacity=".65"/>';
  else if(t==='net')finishDetails='<path d="M22 20l56 28M78 20L22 48M34 12l32 40M66 12L34 52" stroke="#f4ead0" stroke-width="1" opacity=".7"/><path d="M47 55l6 23" stroke="#fff0c9" stroke-width="2" opacity=".7"/>';
- return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gearMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4bd"/><stop offset="1" stop-color="#8d9e8b"/></linearGradient><linearGradient id="itemFinish" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+accent+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient></defs><circle cx="50" cy="50" r="43" fill="url(#itemFinish)" opacity=".12"/>'+body+finishDetails+detail+'</svg>';
+ const uid='gear'+hash.toString(36);
+ const backdrop='<circle cx="50" cy="50" r="44" fill="url(#'+uid+'bg)" opacity=".26"/><circle cx="50" cy="50" r="39" fill="none" stroke="'+accent+'" stroke-width=".8" opacity=".35"/>';
+ const glint='<path d="M16 70Q28 88 52 88" fill="none" stroke="#fff5dc" stroke-width="1.2" opacity=".3"/>';
+ const defs='<defs><linearGradient id="'+uid+'bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+accent+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient><linearGradient id="'+uid+'metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9e8"/><stop offset=".45" stop-color="'+accent+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient><filter id="'+uid+'shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>';
+ body=body.replace(/stroke="#e5dfc9"/g,'stroke="url(#'+uid+'metal)"').replace(/stroke="#e9e0ca"/g,'stroke="url(#'+uid+'metal)"');
+ return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+defs+backdrop+'<g opacity=".22" filter="url(#'+uid+'shadow)" transform="translate(1 2)">'+body+'</g>'+body+finishDetails+detail+glint+'</svg>';
 }
 
 function renderPanel(){
