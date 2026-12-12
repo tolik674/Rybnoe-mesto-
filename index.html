@@ -14,7 +14,19 @@
 #scene.loc-mountain::after{background:linear-gradient(180deg,rgba(92,133,151,.16),rgba(46,100,113,.10) 48%,rgba(27,58,58,.18))}
 #scene.loc-river::after{background:linear-gradient(180deg,rgba(105,126,143,.18),rgba(49,85,105,.14) 48%,rgba(24,43,53,.22))}
 .hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 13px calc(env(safe-area-inset-bottom) + 16px)}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.top{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.15fr) auto;align-items:start;gap:12px}
+.hud-left{display:flex;align-items:center;gap:8px;min-width:0}
+.level{padding:8px 11px;text-align:center;font-size:12px;font-weight:800;white-space:nowrap}
+.level small{display:block;color:#d2d9c9;font-size:9px;font-weight:500;margin-top:2px}
+.float-chip{display:flex;align-items:center;gap:6px;min-width:0;padding:7px 9px;border-radius:13px;background:rgba(10,29,29,.68);border:1px solid rgba(237,222,185,.28);backdrop-filter:blur(14px);font-size:10px;color:#f2e6c8}
+.float-chip .float-icon{font-size:19px;line-height:1}
+.float-chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px}
+.player-progress{justify-self:center;width:min(100%,300px);padding:7px 12px 8px;border-radius:14px;background:rgba(10,29,29,.72);border:1px solid rgba(237,222,185,.3);backdrop-filter:blur(14px);text-align:center}
+.player-progress-head{display:flex;justify-content:center;align-items:center;gap:7px;font-size:12px;font-weight:800;letter-spacing:.3px}
+.player-progress-head b{color:#f3d18d}
+.xp-track{height:7px;margin-top:6px;border-radius:10px;overflow:hidden;background:#081714;border:1px solid #ffffff35;box-shadow:inset 0 1px 2px #0008}
+.xp-fill{height:100%;width:0%;border-radius:10px;background:linear-gradient(90deg,#72b96b,#c9d77a,#f0d28b);box-shadow:0 0 8px #a8cf77aa;transition:width .35s ease}
+.xp-caption{display:block;margin-top:3px;color:#d8dfcd;font-size:9px;font-weight:500}
 .brand,.level,.menu-btn,.wallet{background:rgba(10,29,29,.68);border:1px solid rgba(237,222,185,.28);border-radius:16px;backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.18)}
 .brand{padding:11px 14px}.brand b{display:block;font-family:Georgia,serif;font-size:16px;letter-spacing:1.5px;text-shadow:0 2px 10px #0008}.brand small{display:block;color:#d4d9c8;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;margin-top:3px}
 .stats{display:flex;gap:7px;align-items:center}.level{padding:9px 12px;text-align:center;font-size:13px;font-weight:750}.level small{display:block;color:#d2d9c9;font-size:10px;font-weight:500;margin-top:2px}.wallet{padding:10px 12px;color:#f4d58c;font-weight:750;font-size:13px;white-space:nowrap}
@@ -39,6 +51,20 @@ html,body{min-height:100%;height:100%;height:100dvh}
 .item-card>div:nth-child(2){flex:1;min-width:120px}
 .item-card button{min-height:40px}
 @media(max-width:520px){
+  .top{grid-template-columns:minmax(105px,1fr) minmax(120px,1.1fr) auto;gap:5px;align-items:start}
+  .hud-left{gap:5px}
+  .level{padding:6px 7px;font-size:10px}
+  .level small{font-size:8px}
+  .float-chip{gap:4px;padding:6px;font-size:8px;max-width:112px}
+  .float-chip .float-icon{font-size:16px}
+  .float-chip span:last-child{max-width:70px}
+  .player-progress{padding:6px 7px;width:100%;min-width:0}
+  .player-progress-head{font-size:9px;gap:4px}
+  .xp-track{height:6px;margin-top:5px}
+  .xp-caption{font-size:8px;margin-top:2px}
+  .stats{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+  .tools{gap:4px}
+  .menu-btn{width:34px;height:34px;font-size:15px}
  .bottom{right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);width:min(250px,70vw);align-items:flex-end}
  .action{min-width:174px;padding:13px 15px;font-size:15px;border-radius:15px}
  .top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "stats stats";align-items:center;gap:7px}
@@ -59,7 +85,15 @@ html,body{min-height:100%;height:100%;height:100dvh}
  .item-card b{font-size:13px}
  .item-card small{font-size:10px}
 }
-@media(max-height:700px){
+@media(orientation:landscape) and (max-height:600px){
+  .hud{padding:calc(env(safe-area-inset-top) + 5px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)}
+  .top{grid-template-columns:minmax(160px,1fr) minmax(190px,1.2fr) auto;gap:10px}
+  .player-progress{max-width:270px}
+  .level{padding:6px 9px}
+  .float-chip{padding:6px 8px}
+  .menu-btn{width:37px;height:37px}
+ }
+ @media(max-height:700px){
  .hud{padding-top:calc(env(safe-area-inset-top) + 5px);padding-bottom:calc(env(safe-area-inset-bottom) + 7px)}
  .bottom{gap:6px}
  .hint{padding:7px 10px}
@@ -222,9 +256,16 @@ html.game-fallback .toast{z-index:60}
 <div id="scene"></div>
 <div class="hud">
  <div class="top">
-  <div class="brand"><b>РЫБНОЕ МЕСТО</b><small>Тихая заводь</small></div>
-  <div class="stats"><div class="level">УР. 1<small>Новичок</small></div><div class="wallet">◈ 1 250</div></div>
-  <div class="tools"><button class="menu-btn" id="shopQuick" aria-label="Магазин">🏪</button><button class="menu-btn" id="bag" aria-label="Рюкзак">🎒</button><button class="menu-btn" id="music" aria-label="Музыка" style="font-size:13px">♫</button></div>
+  <div class="hud-left">
+   <div class="level">УР. 1<small>Рыбак</small></div>
+   <div class="float-chip" id="floatChip"><span class="float-icon">🎈</span><span id="floatName">Поплавок</span></div>
+  </div>
+  <div class="player-progress" id="playerProgress">
+   <div class="player-progress-head">УРОВЕНЬ ИГРОКА <b id="playerLevel">1</b></div>
+   <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+   <small class="xp-caption" id="xpCaption">0 / 100 опыта</small>
+  </div>
+  <div class="stats"><div class="wallet">◈ 1 250</div><div class="tools"><button class="menu-btn" id="shopQuick" aria-label="Магазин">🏪</button><button class="menu-btn" id="bag" aria-label="Рюкзак">🎒</button><button class="menu-btn" id="music" aria-label="Музыка" style="font-size:13px">♫</button></div></div>
  </div>
  <div class="bottom"><div class="hint" id="hint">Добро пожаловать на тихую заводь. Забросьте удочку.</div><div class="gauge" id="gauge"><div class="marker" id="marker"></div></div><button class="action" id="action">Забросить удочку</button></div>
 </div>
@@ -395,7 +436,7 @@ const SAVE_KEY='rybnoe_mesto_save_v1';
 const defaultSave={level:1,xp:0,coins:1250,gold:5,caught:0,biggest:0,rare:0,location:'Тихая заводь',inventory:{'Поплавочная удочка «Ивовая»':1,'Червь':10},equipped:{rod:'Поплавочная удочка «Ивовая»',bait:'Червь'},fish:[],history:[],stats:{casts:0,bites:0,misses:0},feedUntil:0};
 let player;try{player={...defaultSave,...JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')};}catch(e){player={...defaultSave}}
 player.inventory=player.inventory||{};player.equipped=player.equipped||{};player.stats=player.stats||{casts:0,bites:0,misses:0};player.fish=player.fish||[];player.history=player.history||[];player.trophies=Array.isArray(player.trophies)?player.trophies:[];player.feedUntil=player.feedUntil||0;player.location=player.location||'Тихая заводь';if(player.equipped.rod==='Стартовая поплавочная удочка'){player.equipped.rod='Поплавочная удочка «Ивовая»';player.inventory['Поплавочная удочка «Ивовая»']=(player.inventory['Поплавочная удочка «Ивовая»']||0)+1}if(!player.equipped.rod)player.equipped.rod='Поплавочная удочка «Ивовая»';if(!player.equipped.bait)player.equipped.bait='Червь';if(!player.inventory[player.equipped.bait])player.inventory[player.equipped.bait]=10;const starterGear=[['reel','Катушка «Старт 1000»'],['line','Леска моно 0,18 мм'],['hook','Крючки №8'],['float','Поплавок «Перо»']];starterGear.forEach(([slot,name])=>{if(!player.inventory[name])player.inventory[name]=1;if(!player.equipped[slot])player.equipped[slot]=name});
-function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(player))}catch(e){};document.querySelector('.level').innerHTML='УР. '+player.level+'<small>'+player.xp+' / '+(player.level*100)+' опыта</small>';document.querySelector('.wallet').textContent='◈ '+player.coins.toLocaleString('ru-RU');const place=document.querySelector('.brand small');if(place)place.textContent=player.location;const sceneHost=document.querySelector('#scene');if(sceneHost){sceneHost.classList.remove('loc-lake','loc-mountain','loc-river','loc-forest','loc-canal');sceneHost.classList.add(player.location==='Горная река'?'loc-mountain':player.location==='Большая река'?'loc-river':player.location==='Лесное озеро'?'loc-forest':player.location==='Старый канал'?'loc-canal':'loc-lake')}}
+function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(player))}catch(e){};const levelEl=document.querySelector('.level');if(levelEl)levelEl.innerHTML='УР. '+player.level+'<small>Рыбак</small>';const xpNeed=player.level*100,xpNow=Math.max(0,player.xp||0),xpPct=Math.max(0,Math.min(100,xpNow/xpNeed*100));const playerLevelEl=document.querySelector('#playerLevel'),xpFill=document.querySelector('#xpFill'),xpCaption=document.querySelector('#xpCaption');if(playerLevelEl)playerLevelEl.textContent=player.level;if(xpFill)xpFill.style.width=xpPct+'%';if(xpCaption)xpCaption.textContent=xpNow+' / '+xpNeed+' опыта';const floatName=document.querySelector('#floatName');if(floatName)floatName.textContent=(player.equipped&&player.equipped.float)||'Поплавок «Перо»';document.querySelector('.wallet').textContent='◈ '+player.coins.toLocaleString('ru-RU');const sceneHost=document.querySelector('#scene');if(sceneHost){sceneHost.classList.remove('loc-lake','loc-mountain','loc-river','loc-forest','loc-canal');sceneHost.classList.add(player.location==='Горная река'?'loc-mountain':player.location==='Большая река'?'loc-river':player.location==='Лесное озеро'?'loc-forest':player.location==='Старый канал'?'loc-canal':'loc-lake')}}
 saveGame();
 
 const SHOP_DB=[
@@ -590,7 +631,7 @@ window.__RYBNOE_STARTED=true;
   const fishByWater={'Тихая заводь':['Карась','Плотва','Окунь','Лещ','Карп','Линь','Щука','Сом','Толстолобик','Белый амур'],'Лесное озеро':['Краснопёрка','Ротан','Золотой карась'],'Горная река':['Форель','Голец','Хариус','Таймень'],'Старый канал':['Угорь','Налим'],'Большая река':['Язь','Жерех','Судак','Белуга']};
   try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');if(Number.isFinite(p.coins))coins=p.coins;if(Number.isFinite(p.catches))catches=p.catches;if(Number.isFinite(p.level))level=p.level;if(Array.isArray(p.caught))caught=p.caught;if(Array.isArray(p.kept))kept=p.kept;if(Array.isArray(p.trophies))trophies=p.trophies;if(Number.isFinite(p.bait))bait=p.bait}catch(e){}
   const safe=(el,fn)=>{if(el)fn(el)};
-  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught,kept,trophies,bait}))}catch(e){};safe(document.querySelector('.level'),el=>el.textContent='УР. '+level+' • Рыбак');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
+  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught,kept,trophies,bait}))}catch(e){};safe(document.querySelector('.level'),el=>el.innerHTML='УР. '+level+'<small>Рыбак</small>');safe(document.querySelector('#playerLevel'),el=>el.textContent=level);safe(document.querySelector('#xpFill'),el=>el.style.width=((catches%5)/5*100)+'%');safe(document.querySelector('#xpCaption'),el=>el.textContent=(catches%5)+' / 5 уловов до уровня');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
   function open(p){page=p;modal.classList.add('open');render()}
   function render(){
    const labels={bag:'Рюкзак рыбака',shop:'Магазин снастей',places:'Водоёмы',fish:'Энциклопедия рыб',history:'История улова',profile:'Профиль и статистика',gear:'Экипировка'};
