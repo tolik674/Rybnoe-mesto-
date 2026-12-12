@@ -127,6 +127,15 @@ html.game-fallback .modal{z-index:50;pointer-events:auto}
 html.game-fallback .modal.open{display:flex}
 html.game-fallback .panel{pointer-events:auto;max-height:88dvh;overflow:auto}
 html.game-fallback .toast{z-index:60}
+
+/* Быстрый доступ к основным рыболовным снастям внизу слева */
+.quick-gear{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;display:flex;gap:8px;pointer-events:auto}
+.quick-gear button{width:58px;height:62px;border:1px solid #e8d5a58a;border-radius:16px;background:linear-gradient(155deg,rgba(42,72,59,.94),rgba(12,34,29,.94));color:#f7e7c2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 18px #0008,inset 0 1px #ffffff25;backdrop-filter:blur(10px);touch-action:manipulation}
+.quick-gear button:active{transform:translateY(2px);background:linear-gradient(155deg,#6a805d,#294b3e)}
+.quick-gear svg{width:29px;height:29px;fill:none;stroke:#efd9a8;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.quick-gear span{font-size:9px;font-weight:750;letter-spacing:.2px;color:#f3e8ce}
+@media(max-width:520px){.quick-gear{left:9px;bottom:calc(env(safe-area-inset-bottom) + 12px);gap:6px}.quick-gear button{width:52px;height:57px;border-radius:14px}.quick-gear svg{width:26px;height:26px}.quick-gear span{font-size:8px}}
+@media(max-width:360px){.quick-gear button{width:46px;height:53px}}
 </style>
 </head>
 <body>
@@ -139,7 +148,13 @@ html.game-fallback .toast{z-index:60}
  </div>
  <div class="bottom"><div class="hint" id="hint">Добро пожаловать на тихую заводь. Забросьте удочку.</div><div class="gauge" id="gauge"><div class="marker" id="marker"></div></div><button class="action" id="action">Забросить удочку</button></div>
 </div>
-<div class="credit">Пейзаж: Deep Doshi / Unsplash</div>
+
+<div class="quick-gear" id="quickGear" aria-label="Быстрый выбор снастей">
+ <button type="button" data-gear="rod" aria-label="Удочки"><svg viewBox="0 0 40 40"><path d="M7 34L31 5"/><path d="M7 34l7-2 2-5"/><path d="M23 15l4 3m-8 6 4 3"/><path d="M29 7l4-3"/></svg><span>УДОЧКИ</span></button>
+ <button type="button" data-gear="hook" aria-label="Крючки"><svg viewBox="0 0 40 40"><path d="M27 5v17a9 9 0 1 1-18 0c0-4 2-7 6-9"/><path d="M21 5h12M27 5l-4 4"/></svg><span>КРЮЧКИ</span></button>
+ <button type="button" data-gear="bait" aria-label="Наживки"><svg viewBox="0 0 40 40"><path d="M8 24c4-11 18-15 24-5 4 7-4 14-12 12-5-1-8-4-12-7Z"/><path d="M8 24l-4-5m4 5-5 4"/><path d="M20 18c2 2 2 5 0 7"/></svg><span>НАЖИВКА</span></button>
+</div>
+\n<div class="credit">Пейзаж: Deep Doshi / Unsplash</div>
 <div class="modal" id="gameModal"><div class="panel"><div class="panel-head"><h2 id="panelTitle">Рюкзак</h2><button class="close" id="closePanel">✕</button></div><div class="tabs" id="panelTabs"></div><div class="panel-content" id="panelContent"></div></div></div>
 <div class="catch-modal" id="catchModal"><div class="catch-card"><div class="catch-art-large" id="catchArt">🐟</div><div class="catch-rarity" id="catchRarity">Обычная рыба</div><h2 id="catchTitle">Улов!</h2><p id="catchText">Вы поймали рыбу.</p><div class="catch-actions"><button id="sellCatch">Продать</button><button id="keepCatch">В рюкзак</button><button id="mountCatch">Сделать чучело</button></div></div></div><div class="toast" id="toast"><div class="catch-art" id="toastArt">〰️</div><b id="toastTitle">Сообщение</b><p id="toastText"></p></div>
 <script type="module">
@@ -200,6 +215,7 @@ function setState(s){state=s;gauge.classList.toggle('show',s==='pull');if(s==='b
 function cast(){clearTimeout(biteTimer);clearTimeout(biteWindowTimer);toast.classList.remove('show');const baitCount=player.inventory[player.equipped.bait]||0;if(baitCount<=0){hint.textContent='Наживка закончилась. Откройте магазин и пополните запас.';openPanel('shop');return}player.inventory[player.equipped.bait]=baitCount-1;saveGame();float.visible=true;splashRing.visible=true;splashRing.scale.setScalar(.1);castFrom=tipWorld();castTo.set(1,.24,-11);float.position.copy(castFrom);castStart=performance.now();setState('casting');player.stats.casts++;saveGame();biteTimer=setTimeout(()=>{if(state==='waiting'){player.stats.bites++;biteKind=Math.random()<.12?'false':'real';setState('bite');if(biteKind==='false')hint.textContent='Лёгкое движение поплавка… возможно, это ложная поклёвка.'}},4200+Math.random()*10500)}
 action.addEventListener('click',()=>{if(state==='ready'||state==='caught')cast();else if(state==='waiting'){hint.textContent='Пока поклёвки нет. Немного терпения.'}else if(state==='bite'){if(biteKind==='false'){player.stats.misses++;document.querySelector('#catchArt').textContent='〰️';document.querySelector('#catchTitle').textContent='Пустая подсечка';document.querySelector('#catchText').textContent='Это была ложная поклёвка. Попробуйте ещё раз.';toast.classList.add('show');setState('caught');saveGame()}else{setState('pull')}}else if(state==='pull'){pullProgress=Math.min(1,pullProgress+.22);hint.textContent=pullProgress>=1?'Подводим рыбу к берегу!':'Тяните леску короткими плавными движениями ('+Math.round(pullProgress*100)+'%).'}}); 
 document.querySelector('#bag').addEventListener('click',()=>openPanel('bag'));document.querySelector('#shopQuick').addEventListener('click',()=>openPanel('shop'));
+document.querySelectorAll('#quickGear [data-gear]').forEach(button=>button.addEventListener('click',()=>{const categories={rod:'Поплавочные удочки',hook:'Крючки',bait:'Натуральные наживки'};shopCategory=categories[button.dataset.gear]||'Все';openPanel('shop')}));
 let t=0,last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;t+=dt;
 
 
