@@ -116,6 +116,16 @@ html,body{min-height:100%;height:100%;height:100dvh}
 .gear-summary{padding:12px 14px;margin-bottom:3px;border-radius:15px;background:linear-gradient(120deg,#d9c08a20,#ffffff08);border:1px solid #e8d5a544;color:#e8e0ca;font-size:12px;line-height:1.5}
 .gear-summary b{color:#f4d99f}
 .bag-summary{margin-bottom:2px}.bag-cats{margin:0 0 3px}.bag-item .item-art{background:radial-gradient(circle at 30% 22%,#e5d4a9,#78927a 52%,#294b40 100%)}.bag-item button{margin-left:auto}.item-card .slot-label{display:block;color:#d8bd83;text-transform:uppercase;font-size:9px;letter-spacing:1.1px;margin-bottom:3px}
+
+/* Fallback mode: force all touch controls above the background and scene. */
+html.game-fallback #scene{z-index:0;pointer-events:none}
+html.game-fallback #scene canvas{pointer-events:none}
+html.game-fallback .hud{z-index:4;pointer-events:none}
+html.game-fallback .tools,html.game-fallback .bottom,html.game-fallback #action{pointer-events:auto}
+html.game-fallback .modal{z-index:50;pointer-events:auto}
+html.game-fallback .modal.open{display:flex}
+html.game-fallback .panel{pointer-events:auto;max-height:88dvh;overflow:auto}
+html.game-fallback .toast{z-index:60}
 </style>
 </head>
 <body>
@@ -133,7 +143,7 @@ html,body{min-height:100%;height:100%;height:100dvh}
 <div class="toast" id="toast"><div class="catch-art" id="catchArt">🐟</div><b id="catchTitle">Улов!</b><p id="catchText">Рыба добавлена в садок</p></div>
 <script type="module">
 const THREE=await (async()=>{const urls=['https://esm.sh/three@0.160.0','https://unpkg.com/three@0.160.0/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'];let lastError;for(const url of urls){try{return await import(url)}catch(error){lastError=error;console.warn('Не загрузилась библиотека 3D:',url,error)}}throw lastError})();
-window.__RYBNOE_STARTED=true;
+
 const host=document.querySelector('#scene');
 const scene=new THREE.Scene();scene.background=null;
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,140);camera.position.set(0,2.65,9.5);camera.lookAt(0,1.45,-18);
@@ -386,39 +396,44 @@ function chooseFish(){
 }
 function finishCatch(){const f=chooseFish(),weight=+(f[2]+Math.random()*(f[3]-f[2])).toFixed(2);const net=SHOP_DB.find(x=>x.name===player.equipped.net);const maxWeight=net?Number((net.power.match(/[0-9.]+/)||[0])[0]):Infinity;if(weight>maxWeight){player.stats.misses++;document.querySelector('#catchTitle').textContent='Слишком тяжёлый улов!';document.querySelector('#catchText').textContent=f[0]+' весом '+weight+' кг не выдержит ваш сачок. Нужен сачок мощнее.';toast.classList.add('show');setState('caught');saveGame();return}const reward=Math.round(f[4]+weight*f[5]/2),xp=Math.round(12+weight*4);player.caught++;player.coins+=reward;player.inventory[f[0]]=(player.inventory[f[0]]||0)+1;if(!player.fish.includes(f[0]))player.fish.push(f[0]);if(weight>player.biggest)player.biggest=weight;if(f[1]==='Редкая'||f[1]==='Эпическая'||f[1]==='Легендарная')player.rare++;player.history.unshift({name:f[0],weight,date:new Date().toLocaleDateString('ru-RU')});player.history=player.history.slice(0,30);addXP(xp);document.querySelector('#catchArt').textContent=f[8]||'🐟';document.querySelector('#catchTitle').textContent=f[0]+' поймана!';document.querySelector('#catchText').textContent=weight+' кг • '+f[1]+' • +'+reward+' монет • +'+xp+' опыта';toast.classList.add('show');setState('caught');saveGame()}
 
+window.__RYBNOE_STARTED=true;
 </script>
 <script>
-/* Independent touch fallback: keeps the game usable if the 3D module/CDN fails. */
+/* Independent touch fallback: activated only after the main game has fully initialized. */
 (function(){
  const timer=setTimeout(function(){
-  if(window.__RYBNOE_STARTED)return;
-  document.documentElement.classList.add('game-fallback');
-  const hint=document.getElementById('hint'),action=document.getElementById('action'),modal=document.getElementById('gameModal');
-  const title=document.getElementById('panelTitle'),tabs=document.getElementById('panelTabs'),content=document.getElementById('panelContent');
-  let page='bag',coins=1250,catches=0,level=1,fish=['Карась','Плотва','Окунь','Лещ'],caught=[];
-  try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');coins=p.coins||coins;catches=p.catches||0;level=p.level||1;caught=p.caught||[]}catch(e){}
-  const save=()=>{try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught}))}catch(e){};document.querySelector('.level').innerHTML='УР. '+level+'<small>Рыбак</small>';document.querySelector('.wallet').textContent='◈ '+coins.toLocaleString('ru-RU')};
+  if(window.__RYBNOE_STARTED===true)return;
+  const root=document.documentElement;
+  root.classList.add('game-fallback');
+  const $=id=>document.getElementById(id);
+  const hint=$('hint'),action=$('action'),modal=$('gameModal'),title=$('panelTitle'),tabs=$('panelTabs'),content=$('panelContent');
+  const bag=$('bag'),close=$('closePanel'),music=$('music');
+  if(!hint||!action||!modal||!title||!tabs||!content||!bag||!close){console.error('Fallback UI: required elements are missing');return}
+  let page='bag',coins=1250,catches=0,level=1,fish=['Карась','Плотва','Окунь','Лещ'],caught=[],bait=10,castState='ready';
+  try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');if(Number.isFinite(p.coins))coins=p.coins;if(Number.isFinite(p.catches))catches=p.catches;if(Number.isFinite(p.level))level=p.level;if(Array.isArray(p.caught))caught=p.caught;if(Number.isFinite(p.bait))bait=p.bait}catch(e){}
+  const safe=(el,fn)=>{if(el)fn(el)};
+  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught,bait}))}catch(e){};safe(document.querySelector('.level'),el=>el.textContent='УР. '+level+' • Рыбак');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
   function open(p){page=p;modal.classList.add('open');render()}
   function render(){
    const labels={bag:'Рюкзак рыбака',shop:'Магазин снастей',places:'Водоёмы',fish:'Энциклопедия рыб',history:'История улова',profile:'Профиль и статистика',gear:'Экипировка'};
    title.textContent=labels[page]||'Рыбное место';
    tabs.innerHTML=Object.entries({bag:'Рюкзак',shop:'Магазин',places:'Водоёмы',fish:'Рыбы',history:'Уловы',profile:'Профиль',gear:'Снасти'}).map(([k,v])=>'<button class="tab" data-page="'+k+'">'+v+'</button>').join('');
-   content.innerHTML=page==='shop'?'<div class="item-card"><div><b>Червь</b><small>Наживка для поплавочной ловли</small></div><button data-buy="bait">Купить · 20</button></div><div class="item-card"><div><b>Поплавочная удочка «Речной берег»</b><small>Удочка для спокойной рыбалки</small></div><button data-buy="rod">Купить · 420</button></div>':
-    page==='fish'?fish.map(n=>'<div class="item-card"><div class="item-art">🐟</div><div><b>'+n+'</b><small>Обитатель тихой заводи</small></div></div>').join(''):
-    page==='history'? (caught.map(n=>'<div class="item-card"><div class="item-art">🐟</div><b>'+n+'</b></div>').join('')||'<div class="gear-summary">Пока нет уловов.</div>'):
-    page==='profile'?'<div class="profile-grid"><div class="statbox"><b>'+level+'</b><small>Уровень</small></div><div class="statbox"><b>'+catches+'</b><small>Уловов</small></div><div class="statbox"><b>'+coins+'</b><small>Монет</small></div></div>':
-    page==='places'?'<div class="gear-summary">Тихая заводь — доступна. Другие водоёмы откроются с ростом уровня.</div>':
-    page==='gear'?'<div class="gear-summary">Поплавочная удочка «Ивовая»<br>Катушка • леска • крючок • поплавок</div>':
-    '<div class="gear-summary">Ваш рюкзак рыбака. Наживка: червь ×10.</div>';
+   if(page==='shop')content.innerHTML='<div class="item-card"><div class="item-art">🪱</div><div><b>Червь ×10</b><small>Наживка для рыбалки</small></div><button data-buy="bait">Купить · 20</button></div><div class="item-card"><div class="item-art">🎣</div><div><b>Удочка «Речной берег»</b><small>Удилище для спокойной ловли</small></div><button data-buy="rod">Купить · 420</button></div>';
+   else if(page==='fish')content.innerHTML=fish.map(n=>'<div class="item-card"><div class="item-art">🐟</div><div><b>'+n+'</b><small>Обитатель тихой заводи</small></div></div>').join('');
+   else if(page==='history')content.innerHTML=caught.map(n=>'<div class="item-card"><div class="item-art">🐟</div><b>'+n+'</b></div>').join('')||'<div class="gear-summary">Пока нет уловов.</div>';
+   else if(page==='profile')content.innerHTML='<div class="profile-grid"><div class="statbox"><b>'+level+'</b><small>Уровень</small></div><div class="statbox"><b>'+catches+'</b><small>Уловов</small></div><div class="statbox"><b>'+coins+'</b><small>Монет</small></div></div>';
+   else if(page==='places')content.innerHTML='<div class="gear-summary"><b>Тихая заводь</b><br>Доступный водоём. Другие места будут открываться по мере развития.</div>';
+   else if(page==='gear')content.innerHTML='<div class="gear-summary">Удочка «Ивовая»<br>Катушка • леска • крючок • поплавок</div>';
+   else content.innerHTML='<div class="gear-summary">Червь ×'+bait+'<br>Ваша снасть готова к рыбалке.</div>';
    tabs.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.page)));
-   content.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const cost=b.dataset.buy==='bait'?20:420;if(coins<cost){hint.textContent='Недостаточно монет.';return}coins-=cost;save();hint.textContent='Покупка добавлена в инвентарь.';b.textContent='Куплено';b.disabled=true}));
+   content.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const cost=b.dataset.buy==='bait'?20:420;if(coins<cost){hint.textContent='Недостаточно монет.';return}coins-=cost;if(b.dataset.buy==='bait')bait+=10;save();hint.textContent='Покупка добавлена.';b.textContent='Куплено';b.disabled=true}));
   }
-  document.getElementById('bag').addEventListener('click',()=>open('bag'));
-  document.getElementById('closePanel').addEventListener('click',()=>modal.classList.remove('open'));
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-  action.addEventListener('click',()=>{if(action.dataset.fallbackState==='pull'){catches++;caught.unshift(fish[Math.floor(Math.random()*fish.length)]);coins+=35;level=Math.max(level,Math.floor(catches/5)+1);action.dataset.fallbackState='ready';action.textContent='Забросить удочку';hint.textContent='Улов добавлен в историю. Можно забрасывать снова.';save()}else{action.dataset.fallbackState='pull';action.textContent='Подсечь и вытянуть';hint.textContent='Поплавок дрогнул! Нажмите, чтобы вытянуть рыбу.'}});
-  document.getElementById('music').addEventListener('click',()=>{hint.textContent='Звуковая система 3D загружается; сейчас работает облегчённый режим.'});
-  save();hint.textContent='Включён облегчённый режим: основной 3D-модуль не загрузился. Кнопки и меню доступны.';
+  bag.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bag')},true);
+  close.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();modal.classList.remove('open')},true);
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')},true);
+  action.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(castState==='ready'){if(bait<1){hint.textContent='Закончилась наживка. Откройте магазин.';open('shop');return}bait--;castState='pull';action.textContent='Подсечь и вытянуть';hint.textContent='Поплавок дрогнул! Нажмите, чтобы вытянуть рыбу.'}else{catches++;caught.unshift(fish[Math.floor(Math.random()*fish.length)]);caught=caught.slice(0,30);coins+=35;level=Math.max(level,Math.floor(catches/5)+1);castState='ready';action.textContent='Забросить удочку';hint.textContent='Улов добавлен в историю. Можно забрасывать снова.';save()}},true);
+  if(music)music.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();hint.textContent='В облегчённом режиме звук отключён.'},true);
+  save();hint.textContent='Облегчённый режим: управление восстановлено. Можно рыбачить и открывать меню.';
  },3500);
  window.addEventListener('pagehide',()=>clearTimeout(timer));
 })();
