@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10231f">
+<title>Рыбное место — прототип</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10231f;color:#f5f1df;font-family:system-ui,-apple-system,Segoe UI,sans-serif}#scene{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding: max(14px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.brand,.level{background:#10231fce;border:1px solid #d6b77a55;border-radius:14px;padding:10px 13px;backdrop-filter:blur(8px)}.brand b{display:block;font-size:16px;letter-spacing:.4px}.brand small,.level small{color:#c8c5ad;font-size:11px}.level{text-align:right;font-size:13px}
+.bottom{display:flex;flex-direction:column;align-items:center;gap:12px}.hint{background:#10231fbd;border:1px solid #d6b77a55;border-radius:12px;padding:9px 13px;font-size:12px;color:#e4dec8;text-align:center;max-width:92%}
+.action{pointer-events:auto;border:0;border-radius:16px;padding:15px 34px;min-width:220px;background:linear-gradient(180deg,#e7c98c,#b98b4d);color:#17251e;font-weight:800;font-size:17px;box-shadow:0 5px 0 #76552f,0 10px 28px #0006;touch-action:manipulation}.action:active{transform:translateY(3px);box-shadow:0 2px 0 #76552f}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:#10231fee;border:1px solid #e7c98c;border-radius:18px;padding:20px 24px;text-align:center;display:none;min-width:230px;box-shadow:0 12px 45px #0008}.toast.show{display:block}.toast b{font-size:20px}.toast p{margin:7px 0 0;color:#d6d0b9}
+@media(min-width:700px){.hud{padding:22px 28px}.bottom{padding-bottom:8px}}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div class="hud">
+ <div class="top"><div class="brand"><b>РЫБНОЕ МЕСТО</b><small>Тихая заводь</small></div><div class="level">Уровень 1<br><small>Рыбак-новичок</small></div></div>
+ <div class="bottom"><div class="hint" id="hint">Выберите место и забросьте удочку</div><button class="action" id="action">Забросить удочку</button></div>
+</div>
+<div class="toast" id="toast"><b id="catchTitle">Поклёвка!</b><p id="catchText">Трофей уже рядом</p></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const host=document.querySelector('#scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb8b0);scene.fog=new THREE.Fog(0x9bb8b0,18,65);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,120);camera.position.set(0,7.8,15);camera.lookAt(0,1.5,-2);
+const renderer=new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xe5f1e8,0x455b43,2));
+const sun=new THREE.DirectionalLight(0xffe0ad,2.2);sun.position.set(-7,12,6);sun.castShadow=true;scene.add(sun);
+const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(0x526b4c));ground.rotation.x=-Math.PI/2;ground.position.y=-.15;ground.receiveShadow=true;scene.add(ground);
+const waterMat=new THREE.MeshStandardMaterial({color:0x397f83,roughness:.24,metalness:.12,transparent:true,opacity:.94});
+const water=new THREE.Mesh(new THREE.PlaneGeometry(70,48,48,36),waterMat);water.rotation.x=-Math.PI/2;water.position.set(0,.02,-18);water.receiveShadow=true;scene.add(water);
+const shore=new THREE.Mesh(new THREE.BoxGeometry(70,.45,2.4),mat(0x7c7957));shore.position.set(0,.02,5);scene.add(shore);
+function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.2*s,2.2*s,7),mat(0x554533));trunk.position.y=1.1*s;trunk.castShadow=true;g.add(trunk);for(let i=0;i<3;i++){const crown=new THREE.Mesh(new THREE.ConeGeometry((1.05-i*.12)*s,2.2*s,8),mat(i===1?0x365b42:0x41694a));crown.position.y=(2.1+i*.55)*s;crown.castShadow=true;g.add(crown)}g.position.set(x,0,z);scene.add(g)}
+for(let i=0;i<24;i++){const x=(i%12-5.5)*5.5;const z=i<12?8+Math.random()*5:-39+Math.random()*5;tree(x,z,.8+Math.random()*.6)}
+// Stones and reeds along the bank
+for(let i=0;i<26;i++){const x=(Math.random()-.5)*60;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.18+Math.random()*.24,0),mat(0x88836a));rock.position.set(x,.05,4.2+Math.random()*1.4);rock.scale.y=.55;scene.add(rock)}
+const rod=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.045,.085,5.7,8),mat(0x342d25));shaft.rotation.x=-.22;shaft.position.set(0,1.2,0);rod.add(shaft);const reel=new THREE.Mesh(new THREE.TorusGeometry(.28,.07,8,18),mat(0xb8a477));reel.position.set(.12,.25,.05);rod.add(reel);rod.position.set(2.8,0,5.2);rod.rotation.z=-.23;scene.add(rod);
+const lineMat=new THREE.LineBasicMaterial({color:0xe7e0c4});const points=[new THREE.Vector3(2.8,3.8,5),new THREE.Vector3(1,2,-8)];const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),lineMat);scene.add(line);
+const float=new THREE.Group();const bobber=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.55,10),new THREE.MeshStandardMaterial({color:0xf1eee0}));const red=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),mat(0xd64b37));red.position.y=.2;float.add(bobber,red);float.position.set(1, .25,-8);float.visible=false;scene.add(float);
+let state='ready',biteTimer=null,fishNames=['Карась','Плотва','Окунь','Лещ'];const action=document.querySelector('#action'),hint=document.querySelector('#hint'),toast=document.querySelector('#toast');
+function setState(s){state=s;if(s==='ready'){action.textContent='Забросить удочку';hint.textContent='Выберите место и забросьте удочку'}if(s==='waiting'){action.textContent='Ждём поклёвку…';hint.textContent='Поплавок тихо покачивается на воде'}if(s==='bite'){action.textContent='Подсечь!';hint.textContent='Есть поклёвка! Нажмите, чтобы подсечь'}if(s==='pull'){action.textContent='Вытянуть улов';hint.textContent='Рыба на крючке — пора вытягивать'}if(s==='caught'){action.textContent='Забросить снова';hint.textContent='Хороший улов! Можно продолжать рыбалку'}}
+action.addEventListener('click',()=>{if(state==='ready'||state==='caught'){toast.classList.remove('show');float.visible=true;float.position.set(1,.25,-8);setState('waiting');biteTimer=setTimeout(()=>{if(state==='waiting')setState('bite')},4500+Math.random()*4500)}else if(state==='waiting'){hint.textContent='Не торопитесь — следите за поплавком'}else if(state==='bite'){setState('pull')}else if(state==='pull'){const name=fishNames[Math.floor(Math.random()*fishNames.length)];document.querySelector('#catchTitle').textContent=name+' поймана!';document.querySelector('#catchText').textContent='Первый улов отправлен в садок';toast.classList.add('show');float.visible=false;setState('caught')}});
+let t=0;function animate(){requestAnimationFrame(animate);t+=.016;water.geometry.attributes.position.needsUpdate=true;const pos=water.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,Math.sin(x*.45+t*1.2)*.055+Math.cos(y*.38+t)*.04)}pos.needsUpdate=true;water.geometry.computeVertexNormals();if(float.visible){float.position.y=.24+Math.sin(t*2.1)*.045;if(state==='bite')float.position.y=.03+Math.sin(t*8)*.035}rod.rotation.z=state==='pull'?-.38+Math.sin(t*5)*.025:-.23;renderer.render(scene,camera)}
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script>
+</body></html>
