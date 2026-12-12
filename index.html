@@ -23,6 +23,22 @@
 .credit{position:fixed;right:12px;bottom:5px;color:#ffffffa6;font-size:9px;text-shadow:0 1px 4px #000;pointer-events:none}
 @media(max-width:380px){.brand{padding:9px 10px}.brand b{font-size:13px}.brand small{font-size:9px}.level{padding:8px}.wallet{padding:9px 8px;font-size:11px}.menu-btn{width:39px;height:39px}.top{gap:5px}}
 @media(min-width:700px){.hud{padding:22px 28px}.bottom{padding-bottom:8px}}
+
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:#061513a8;backdrop-filter:blur(7px);padding:12px}
+.modal.open{display:flex}
+.panel{width:min(100%,520px);max-height:84dvh;overflow:auto;background:linear-gradient(155deg,#203c35,#102522);border:1px solid #d7c18b88;border-radius:24px;padding:17px;box-shadow:0 18px 60px #000b}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panel-head h2{font: bold 23px Georgia,serif;margin:0;color:#f4dfad}
+.close{border:1px solid #ffffff44;border-radius:12px;background:#ffffff18;color:white;padding:8px 12px;font-size:18px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:10px}
+.tab{flex:0 0 auto;border:1px solid #d7c18b55;border-radius:12px;padding:9px 12px;background:#ffffff10;color:#f6edda}
+.tab.active{background:#d6b477;color:#20342d;font-weight:800}
+.panel-content{display:grid;grid-template-columns:1fr;gap:9px}
+.item-card{display:flex;gap:11px;align-items:center;padding:10px;border-radius:15px;background:#ffffff0d;border:1px solid #ffffff1c}
+.item-art{width:62px;height:62px;flex:0 0 62px;border-radius:13px;background:linear-gradient(145deg,#a9c8b4,#31564c);display:grid;place-items:center;font-size:31px}
+.item-card b{display:block;color:#f7e7c2;font-size:14px}.item-card small{display:block;color:#c6d2c5;font-size:11px;line-height:1.4;margin-top:3px}
+.item-card button{margin-left:auto;border:0;border-radius:11px;background:#d7b779;color:#20352d;padding:9px 11px;font-weight:800}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.statbox{padding:12px;border-radius:14px;background:#ffffff10}.statbox b{display:block;color:#f2d69d;font-size:20px}.statbox small{color:#c7d2c5}
 </style>
 </head>
 <body>
@@ -36,6 +52,7 @@
  <div class="bottom"><div class="hint" id="hint">Добро пожаловать на тихую заводь. Забросьте удочку.</div><div class="gauge" id="gauge"><div class="marker" id="marker"></div></div><button class="action" id="action">Забросить удочку</button></div>
 </div>
 <div class="credit">Пейзаж: Deep Doshi / Unsplash</div>
+<div class="modal" id="gameModal"><div class="panel"><div class="panel-head"><h2 id="panelTitle">Рюкзак</h2><button class="close" id="closePanel">✕</button></div><div class="tabs" id="panelTabs"></div><div class="panel-content" id="panelContent"></div></div></div>
 <div class="toast" id="toast"><b id="catchTitle">Улов!</b><p id="catchText">Рыба добавлена в садок</p></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -91,17 +108,47 @@ let castFrom=new THREE.Vector3(),castTo=new THREE.Vector3(1,.24,-11);
 const ripples=[]; // Decorative surface rings removed.
 let state='ready',biteTimer=null,pullStart=0,castStart=0,fishNames=['Карась','Плотва','Окунь','Лещ'];const action=document.querySelector('#action'),hint=document.querySelector('#hint'),toast=document.querySelector('#toast'),gauge=document.querySelector('#gauge'),marker=document.querySelector('#marker');
 function setState(s){state=s;gauge.classList.toggle('show',s==='pull');if(s==='ready'){action.textContent='Забросить удочку';hint.textContent='Тихое утро на берегу. Забросьте удочку.'}if(s==='casting'){action.textContent='Заброс…';hint.textContent='Леска летит к выбранной точке.'}if(s==='waiting'){action.textContent='Ждём поклёвку…';hint.textContent='Следите за поплавком — вода почти неподвижна.'}if(s==='bite'){action.textContent='Подсечь!';hint.textContent='Поплавок ушёл под воду! Подсекайте.'}if(s==='pull'){action.textContent='Тянуть леску';hint.textContent='Плавно вытягиваем улов к берегу.';pullStart=performance.now()}if(s==='caught'){action.textContent='Забросить снова';hint.textContent='Улов в садке. Можно продолжать рыбалку.'}}
-function cast(){clearTimeout(biteTimer);toast.classList.remove('show');float.visible=true;splashRing.visible=true;splashRing.scale.setScalar(.1);castFrom=tipWorld();castTo.set(1,.24,-11);float.position.copy(castFrom);castStart=performance.now();setState('casting');biteTimer=setTimeout(()=>{if(state==='waiting')setState('bite')},6150+Math.random()*4000)}
+function cast(){clearTimeout(biteTimer);toast.classList.remove('show');float.visible=true;splashRing.visible=true;splashRing.scale.setScalar(.1);castFrom=tipWorld();castTo.set(1,.24,-11);float.position.copy(castFrom);castStart=performance.now();setState('casting');player.stats.casts++;saveGame();biteTimer=setTimeout(()=>{if(state==='waiting'){player.stats.bites++;setState('bite')}},4200+Math.random()*10500)}
 action.addEventListener('click',()=>{if(state==='ready'||state==='caught')cast();else if(state==='waiting'){hint.textContent='Пока поклёвки нет. Немного терпения.'}else if(state==='bite'){setState('pull')}else if(state==='pull'){hint.textContent='Улов уже близко…'}}); 
-document.querySelector('#bag').addEventListener('click',()=>{document.querySelector('#catchTitle').textContent='Рюкзак рыбака';document.querySelector('#catchText').textContent='Пока пусто — поймайте первую рыбу.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)});
+document.querySelector('#bag').addEventListener('click',()=>openPanel('bag'));
 let t=0,last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;t+=dt;
 
 
 if(state==='casting'){const p=Math.min((now-castStart)/1550,1),e=p*p*(3-2*p);const q=new THREE.Vector3().lerpVectors(castFrom,castTo,e);q.y+=Math.sin(p*Math.PI)*2.35;float.position.copy(q);rod.rotation.z=-.14-.42*Math.sin(p*Math.PI);rodBend=-.18*Math.sin(p*Math.PI);if(p>=1){float.position.copy(castTo);splashRing.visible=true;setState('waiting')}}if(float.visible&&state!=='casting'){if(state==='bite'){float.position.y=-.18;float.visible=false;splashRing.visible=false;rodBend=.22}else{float.position.y=.24+Math.sin(t*1.65)*.018;float.position.x=1+Math.sin(t*.65)*.012}}if(state==='waiting'){splashRing.scale.setScalar(.75+Math.sin(t*1.4)*.12);splashRing.material.opacity=.18+Math.sin(t*1.4)*.06}else{splashRing.material.opacity=.22}rodBend=state==='pull'?.24+Math.sin(t*2.1)*.025:state==='waiting'?.015:state==='casting'?rodBend:state==='bite'?.2:rodBend*.92;updateRod(rodBend);const lineStart=tipWorld(),lineEnd=new THREE.Vector3(float.position.x,float.position.y+.3,float.position.z),pts=[];for(let i=0;i<32;i++){const u=i/31;const sag=state==='casting'?.16:state==='waiting'?.38:state==='pull'?.12:.08;pts.push(new THREE.Vector3(lineStart.x+(lineEnd.x-lineStart.x)*u,lineStart.y+(lineEnd.y-lineStart.y)*u-sag*Math.sin(Math.PI*u),lineStart.z+(lineEnd.z-lineStart.z)*u))}lineGeo.setFromPoints(pts);
-if(state==='pull'){const p=Math.min((now-pullStart)/2600,1);marker.style.left=(90-p*82)+'%';if(p>=1){const name=fishNames[Math.floor(Math.random()*fishNames.length)];document.querySelector('#catchTitle').textContent=name+' поймана!';document.querySelector('#catchText').textContent='Рыба добавлена в садок.';toast.classList.add('show');float.visible=false;splashRing.visible=false;setState('caught')}}
+if(state==='pull'){const p=Math.min((now-pullStart)/2600,1);marker.style.left=(90-p*82)+'%';if(p>=1){float.visible=false;splashRing.visible=false;if(Math.random()<.88){finishCatch()}else{player.stats.misses++;document.querySelector('#catchTitle').textContent='Эх, сорвалась!';document.querySelector('#catchText').textContent='Рыба ушла. Попробуйте ещё раз.';toast.classList.add('show');setState('caught');saveGame()}}}
 renderer.render(scene,camera)}
 requestAnimationFrame(animate);
 let musicContext=null,musicEnabled=false,musicTimeout=null;document.querySelector('#music').addEventListener('click',()=>{musicEnabled=!musicEnabled;document.querySelector('#music').textContent=musicEnabled?'♫':'♫';document.querySelector('#music').style.color=musicEnabled?'#f4d58c':'#fff4d7';if(!musicEnabled){clearTimeout(musicTimeout);return}if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();musicContext.resume();const notes=[196,246.94,293.66,246.94,220,261.63,293.66,220];let note=0;const play=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.012,musicContext.currentTime+1);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+4);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+4.1);musicTimeout=setTimeout(play,4300)};play()});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});
+
+const FISH_DB=[["Карась","Обычная",0.2,2.5,8,18,"Червь, опарыш","Тихая заводь","🐟"],["Плотва","Обычная",0.1,1.2,5,12,"Опарыш, хлеб","Тихая заводь","🐠"],["Окунь","Необычная",0.1,3,12,25,"Червь, мотыль, блесна","Тихая заводь","🐟"],["Лещ","Необычная",0.3,5,18,35,"Червь, кукуруза","Тихая заводь","🐟"],["Карп","Редкая",0.5,12,35,60,"Кукуруза, бойл, горох","Тихая заводь","🐟"],["Линь","Редкая",0.2,4,24,42,"Червь, кукуруза","Тихая заводь","🐟"],["Щука","Эпическая",0.5,10,55,90,"Живец, блесна","Тихая заводь","🐊"],["Сом","Эпическая",1,25,90,140,"Червь, живец","Тихая заводь","🐟"],["Толстолобик","Редкая",1,18,65,105,"Специальная прикормка","Тихая заводь","🐟"],["Белый амур","Редкая",0.5,15,58,95,"Кукуруза, горох","Тихая заводь","🐟"],["Форель","Легендарная",0.3,6,110,170,"Червь, блесна","Горная река","🐟"],["Осётр","Легендарная",1,30,180,260,"Червь, живец","Большая река","🐟"]];
+const SAVE_KEY='rybnoe_mesto_save_v1';
+const defaultSave={level:1,xp:0,coins:1250,gold:5,caught:0,biggest:0,rare:0,inventory:{'Стартовая поплавочная удочка':1,'Червь':10},equipped:{rod:'Стартовая поплавочная удочка',bait:'Червь'},fish:[],history:[],stats:{casts:0,bites:0,misses:0}};
+let player;try{player={...defaultSave,...JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')};}catch(e){player={...defaultSave}}
+function saveGame(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(player))}catch(e){};document.querySelector('.level').innerHTML='УР. '+player.level+'<small>'+player.xp+' / '+(player.level*100)+' опыта</small>';document.querySelector('.wallet').textContent='◈ '+player.coins.toLocaleString('ru-RU')}
+saveGame();
+let panelMode='bag';
+const modal=document.querySelector('#gameModal'),panelTitle=document.querySelector('#panelTitle'),panelTabs=document.querySelector('#panelTabs'),panelContent=document.querySelector('#panelContent');
+function openPanel(mode='bag'){panelMode=mode;modal.classList.add('open');renderPanel()}
+function closePanel(){modal.classList.remove('open')}
+document.querySelector('#closePanel').addEventListener('click',closePanel);
+modal.addEventListener('click',e=>{if(e.target===modal)closePanel()});
+function addXP(amount){player.xp+=amount;while(player.xp>=player.level*100){player.xp-=player.level*100;player.level++;player.coins+=player.level*80;document.querySelector('#hint').textContent='Новый уровень! Теперь вы рыбак '+player.level+' уровня.'}saveGame()}
+function fishCard(f,known){const art=known?f[8]:'?';return '<div class="item-card"><div class="item-art">'+art+'</div><div><b>'+f[0]+'</b><small>'+(known?f[1]+' • '+f[2]+'–'+f[3]+' кг • '+f[6]:'Неизвестный вид — поймайте эту рыбу')+'</small></div></div>'}
+function renderPanel(){
+ const names={bag:'Рюкзак рыбака',fish:'Энциклопедия рыб',profile:'Профиль и статистика',gear:'Снасти'};
+ panelTitle.textContent=names[panelMode]||'Рыбное место';
+ const tabs=[['bag','Рюкзак'],['fish','Рыбы'],['profile','Профиль'],['gear','Снасти']];
+ panelTabs.innerHTML=tabs.map(x=>'<button class="tab '+(panelMode===x[0]?'active':'')+'" data-mode="'+x[0]+'">'+x[1]+'</button>').join('');
+ panelTabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{panelMode=b.dataset.mode;renderPanel()}));
+ if(panelMode==='fish'){panelContent.innerHTML=FISH_DB.map(f=>fishCard(f,player.fish.includes(f[0]))).join('');return}
+ if(panelMode==='profile'){panelContent.innerHTML='<div class="profile-grid"><div class="statbox"><b>'+player.level+'</b><small>Уровень</small></div><div class="statbox"><b>'+player.xp+'/'+(player.level*100)+'</b><small>Опыт</small></div><div class="statbox"><b>'+player.caught+'</b><small>Поймано рыб</small></div><div class="statbox"><b>'+player.biggest.toFixed(2)+' кг</b><small>Рекордный улов</small></div><div class="statbox"><b>'+player.rare+'</b><small>Редких и выше</small></div><div class="statbox"><b>'+player.stats.casts+'</b><small>Забросов</small></div></div>';return}
+ if(panelMode==='gear'){panelContent.innerHTML='<div class="item-card"><div class="item-art">🎣</div><div><b>'+player.equipped.rod+'</b><small>Экипированная поплавочная удочка</small></div></div><div class="item-card"><div class="item-art">🪱</div><div><b>'+player.equipped.bait+'</b><small>Наживка • в наличии: '+(player.inventory[player.equipped.bait]||0)+'</small></div></div>';return}
+ const items=Object.entries(player.inventory);
+ panelContent.innerHTML=items.map(([n,q])=>'<div class="item-card"><div class="item-art">'+(n.includes('удочка')?'🎣':'🪱')+'</div><div><b>'+n+'</b><small>Количество: '+q+(n===player.equipped.rod?' • экипировано':'')+'</small></div></div>').join('')||'<small>Рюкзак пока пуст.</small>';
+}
+function chooseFish(){let pool=FISH_DB.filter(f=>f[0]!=='Форель'&&f[0]!=='Осётр');let weights=pool.map(f=>f[1]==='Обычная'?38:f[1]==='Необычная'?23:f[1]==='Редкая'?9:3);let sum=weights.reduce((a,b)=>a+b,0),r=Math.random()*sum;for(let i=0;i<pool.length;i++){r-=weights[i];if(r<=0)return pool[i]}return pool[0]}
+function finishCatch(){const f=chooseFish(),weight=+(f[2]+Math.random()*(f[3]-f[2])).toFixed(2),reward=Math.round(f[4]+weight*f[5]/2),xp=Math.round(12+weight*4);player.caught++;player.coins+=reward;player.inventory[f[0]]=(player.inventory[f[0]]||0)+1;if(!player.fish.includes(f[0]))player.fish.push(f[0]);if(weight>player.biggest)player.biggest=weight;if(f[1]==='Редкая'||f[1]==='Эпическая'||f[1]==='Легендарная')player.rare++;player.history.unshift({name:f[0],weight,date:new Date().toLocaleDateString('ru-RU')});player.history=player.history.slice(0,30);addXP(xp);document.querySelector('#catchTitle').textContent=f[0]+' поймана!';document.querySelector('#catchText').textContent=weight+' кг • '+f[1]+' • +'+reward+' монет • +'+xp+' опыта';toast.classList.add('show');setState('caught');saveGame()}
+
 </script>
 </body></html>
