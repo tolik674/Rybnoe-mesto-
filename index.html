@@ -215,6 +215,17 @@ html.game-fallback .toast{z-index:60}
 #fishingOverlay.casting #fishingLine,#fishingOverlay.waiting #fishingLine,#fishingOverlay.biting #fishingLine,#fishingOverlay.pulling #fishingLine{opacity:1}
 @media(max-width:520px){#fishingRod{width:min(17vw,68px)!important}#fishingFloat{width:5px!important;height:19px!important}}
 
+
+/* Живая поверхность воды во время вываживания */
+#fishingOverlay:before,#fishingOverlay:after{content:"";position:absolute;left:58%;top:79%;width:16px;height:7px;border:1px solid rgba(222,239,231,.72);border-radius:50%;opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.55);filter:drop-shadow(0 0 2px rgba(220,240,232,.35))}
+#fishingOverlay:before{animation-delay:-.48s}
+#fishingOverlay.pulling:before,#fishingOverlay.pulling:after{animation:surfaceRipple 1.45s ease-out infinite}
+#fishingOverlay.pulling:before{animation-delay:-.72s}
+#fishingOverlay.pulling:after{animation-delay:0s}
+@keyframes surfaceRipple{0%{opacity:.72;transform:translate(-50%,-50%) scale(.55)}65%{opacity:.3}100%{opacity:0;transform:translate(-50%,-50%) scale(3.7)}}
+#fishingOverlay.pulling #fishingRod{animation:rodPull .42s ease-in-out infinite alternate}
+@media(orientation:landscape) and (max-height:600px){#fishingOverlay:before,#fishingOverlay:after{left:58%;top:76%;width:14px;height:6px}}
+
 /* Полноэкранная компоновка для горизонтального телефона */
 @media (orientation:landscape) and (max-height:600px){
  html,body,#scene{width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
