@@ -395,6 +395,7 @@ function chooseFish(){
     }
     return w;
   });
+  if(!pool.length){const safeFish=FISH_DB.find(f=>f[7]===player.location)||FISH_DB[0];return safeFish}
   const sum=weights.reduce((a,b)=>a+b,0);
   let roll=Math.random()*sum;
   for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0)return pool[i]}
@@ -413,12 +414,12 @@ window.__RYBNOE_STARTED=true;
   root.classList.add('game-fallback');
   const $=id=>document.getElementById(id);
   const hint=$('hint'),action=$('action'),modal=$('gameModal'),title=$('panelTitle'),tabs=$('panelTabs'),content=$('panelContent');
-  const bag=$('bag'),close=$('closePanel'),music=$('music');
+  const bag=$('bag'),shopQuick=$('shopQuick'),close=$('closePanel'),music=$('music'),catchModal=$('catchModal');
   if(!hint||!action||!modal||!title||!tabs||!content||!bag||!close){console.error('Fallback UI: required elements are missing');return}
-  let page='bag',coins=1250,catches=0,level=1,fish=['Карась','Плотва','Окунь','Лещ'],caught=[],bait=10,castState='ready';
-  try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');if(Number.isFinite(p.coins))coins=p.coins;if(Number.isFinite(p.catches))catches=p.catches;if(Number.isFinite(p.level))level=p.level;if(Array.isArray(p.caught))caught=p.caught;if(Number.isFinite(p.bait))bait=p.bait}catch(e){}
+  let page='bag',coins=1250,catches=0,level=1,fish=['Карась','Плотва','Окунь','Лещ'],caught=[],kept=[],bait=10,castState='ready',pendingFallback=null;
+  try{const p=JSON.parse(localStorage.getItem('rybnoe_mesto_fallback')||'{}');if(Number.isFinite(p.coins))coins=p.coins;if(Number.isFinite(p.catches))catches=p.catches;if(Number.isFinite(p.level))level=p.level;if(Array.isArray(p.caught))caught=p.caught;if(Array.isArray(p.kept))kept=p.kept;if(Number.isFinite(p.bait))bait=p.bait}catch(e){}
   const safe=(el,fn)=>{if(el)fn(el)};
-  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught,bait}))}catch(e){};safe(document.querySelector('.level'),el=>el.textContent='УР. '+level+' • Рыбак');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
+  function save(){try{localStorage.setItem('rybnoe_mesto_fallback',JSON.stringify({coins,catches,level,caught,kept,bait}))}catch(e){};safe(document.querySelector('.level'),el=>el.textContent='УР. '+level+' • Рыбак');safe(document.querySelector('.wallet'),el=>el.textContent='◈ '+coins.toLocaleString('ru-RU'))}
   function open(p){page=p;modal.classList.add('open');render()}
   function render(){
    const labels={bag:'Рюкзак рыбака',shop:'Магазин снастей',places:'Водоёмы',fish:'Энциклопедия рыб',history:'История улова',profile:'Профиль и статистика',gear:'Экипировка'};
@@ -430,14 +431,19 @@ window.__RYBNOE_STARTED=true;
    else if(page==='profile')content.innerHTML='<div class="profile-grid"><div class="statbox"><b>'+level+'</b><small>Уровень</small></div><div class="statbox"><b>'+catches+'</b><small>Уловов</small></div><div class="statbox"><b>'+coins+'</b><small>Монет</small></div></div>';
    else if(page==='places')content.innerHTML='<div class="gear-summary"><b>Тихая заводь</b><br>Доступный водоём. Другие места будут открываться по мере развития.</div>';
    else if(page==='gear')content.innerHTML='<div class="gear-summary">Удочка «Ивовая»<br>Катушка • леска • крючок • поплавок</div>';
-   else content.innerHTML='<div class="gear-summary">Червь ×'+bait+'<br>Ваша снасть готова к рыбалке.</div>';
+   else if(page==='bag')content.innerHTML='<div class="gear-summary">Наживка: червь ×'+bait+'</div>'+kept.map(n=>'<div class="item-card"><div class="item-art">🐟</div><b>'+n+'</b></div>').join('');
+   else content.innerHTML='<div class="gear-summary">Ваша снасть готова к рыбалке.</div>';
    tabs.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.page)));
    content.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const cost=b.dataset.buy==='bait'?20:420;if(coins<cost){hint.textContent='Недостаточно монет.';return}coins-=cost;if(b.dataset.buy==='bait')bait+=10;save();hint.textContent='Покупка добавлена.';b.textContent='Куплено';b.disabled=true}));
   }
   bag.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bag')},true);
+  if(shopQuick)shopQuick.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('shop')},true);
+  function showFallbackCatch(name){pendingFallback=name;if(catchModal){$('catchArt').textContent='🐟';$('catchRarity').textContent='Обычная рыба';$('catchTitle').textContent=name+' поймана!';$('catchText').textContent='Выберите, что сделать с уловом.';catchModal.classList.add('open')}else{coins+=35;hint.textContent='Улов: '+name+'. Начислено 35 монет.';pendingFallback=null;save()}}
+  function resolveFallbackCatch(choice){if(!pendingFallback)return;const name=pendingFallback;pendingFallback=null;if(catchModal)catchModal.classList.remove('open');if(choice==='sell'){coins+=35;hint.textContent=name+' продана за 35 монет.'}else if(choice==='keep'){kept.unshift(name);hint.textContent=name+' добавлена в рюкзак.'}else hint.textContent=name+' отпущена в водоём.';save()}
+  ['sellCatch','keepCatch','releaseCatch'].forEach((id,i)=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();resolveFallbackCatch(['sell','keep','release'][i])},true)});
   close.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();modal.classList.remove('open')},true);
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')},true);
-  action.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(castState==='ready'){if(bait<1){hint.textContent='Закончилась наживка. Откройте магазин.';open('shop');return}bait--;castState='pull';action.textContent='Подсечь и вытянуть';hint.textContent='Поплавок дрогнул! Нажмите, чтобы вытянуть рыбу.'}else{catches++;caught.unshift(fish[Math.floor(Math.random()*fish.length)]);caught=caught.slice(0,30);coins+=35;level=Math.max(level,Math.floor(catches/5)+1);castState='ready';action.textContent='Забросить удочку';hint.textContent='Улов добавлен в историю. Можно забрасывать снова.';save()}},true);
+  action.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(castState==='ready'){if(bait<1){hint.textContent='Закончилась наживка. Откройте магазин.';open('shop');return}bait--;castState='pull';action.textContent='Подсечь и вытянуть';hint.textContent='Поплавок дрогнул! Нажмите, чтобы вытянуть рыбу.'}else{catches++;caught.unshift(fish[Math.floor(Math.random()*fish.length)]);caught=caught.slice(0,30);level=Math.max(level,Math.floor(catches/5)+1);castState='ready';action.textContent='Забросить удочку';showFallbackCatch(caught[0]);save()}},true);
   if(music)music.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();hint.textContent='В облегчённом режиме звук отключён.'},true);
   save();hint.textContent='Облегчённый режим: управление восстановлено. Можно рыбачить и открывать меню.';
  },3500);
