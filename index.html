@@ -454,6 +454,7 @@ window.__RYBNOE_STARTED=true;
   }
   bag.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bag')},true);
   if(shopQuick)shopQuick.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('shop')},true);
+  document.querySelectorAll('#quickGear [data-gear]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('shop')},true));
   function showFallbackCatch(name){pendingFallback=name;if(catchModal){$('catchArt').textContent='🐟';$('catchRarity').textContent='Обычная рыба';$('catchTitle').textContent=name+' поймана!';$('catchText').textContent='Выберите, что сделать с уловом.';catchModal.classList.add('open')}else{coins+=35;hint.textContent='Улов: '+name+'. Начислено 35 монет.';pendingFallback=null;save()}}
   function resolveFallbackCatch(choice){if(!pendingFallback)return;const name=pendingFallback;pendingFallback=null;if(catchModal)catchModal.classList.remove('open');if(choice==='sell'){coins+=35;hint.textContent=name+' продана за 35 монет.'}else if(choice==='keep'){kept.unshift(name);hint.textContent=name+' добавлена в рюкзак.'}else{trophies.unshift(name);hint.textContent='Чучело '+name+' сохранено в профиле.'}save()}
   ['sellCatch','keepCatch','mountCatch'].forEach((id,i)=>{const el=$(id);if(el)el.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();resolveFallbackCatch(['sell','keep','mount'][i])},true)});
