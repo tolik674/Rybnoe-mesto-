@@ -685,6 +685,91 @@ html:not(.game-fallback) #fishingRod,html:not(.game-fallback) #fishingLine,html:
   filter:saturate(.94) contrast(1.025);
 }
 </style>
+
+<style id="full-scene-visual-redesign">
+/* Kamyshovoe Lake — illustrated world and clean in-game HUD */
+#scene{background:#244f50!important;isolation:isolate}
+#scene.loc-reedlake::before{background-image:url('./assets/kamyshovoe-lake.svg')!important;background-position:center 52%!important;background-size:cover!important;background-repeat:no-repeat!important;filter:saturate(1.02) contrast(1.04)}
+#scene.loc-reedlake::after{background:linear-gradient(180deg,rgba(13,38,38,.03),rgba(12,42,38,.015) 42%,rgba(8,31,32,.16) 100%),linear-gradient(90deg,rgba(7,28,25,.18),transparent 16%,transparent 84%,rgba(7,28,25,.18))}
+#scene canvas{z-index:1}
+.hud{z-index:10;padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 16px)}
+.top{display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;width:100%}
+.hud-left{display:flex;align-items:center;gap:10px;min-width:0}
+.float-level-badge{flex:0 0 48px!important;width:48px!important;height:58px!important;border:1px solid rgba(244,226,185,.72)!important;border-radius:15px!important;background:linear-gradient(155deg,rgba(38,73,62,.92),rgba(13,39,37,.92))!important;box-shadow:0 7px 22px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.15)!important;backdrop-filter:blur(12px)}
+.float-badge-art{font-size:31px!important}
+.float-level-badge b{top:22px!important;font-size:12px!important}
+.player-progress{width:min(260px,32vw)!important;padding:9px 12px!important;border:1px solid rgba(236,224,190,.34)!important;border-radius:14px!important;background:rgba(13,37,35,.76)!important;box-shadow:0 7px 22px rgba(0,0,0,.2)!important;backdrop-filter:blur(13px);text-align:left!important}
+.player-progress-head{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:5px 8px;font-size:10px;letter-spacing:.6px;color:#f2ead6}
+.player-progress-head b{color:#f4d18c}
+.current-location{flex-basis:100%;font-size:9px;letter-spacing:.25px;color:#d1ddc9;white-space:nowrap}
+.xp-track{height:6px;margin-top:7px;background:rgba(5,22,22,.8);border:1px solid rgba(255,255,255,.18)}
+.xp-fill{background:linear-gradient(90deg,#7dbb76,#d6d48c,#f0d28d);box-shadow:0 0 10px rgba(184,211,132,.32)}
+.xp-caption{font-size:9px;color:#cbd8c9}
+.stats{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end;gap:8px!important;pointer-events:auto}
+.wallet{height:44px;display:flex;align-items:center;gap:7px;padding:0 12px!important;border:1px solid rgba(238,220,176,.38)!important;border-radius:14px!important;background:rgba(13,37,35,.82)!important;color:#f5d995!important;font-size:13px!important;box-shadow:0 7px 20px rgba(0,0,0,.22)!important}
+.wallet svg{width:18px;height:18px;stroke:#f5d995}
+.tools{display:flex;gap:7px!important;pointer-events:auto}
+.menu-btn{width:44px!important;height:44px!important;border:1px solid rgba(238,220,176,.42)!important;border-radius:14px!important;background:linear-gradient(150deg,rgba(42,76,63,.95),rgba(13,39,36,.95))!important;box-shadow:0 7px 20px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.14)!important;backdrop-filter:blur(12px)}
+.menu-btn svg{width:29px;height:29px}
+.quick-gear{z-index:11;left:15px!important;bottom:calc(env(safe-area-inset-bottom) + 18px)!important;gap:8px!important}
+.quick-gear button{width:54px!important;height:58px!important;border:1px solid rgba(238,220,176,.48)!important;border-radius:15px!important;background:linear-gradient(155deg,rgba(48,83,65,.96),rgba(12,38,34,.96))!important;box-shadow:0 7px 18px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.14)!important}
+.quick-gear svg{width:28px!important;height:28px!important}
+.quick-gear span{font-size:8px!important;letter-spacing:.45px!important}
+.bottom{z-index:12;right:18px!important;left:auto!important;bottom:calc(env(safe-area-inset-bottom) + 20px)!important;width:auto!important;max-width:none!important}
+.bottom .action,.action{min-width:176px!important;max-width:220px!important;min-height:52px!important;padding:13px 20px!important;border:1px solid rgba(255,247,220,.88)!important;border-radius:16px!important;background:linear-gradient(155deg,#f4e4b9 0%,#d8b878 55%,#a97c4b 100%)!important;color:#24392f!important;font-size:15px!important;font-weight:850!important;letter-spacing:.2px;box-shadow:0 4px 0 #755431,0 10px 25px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.8)!important}
+.bottom .action:active{transform:translateY(3px)!important}
+.gauge{z-index:13;bottom:calc(env(safe-area-inset-bottom) + 88px)!important;width:min(340px,58vw)!important;height:13px!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 4px 18px rgba(0,0,0,.4)!important}
+.marker:after{content:'🐟'}
+#fishingOverlay{z-index:4}
+.modal{z-index:30;background:rgba(5,20,19,.72)!important;backdrop-filter:blur(10px)!important}
+.panel{border:1px solid rgba(226,202,150,.72)!important;border-radius:22px!important;background:linear-gradient(155deg,rgba(39,68,54,.98),rgba(13,34,31,.99))!important;box-shadow:0 22px 70px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.1)!important}
+.panel-head h2{color:#f2dca8!important;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tab{border-color:rgba(225,203,158,.28)!important;background:rgba(255,255,255,.055)!important}
+.tab.active{background:linear-gradient(145deg,#efd59b,#c59b5c)!important;color:#263a2f!important}
+.item-card{border-color:rgba(229,212,176,.18)!important;background:linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,.025))!important}
+.item-art{border-color:rgba(226,207,161,.4)!important;background:radial-gradient(circle at 30% 22%,#78947b,#345b4c 65%,#1b3933)!important}
+.item-card button{background:linear-gradient(145deg,#f1d69b,#c49b5d)!important;color:#25392f!important}
+.catch-card{border-color:#e9d3a4!important;background:linear-gradient(155deg,#456a50,#1b3d35 60%,#102923)!important}
+@media(max-width:600px){
+ .hud{padding:calc(env(safe-area-inset-top) + 7px) 9px calc(env(safe-area-inset-bottom) + 10px)!important}
+ .top{gap:6px!important}
+ .hud-left{gap:6px!important}
+ .float-level-badge{flex-basis:38px!important;width:38px!important;height:50px!important}
+ .float-badge-art{font-size:26px!important}
+ .float-level-badge b{top:19px!important;font-size:10px!important}
+ .player-progress{width:min(190px,calc(100vw - 178px))!important;padding:6px 8px!important}
+ .player-progress-head{font-size:8px;gap:4px}
+ .current-location{font-size:8px}
+ .xp-track{margin-top:5px}
+ .xp-caption{font-size:8px}
+ .stats{gap:5px!important}
+ .wallet{height:38px;padding:0 8px!important;font-size:11px!important}
+ .wallet svg{width:15px;height:15px}
+ .tools{gap:4px!important}
+ .menu-btn{width:38px!important;height:38px!important;border-radius:12px!important}
+ .menu-btn svg{width:25px;height:25px}
+ .quick-gear{left:8px!important;bottom:calc(env(safe-area-inset-bottom) + 12px)!important;gap:6px!important}
+ .quick-gear button{width:47px!important;height:51px!important;border-radius:13px!important}
+ .quick-gear svg{width:24px!important;height:24px!important}
+ .quick-gear span{font-size:7px!important}
+ .bottom{right:9px!important;bottom:calc(env(safe-area-inset-bottom) + 13px)!important}
+ .bottom .action,.action{min-width:144px!important;max-width:164px!important;min-height:46px!important;padding:10px 12px!important;font-size:13px!important;border-radius:13px!important}
+ .gauge{width:min(290px,72vw)!important;bottom:calc(env(safe-area-inset-bottom) + 76px)!important}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .hud{padding:calc(env(safe-area-inset-top) + 5px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 8px) calc(env(safe-area-inset-left) + 12px)!important}
+ .float-level-badge{height:48px!important}
+ .player-progress{width:225px!important;padding:6px 10px!important}
+ .player-progress-head{font-size:9px}
+ .wallet,.menu-btn{height:36px!important}
+ .menu-btn{width:38px!important}
+ .quick-gear{left:12px!important;bottom:10px!important;flex-direction:row!important}
+ .quick-gear button{width:48px!important;height:48px!important}
+ .bottom{right:14px!important;bottom:10px!important}
+ .bottom .action,.action{min-height:42px!important;min-width:155px!important;padding:9px 14px!important;font-size:13px!important}
+ .gauge{bottom:62px!important}
+}
+</style>
 </head>
 <body>
 <div id="scene"></div>
@@ -822,7 +907,29 @@ let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,pow
 scene.add(new THREE.HemisphereLight(0xe5f3ed,0x45533e,2.5));
 const sun=new THREE.DirectionalLight(0xffdfb0,2.5);sun.position.set(-12,18,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness});
+
 const keyLight=new THREE.DirectionalLight(0xffe2b6,2.8);keyLight.position.set(-5,9,7);scene.add(keyLight);
+// A real, transparent lake surface sits in the same 3D space as the float and fishing line.
+function makeLakeSurfaceTexture(){
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=512;
+ const ctx=canvas.getContext('2d');ctx.clearRect(0,0,1024,512);
+ ctx.fillStyle='rgba(36,91,91,.055)';ctx.fillRect(0,0,1024,512);
+ for(let row=0;row<34;row++){
+  const y=12+row*15,alpha=.08+(row%5)*.018;
+  for(let col=0;col<7;col++){
+   const x=col*166+((row*37+col*19)%72),w=35+((row*23+col*41)%92);
+   ctx.beginPath();ctx.moveTo(x,y);
+   ctx.bezierCurveTo(x+w*.28,y-2-(row%3),x+w*.68,y+2+(col%2),x+w,y);
+   ctx.strokeStyle='rgba(211,233,218,'+alpha+')';ctx.lineWidth=.7+(row%3)*.35;ctx.stroke();
+  }
+ }
+ const texture=new THREE.CanvasTexture(canvas);texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;
+ texture.repeat.set(2,2);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return texture;
+}
+const lakeSurfaceTexture=makeLakeSurfaceTexture();
+const lakeSurface=new THREE.Mesh(new THREE.PlaneGeometry(76,48),new THREE.MeshBasicMaterial({map:lakeSurfaceTexture,transparent:true,opacity:.72,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+lakeSurface.rotation.x=-Math.PI/2;lakeSurface.position.set(0,-.028,-17);lakeSurface.renderOrder=1;scene.add(lakeSurface);
+
 // Detailed carbon spinning rod with cork handle, metal reel and individually modelled guides.
 const rod=new THREE.Group();
 function makeWeaveTexture(base,light,dark){const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,128,128);for(let y=0;y<128;y+=8)for(let x=0;x<128;x+=8){ctx.fillStyle=((x+y)/8)%2===0?light:dark;ctx.fillRect(x+1,y+1,5,5);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(x+1,y+1,5,1);ctx.fillStyle='rgba(0,0,0,.24)';ctx.fillRect(x+1,y+5,5,1)}const texture=new THREE.CanvasTexture(canvas);texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1,10);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture}
@@ -860,10 +967,11 @@ const lineMat=new THREE.LineBasicMaterial({color:0xdce8df,transparent:true,opaci
 const lineGeo=new THREE.BufferGeometry().setFromPoints(Array.from({length:48},()=>new THREE.Vector3()));
 const line=new THREE.Line(lineGeo,lineMat);line.frustumCulled=false;line.visible=false;scene.add(line);
 const float=new THREE.Group();
-const floatStem=new THREE.Mesh(new THREE.CylinderGeometry(.026,.045,.31,16),mat(0xf5f0dc,.32));floatStem.position.y=.12;float.add(floatStem);
-const floatRed=new THREE.Mesh(new THREE.SphereGeometry(.055,18,12),mat(0xd8432f,.25));floatRed.position.y=.27;float.add(floatRed);
-const floatBlack=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.055,14),darkMetal);floatBlack.position.y=-.035;float.add(floatBlack);
-const floatAntenna=new THREE.Mesh(new THREE.CylinderGeometry(.009,.012,.18,10),mat(0xe9b84f,.35));floatAntenna.position.y=.36;float.add(floatAntenna);
+const floatStem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.22,16),mat(0xf5f0dc,.32));floatStem.position.y=.105;float.add(floatStem);
+const floatRed=new THREE.Mesh(new THREE.CylinderGeometry(.034,.052,.17,20,3),mat(0xd8432f,.25));floatRed.position.y=.205;float.add(floatRed);
+const floatBand=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.028,20),mat(0xf5efdc,.28));floatBand.position.y=.145;float.add(floatBand);
+const floatBlack=new THREE.Mesh(new THREE.CylinderGeometry(.022,.028,.045,14),darkMetal);floatBlack.position.y=.095;float.add(floatBlack);
+const floatAntenna=new THREE.Mesh(new THREE.CylinderGeometry(.008,.011,.2,10),mat(0xf0c75f,.35));floatAntenna.position.y=.39;float.add(floatAntenna);
 float.position.set(1,.24,-11);float.visible=false;scene.add(float);
 const lureVisual=new THREE.Group();
 const lureBlade=new THREE.Mesh(new THREE.SphereGeometry(.085,18,12),new THREE.MeshStandardMaterial({color:0xd8c18a,roughness:.2,metalness:.82}));
@@ -896,7 +1004,7 @@ action.addEventListener('pointerdown',e=>{if(state==='bite'&&biteKind==='real'){
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>action.addEventListener(ev,()=>{pullHeld=false}));document.addEventListener('pointerup',()=>{pullHeld=false}); 
 document.querySelector('#bag').addEventListener('click',()=>openPanel('bag'));document.querySelector('#shopQuick').addEventListener('click',()=>openPanel('shop'));
 document.querySelectorAll('#quickGear [data-gear]').forEach(button=>button.addEventListener('click',()=>{const categories={rod:'Поплавочные удочки',hook:'Крючки',bait:'Натуральные наживки'};shopCategory=categories[button.dataset.gear]||'Все';openPanel('shop')}));
-let t=0,last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;t+=dt;
+let t=0,last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;t+=dt;lakeSurfaceTexture.offset.y=(lakeSurfaceTexture.offset.y+dt*.0018)%1;
 
 
 if(state==='casting'){const p=Math.min((now-castStart)/1120,1);const flight=p<.34?Math.pow(p/.34,1.5)*.22:.22+.78*(1-Math.pow(1-(p-.34)/.66,2));const q=new THREE.Vector3().lerpVectors(castFrom,castTo,Math.min(1,flight));q.y+=Math.sin(Math.PI*p)*2.05;float.position.copy(q);const backswing=p<.22?Math.sin(p/.22*Math.PI/2):0,release=p<.58?Math.sin(Math.max(0,(p-.22)/.36)*Math.PI):0;rod.rotation.z=-.14+.42*backswing-.52*release;rod.rotation.x=-.08-.22*release;rodBend=p<.58?-.12-.30*release:Math.sin((p-.58)/.42*Math.PI)*.045;reel.rotation.z=Math.sin(p*Math.PI)*1.05;if(p>=1){float.position.copy(castTo);rod.rotation.set(-.08,-.06,-.14);rodBend=0;splashRing.visible=true;splashRing.scale.setScalar(.18);setState('waiting')}}if(float.visible&&state!=='casting'){if(state==='bite'){const biteElapsed=(now-(biteStarted||now))/520;float.position.y=.24-.48*Math.min(1,biteElapsed);float.position.x=1+Math.sin(t*28)*.035;rodBend=.16+Math.sin(t*24)*.11;if(biteElapsed>=1){float.visible=false;splashRing.visible=false}}else if(state==='pull'){float.position.y=-.12+Math.sin(t*8)*.035;float.position.x=1-pullProgress*.42}else{float.position.y=.24+Math.sin(t*1.65)*.018;float.position.x=1+Math.sin(t*.65)*.012}}const spinningNow=isSpinningSetup();float.children.forEach(part=>part.visible=!spinningNow);lureVisual.position.copy(float.position);lureVisual.rotation.y=Math.sin(t*4)*.28;lureVisual.rotation.z=.32+Math.sin(t*3)*.12;lureVisual.visible=spinningNow&&float.visible;
