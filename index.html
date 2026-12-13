@@ -1070,7 +1070,7 @@ function renderPanel(){
 function chooseFish(){
   // Редкие речные виды становятся доступны по мере роста уровня.
   const unlocks={'Лещ':5,'Карп':12,'Линь':5,'Щука':8,'Сом':14,'Толстолобик':18,'Белый амур':14,'Форель':10,'Голец':10,'Хариус':12,'Таймень':20,'Осётр':20,'Язь':15,'Жерех':17,'Судак':18,'Белуга':25,'Краснопёрка':5,'Ротан':5,'Золотой карась':12,'Угорь':12,'Налим':16};const pool=FISH_DB.filter(f=>f[7]===player.location&&player.level>=(unlocks[f[0]]||1));
-  const feedActive=player.feedUntil>Date.now(),bait=isSpinningSetup()?(player.equipped.lure||''):(player.equipped.bait||'Червь');
+  const spinning=isSpinningSetup(),feedActive=player.feedUntil>Date.now(),bait=spinning?(player.equipped.lure||''):(player.equipped.bait||'Червь');if(spinning&&!(player.inventory[bait]>0))return null;
   let weights=pool.map(f=>{
     let w=f[1]==='Обычная'?38:f[1]==='Необычная'?23:f[1]==='Редкая'?9:f[1]==='Эпическая'?3.5:1.4;
     if(f[0]==='Форель')w*=.72;
