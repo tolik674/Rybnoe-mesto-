@@ -336,6 +336,16 @@ html.game-fallback .toast{z-index:60}
 #catchArt .fish-art-wrap{width:min(300px,75vw);height:155px;margin:auto}
 @media(max-width:520px){.fish-item-art{width:92px!important;min-width:92px!important;height:66px!important}.catch-art-large .fish-art-wrap,#catchArt .fish-art-wrap{height:125px}}
 </style>
+<style id="premium-rod-motion-and-icon-finish">
+@keyframes rodCastPremium{0%{transform:translateX(-50%) rotate(-2deg)}18%{transform:translateX(-50%) rotate(8deg)}43%{transform:translateX(-50%) rotate(-16deg)}67%{transform:translateX(-50%) rotate(5deg)}84%{transform:translateX(-50%) rotate(-2deg)}100%{transform:translateX(-50%) rotate(0deg)}}
+#fishingOverlay.casting #fishingRod{animation:rodCastPremium 1.12s cubic-bezier(.18,.72,.2,1) both!important}
+#fishingRod{filter:drop-shadow(0 7px 7px #02090bd9) drop-shadow(0 0 2px #e5f2e9b8)!important}
+#fishingRod path,#fishingRod ellipse,#fishingRod circle{vector-effect:non-scaling-stroke}
+.item-art svg{shape-rendering:geometricPrecision}
+.item-card .item-art{filter:drop-shadow(0 3px 4px #06141066)}
+#quickGear button,#shopQuick,#bag,#music{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+#quickGear button:active,#shopQuick:active,#bag:active,#music:active{transform:translateY(2px) scale(.96);filter:brightness(1.12)}
+</style>
 </head>
 <body>
 <div id="scene"></div>
@@ -471,12 +481,14 @@ const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness})
 const keyLight=new THREE.DirectionalLight(0xffe2b6,2.8);keyLight.position.set(-5,9,7);scene.add(keyLight);
 // Detailed carbon spinning rod with cork handle, metal reel and individually modelled guides.
 const rod=new THREE.Group();
-const carbon=mat(0x172b2d,.2),carbonHighlight=mat(0x536b68,.28),metal=mat(0xc5c9bd,.2),darkMetal=mat(0x263333,.3),cork=mat(0xb58a5d,.9),rubber=mat(0x202827,.85);
+function makeWeaveTexture(base,light,dark){const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle=base;ctx.fillRect(0,0,128,128);for(let y=0;y<128;y+=8)for(let x=0;x<128;x+=8){ctx.fillStyle=((x+y)/8)%2===0?light:dark;ctx.fillRect(x+1,y+1,5,5);ctx.fillStyle='rgba(255,255,255,.16)';ctx.fillRect(x+1,y+1,5,1);ctx.fillStyle='rgba(0,0,0,.24)';ctx.fillRect(x+1,y+5,5,1)}const texture=new THREE.CanvasTexture(canvas);texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(1,10);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture}
+function makeCorkTexture(){const canvas=document.createElement('canvas');canvas.width=128;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#b58a5d';ctx.fillRect(0,0,128,128);for(let i=0;i<260;i++){const x=(i*47)%128,y=(i*83)%128,r=1+(i%4)*.45;ctx.fillStyle=i%3===0?'rgba(70,43,25,.28)':'rgba(245,211,165,.3)';ctx.beginPath();ctx.ellipse(x,y,r,r*.55,(i%7)*.3,0,Math.PI*2);ctx.fill()}const texture=new THREE.CanvasTexture(canvas);texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(2,3);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture}
+const carbon=mat(0x172b2d,.24),carbonHighlight=mat(0x536b68,.28),metal=new THREE.MeshStandardMaterial({color:0xc5c9bd,roughness:.2,metalness:.82}),darkMetal=new THREE.MeshStandardMaterial({color:0x263333,roughness:.3,metalness:.68}),cork=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.88,map:makeCorkTexture()}),rubber=mat(0x202827,.85);carbon.map=makeWeaveTexture('#172b2d','#405b56','#0b1719');carbon.metalness=.42;carbon.needsUpdate=true;
 const rodBase=new THREE.Vector3(0,0,0);
 const rodLength=4.65;
 const rodSegments=[];
 for(let i=0;i<10;i++){
- const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,1,10),carbon);
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,1,16,2),carbon);
  mesh.castShadow=true;rod.add(mesh);rodSegments.push(mesh);
 }
 const grip=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.82,20),cork);grip.position.set(0,.36,.12);grip.castShadow=true;rod.add(grip);
@@ -491,7 +503,7 @@ const reelArm=new THREE.Mesh(new THREE.BoxGeometry(.055,.28,.07),metal);reelArm.
 const handleKnob=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.14,12),rubber);handleKnob.rotation.z=Math.PI/2;handleKnob.position.set(.28,-.29,.03);reel.add(handleKnob);
 reel.position.set(.13,.72,.2);rod.add(reel);
 const guideParts=[];
-for(let i=1;i<=8;i++){const u=i/9;const guide=new THREE.Group();const ring=new THREE.Mesh(new THREE.TorusGeometry(.035*(1-u*.55),.009,8,18),metal);ring.rotation.x=Math.PI/2;guide.add(ring);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.006,.009,.11,7),darkMetal);foot.position.y=-.055;guide.add(foot);rod.add(guide);guideParts.push({guide,u})}
+for(let i=1;i<=8;i++){const u=i/9;const guide=new THREE.Group();const radius=.035*(1-u*.55);const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.007,10,24),metal);ring.rotation.x=Math.PI/2;ring.castShadow=true;guide.add(ring);const inner=new THREE.Mesh(new THREE.TorusGeometry(radius*.78,.0025,6,24),darkMetal);inner.rotation.x=Math.PI/2;guide.add(inner);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.004,.008,.12,8),darkMetal);foot.position.y=-.055;guide.add(foot);const binding=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.035,12),metal);binding.position.y=-.012;guide.add(binding);rod.add(guide);guideParts.push({guide,u})}
 rod.position.set(0,-.5,5.35);rod.scale.setScalar(.78);rod.rotation.set(-.08,-.06,-.14);scene.add(rod);
 function rodPoint(u,bend=0){const flex=u*u*(.78+.22*u);return new THREE.Vector3(Math.sin(u*.18)*.10+bend*flex, .18+u*rodLength, .08-u*1.45-bend*u*u*.10)}
 function placeCylinder(mesh,a,b){const d=new THREE.Vector3().subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());mesh.scale.set(1,d.length(),1)}
