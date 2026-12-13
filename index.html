@@ -20,6 +20,56 @@ background-position:center 54%;background-size:cover;background-repeat:no-repeat
 #scene.loc-lake::after{background:linear-gradient(180deg,rgba(15,44,42,.02),rgba(17,57,45,.06) 48%,rgba(8,35,26,.12))}
 #scene.loc-mountain::after{background:linear-gradient(180deg,rgba(92,133,151,.16),rgba(46,100,113,.10) 48%,rgba(27,58,58,.18))}
 #scene.loc-river::after{background:linear-gradient(180deg,rgba(105,126,143,.18),rgba(49,85,105,.14) 48%,rgba(24,43,53,.22))}
+
+/* Distinct layered landscapes for every fishing location. */
+#scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat;transition:filter 1.2s ease}
+#scene canvas{position:relative;z-index:1}
+#scene::after{z-index:2}
+#scene.loc-reedlake::before{background-image:
+ radial-gradient(ellipse at 78% 17%,rgba(255,235,184,.92) 0 3%,rgba(255,224,164,.28) 7%,transparent 17%),
+ radial-gradient(ellipse at 8% 43%,#263f32 0 8%,transparent 22%),
+ radial-gradient(ellipse at 23% 39%,#355641 0 7%,transparent 19%),
+ radial-gradient(ellipse at 83% 39%,#294b39 0 9%,transparent 23%),
+ radial-gradient(ellipse at 98% 46%,#1e3d31 0 8%,transparent 21%),
+ linear-gradient(180deg,#9dbfbd 0%,#d8d4b1 37%,#718b69 39%,#355c43 53%,#3e7d78 54%,#17444a 100%),
+ repeating-linear-gradient(176deg,transparent 0 18px,rgba(207,226,193,.13) 19px 20px,transparent 21px 34px)}
+#scene.loc-mountain::before{background-image:
+ radial-gradient(ellipse at 78% 16%,rgba(255,242,206,.9) 0 3%,transparent 13%),
+ linear-gradient(135deg,transparent 0 43%,#526d70 43.5% 57%,transparent 57.5%) 0 27%/55% 38% repeat-x,
+ linear-gradient(225deg,transparent 0 42%,#6d8580 42.5% 59%,transparent 59.5%) 0 24%/48% 42% repeat-x,
+ linear-gradient(180deg,transparent 0 42%,rgba(27,55,49,.8) 43% 53%,transparent 54%),
+ linear-gradient(180deg,#9eb9bd 0%,#d1d3bd 39%,#6f8880 51%,#477d80 52%,#16434a 100%),
+ repeating-linear-gradient(170deg,transparent 0 16px,rgba(220,239,231,.18) 17px 19px,transparent 20px 31px)}
+#scene.loc-river::before{background-image:
+ radial-gradient(ellipse at 82% 16%,rgba(255,229,178,.9) 0 3%,transparent 14%),
+ linear-gradient(135deg,transparent 0 45%,#718078 45.5% 60%,transparent 60.5%) 0 30%/52% 34% repeat-x,
+ linear-gradient(225deg,transparent 0 45%,#526d68 45.5% 60%,transparent 60.5%) 0 29%/58% 36% repeat-x,
+ radial-gradient(ellipse at 12% 47%,#294d3d 0 7%,transparent 21%),
+ radial-gradient(ellipse at 91% 45%,#304e3e 0 8%,transparent 23%),
+ linear-gradient(180deg,#a9c2c2 0%,#d5d0b5 38%,#687c70 50%,#4c797c 52%,#153d48 100%),
+ repeating-linear-gradient(176deg,transparent 0 20px,rgba(222,236,220,.16) 21px 23px,transparent 24px 38px)}
+#scene.loc-forest::before{background-image:
+ radial-gradient(ellipse at 75% 17%,rgba(255,232,184,.8) 0 3%,transparent 14%),
+ radial-gradient(ellipse at 4% 38%,#1d3a2b 0 11%,transparent 23%),
+ radial-gradient(ellipse at 19% 33%,#31543a 0 10%,transparent 22%),
+ radial-gradient(ellipse at 39% 38%,#24452f 0 10%,transparent 23%),
+ radial-gradient(ellipse at 68% 36%,#31543b 0 11%,transparent 24%),
+ radial-gradient(ellipse at 96% 38%,#1c3b2c 0 12%,transparent 24%),
+ linear-gradient(180deg,#a7c2b7 0%,#c9cbaa 36%,#48694a 50%,#477c72 51%,#153f43 100%),
+ repeating-linear-gradient(177deg,transparent 0 19px,rgba(223,235,205,.14) 20px 21px,transparent 22px 36px)}
+#scene.loc-canal::before{background-image:
+ radial-gradient(ellipse at 74% 17%,rgba(255,229,184,.82) 0 3%,transparent 14%),
+ linear-gradient(90deg,#294533 0 12%,transparent 22% 77%,#294333 90% 100%),
+ radial-gradient(ellipse at 10% 44%,#35543b 0 8%,transparent 20%),
+ radial-gradient(ellipse at 90% 43%,#294b38 0 9%,transparent 22%),
+ linear-gradient(180deg,#a5c0bd 0%,#d1d0b2 37%,#536e56 48%,#3b6e68 50%,#143c42 100%),
+ repeating-linear-gradient(178deg,transparent 0 22px,rgba(215,231,209,.13) 23px 24px,transparent 25px 40px)}
+/* The main 3D scene owns the rod, line and float; keep the SVG artwork only for fallback mode. */
+html:not(.game-fallback) #fishingRod,
+html:not(.game-fallback) #fishingLine,
+html:not(.game-fallback) #fishingFloat,
+html:not(.game-fallback) #fishingHook{display:none!important}
+
 .hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 12px) 13px calc(env(safe-area-inset-bottom) + 16px)}
 .top{display:grid;grid-template-columns:minmax(150px,1fr) minmax(180px,1.15fr) auto;align-items:start;gap:12px}
 .hud-left{display:flex;align-items:center;gap:8px;min-width:0}
