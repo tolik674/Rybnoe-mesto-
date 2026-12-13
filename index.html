@@ -358,8 +358,8 @@ html.game-fallback .toast{z-index:60}
  <radialGradient id="spool"><stop stop-color="#d9e1d7"/><stop offset=".45" stop-color="#758783"/><stop offset=".7" stop-color="#253a39"/><stop offset="1" stop-color="#101b1d"/></radialGradient>
 </defs>
 <!-- slender graphite blank -->
-<path d="M99 24 Q96 105 97 190 Q98 260 99 330" fill="none" stroke="#02090a" stroke-width="8" stroke-linecap="round"/>
-<path d="M99 24 Q96 105 97 190 Q98 260 99 330" fill="none" stroke="url(#blank)" stroke-width="5.3" stroke-linecap="round"/>
+<path id="rodBlankShadow" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="#02090a" stroke-width="8" stroke-linecap="round"/>
+<path id="rodBlank" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="url(#blank)" stroke-width="5.3" stroke-linecap="round"/>
 <path d="M97 29 Q94 120 96 205 Q97 270 98 321" fill="none" stroke="#d3e0d7" stroke-width=".8" opacity=".62"/>
 <path d="M102 34 Q99 130 100 220" fill="none" stroke="#071012" stroke-width="1" opacity=".8"/>
 <!-- tip and line guides -->
@@ -462,7 +462,7 @@ for(let i=1;i<=8;i++){const u=i/9;const guide=new THREE.Group();const ring=new T
 rod.position.set(0,-.5,5.35);rod.scale.setScalar(.78);rod.rotation.set(-.08,-.06,-.14);scene.add(rod);
 function rodPoint(u,bend=0){const flex=u*u*(.78+.22*u);return new THREE.Vector3(Math.sin(u*.18)*.10+bend*flex, .18+u*rodLength, .08-u*1.45-bend*u*u*.10)}
 function placeCylinder(mesh,a,b){const d=new THREE.Vector3().subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());mesh.scale.set(1,d.length(),1)}
-function updateRod(bend=0){const pts=[];for(let i=0;i<=10;i++)pts.push(rodPoint(i/10,bend));for(let i=0;i<10;i++)placeCylinder(rodSegments[i],pts[i],pts[i+1]);guideParts.forEach(({guide,u})=>{const p=rodPoint(u,bend);guide.position.copy(p);guide.rotation.z=-bend*u*.35})}
+function updateRod(bend=0){const pts=[];for(let i=0;i<=10;i++)pts.push(rodPoint(i/10,bend));for(let i=0;i<10;i++)placeCylinder(rodSegments[i],pts[i],pts[i+1]);guideParts.forEach(({guide,u})=>{const p=rodPoint(u,bend);guide.position.copy(p);guide.rotation.z=-bend*u*.35});const svgBend=Math.max(-1.25,Math.min(1.25,bend))*76;const shaft='M99 24 C '+(99+svgBend*.12)+' 115 '+(97+svgBend)+' 245 '+(99+svgBend*.20)+' 330';const shadow=document.querySelector('#rodBlankShadow'),blank=document.querySelector('#rodBlank');if(shadow)shadow.setAttribute('d',shaft);if(blank)blank.setAttribute('d',shaft)}
 updateRod(0);
 const tipWorld=()=>{const p=rodPoint(1,rodBend);return rod.localToWorld(p.clone())};
 let rodBend=0;
