@@ -396,6 +396,50 @@ html.game-fallback .toast{z-index:60}
 #quickGear button,#shopQuick,#bag,#music{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
 #quickGear button:active,#shopQuick:active,#bag:active,#music:active{transform:translateY(2px) scale(.96);filter:brightness(1.12)}
 </style>
+<style id="final-location-landscape-and-rod">
+/* Final scene layer: each location has a distinct horizon, shoreline and water tone. */
+#scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;animation:landscapeDrift 34s ease-in-out infinite alternate;transform-origin:center center;background-size:100% 100%;background-repeat:no-repeat}
+#scene canvas{z-index:1}
+#scene::after{z-index:2}
+#scene.loc-reedlake::before{background:
+ radial-gradient(ellipse at 78% 17%,rgba(255,236,191,.9) 0 3%,transparent 14%),
+ radial-gradient(ellipse at 4% 42%,#24452f 0 10%,transparent 25%),
+ radial-gradient(ellipse at 19% 37%,#3b6542 0 9%,transparent 23%),
+ radial-gradient(ellipse at 85% 39%,#31563a 0 11%,transparent 26%),
+ radial-gradient(ellipse at 98% 44%,#1c3b2b 0 10%,transparent 25%),
+ repeating-linear-gradient(88deg,transparent 0 5%,rgba(190,191,119,.2) 5.2% 5.5%,transparent 5.7% 8.5%),
+ linear-gradient(180deg,#9dbfbd 0%,#d8d4b1 36%,#718b69 39%,#355c43 51%,#3e7d78 52%,#17444a 100%)!important}
+#scene.loc-mountain::before{background:
+ radial-gradient(ellipse at 78% 16%,rgba(255,242,206,.9) 0 3%,transparent 13%),
+ linear-gradient(137deg,transparent 0 17%,#526d70 17.2% 28%,transparent 28.2%),
+ linear-gradient(43deg,transparent 0 42%,#6b8580 42.2% 55%,transparent 55.2%),
+ linear-gradient(128deg,transparent 0 62%,#405f61 62.2% 74%,transparent 74.2%),
+ linear-gradient(180deg,transparent 0 37%,rgba(16,55,59,.18) 38%,rgba(7,35,41,.28) 100%),
+ repeating-linear-gradient(170deg,transparent 0 16px,rgba(220,239,231,.17) 17px 19px,transparent 20px 31px),
+ linear-gradient(180deg,#9eb9bd 0%,#d1d3bd 39%,#6f8880 51%,#477d80 52%,#16434a 100%)!important}
+#scene.loc-river::before{background:
+ radial-gradient(ellipse at 82% 16%,rgba(255,229,178,.9) 0 3%,transparent 14%),
+ radial-gradient(ellipse at 12% 40%,rgba(39,75,54,.85) 0 9%,transparent 26%),
+ radial-gradient(ellipse at 88% 37%,rgba(42,78,58,.82) 0 10%,transparent 27%),
+ linear-gradient(90deg,rgba(31,62,55,.62) 0 9%,transparent 27% 73%,rgba(31,62,55,.62) 91%),
+ repeating-linear-gradient(176deg,transparent 0 20px,rgba(222,236,220,.16) 21px 23px,transparent 24px 38px),
+ linear-gradient(180deg,#a9c2c2 0%,#d5d0b5 38%,#687c70 50%,#4c797c 52%,#153d48 100%)!important}
+#scene.loc-forest::before{background:
+ radial-gradient(ellipse at 75% 17%,rgba(255,232,184,.8) 0 3%,transparent 14%),
+ radial-gradient(ellipse at 4% 40%,#183e2b 0 9%,transparent 24%),
+ radial-gradient(ellipse at 14% 35%,#31583a 0 10%,transparent 26%),
+ radial-gradient(ellipse at 38% 40%,#24452f 0 8%,transparent 22%),
+ radial-gradient(ellipse at 88% 37%,#244b31 0 10%,transparent 26%),
+ radial-gradient(ellipse at 98% 43%,#183c2a 0 9%,transparent 23%),
+ linear-gradient(180deg,#a7c2b7 0%,#c9cbaa 36%,#48694a 50%,#477c72 51%,#153f43 100%)!important}
+#scene.loc-canal::before{background:
+ radial-gradient(ellipse at 74% 17%,rgba(255,229,184,.82) 0 3%,transparent 14%),
+ linear-gradient(90deg,rgba(44,65,39,.78) 0 7%,rgba(120,132,91,.38) 7.2% 13%,transparent 25% 75%,rgba(120,132,91,.38) 87% 92%,rgba(44,65,39,.78) 93%),
+ repeating-linear-gradient(0deg,transparent 0 12%,rgba(215,213,169,.09) 12.2% 12.5%,transparent 12.8% 20%),
+ linear-gradient(180deg,#aebba1 0%,#c0bd9a 23%,#6e805f 24%,#405d46 43%,#496b62 44%,#1d4542 100%)!important}
+@keyframes landscapeDrift{from{transform:scale(1)}to{transform:scale(1.025) translateX(-.35%)}}
+html:not(.game-fallback) #fishingRod,html:not(.game-fallback) #fishingLine,html:not(.game-fallback) #fishingFloat,html:not(.game-fallback) #fishingHook{display:none!important}
+</style>
 </head>
 <body>
 <div id="scene"></div>
@@ -646,8 +690,8 @@ function resizeGame(){
  camera.updateProjectionMatrix();
  // На узком вертикальном экране уменьшаем удочку и опускаем её,
  // чтобы рукоять и вершинка целиком оставались в пределах кадра.
- rod.position.set(portrait?1.02:2.65,portrait?-.92:-.5,portrait?5.65:5.35);
- rod.scale.setScalar(portrait?.46:.82);
+ rod.position.set(portrait?.38:1.05,portrait?-.92:-.5,portrait?5.65:5.35);
+ rod.scale.setScalar(portrait?.46:.72);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,portrait?1.35:1.5));
  renderer.setSize(w,h);
 }
