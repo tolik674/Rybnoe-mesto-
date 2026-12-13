@@ -575,6 +575,7 @@ html.game-fallback .toast{z-index:60}
 
 <style id="final-location-landscape-and-rod">
 /* Final scene layer: each location has its own shoreline and water tone. */
+#scene{background-image:none!important;background-color:#315b56!important}
 #scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;animation:landscapeDrift 34s ease-in-out infinite alternate;transform-origin:center center;background-size:100% 100%;background-repeat:no-repeat}
 #scene canvas{z-index:1}
 #scene::after{z-index:2}
