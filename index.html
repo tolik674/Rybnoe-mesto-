@@ -1090,7 +1090,7 @@ window.__RYBNOE_STARTED=true;
 <script>
 /* Independent touch fallback: activated only after the main game has fully initialized. */
 (function(){
- window.addEventListener('error',()=>{if(window.__RYBNOE_STARTED!==true)window.__RYBNOE_LOAD_FAILED=true});
+ window.addEventListener('error',event=>{if(window.__RYBNOE_STARTED===true)return;const target=event.target;if(target&&target!==window&&target.tagName&&target.tagName!=='SCRIPT')return;window.__RYBNOE_LOAD_FAILED=true});
  window.addEventListener('unhandledrejection',()=>{if(window.__RYBNOE_STARTED!==true)window.__RYBNOE_LOAD_FAILED=true});
  let timer;const activateFallback=function(){
   if(window.__RYBNOE_STARTED===true)return;
