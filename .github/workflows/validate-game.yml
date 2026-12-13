@@ -1,0 +1,58 @@
+name: Validate fishing game
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out game
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r'<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script\\s*>', html, re.I)
+          if not scripts:
+              raise SystemExit("No inline game scripts found")
+          for index, script in enumerate(scripts):
+              Path(f"/tmp/rybnoe-script-{index}.mjs").write_text(script, encoding="utf-8")
+          print(f"Found {len(scripts)} inline scripts")
+          PY
+          for file in /tmp/rybnoe-script-*.mjs; do
+            node --check "$file"
+          done
+      - name: Check core gameplay systems
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const required = [
+            'function chooseFish()',
+            'function finishCatch()',
+            'pendingFightFish=chooseFish()',
+            'fightRunUntil',
+            'DAILY_CHALLENGES',
+            'function updateDailyChallenges',
+            'id="gauge"',
+            'id="fishingOverlay"'
+          ];
+          const missing = required.filter(item => !html.includes(item));
+          if (missing.length) {
+            console.error('Missing game systems:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('Core fishing, fight, progression and challenge systems are present.');
+          NODE
