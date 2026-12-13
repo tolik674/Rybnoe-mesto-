@@ -356,11 +356,17 @@ html.game-fallback .toast{z-index:60}
  <linearGradient id="cork2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#68452c"/><stop offset=".28" stop-color="#c79b6a"/><stop offset=".52" stop-color="#e0bd8e"/><stop offset=".78" stop-color="#a87c50"/><stop offset="1" stop-color="#563a28"/></linearGradient>
  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#596a68"/><stop offset=".35" stop-color="#f0eee0"/><stop offset=".65" stop-color="#7f918b"/><stop offset="1" stop-color="#263635"/></linearGradient>
  <radialGradient id="spool"><stop stop-color="#d9e1d7"/><stop offset=".45" stop-color="#758783"/><stop offset=".7" stop-color="#253a39"/><stop offset="1" stop-color="#101b1d"/></radialGradient>
+<pattern id="carbonWeave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h2v2H0zM2 2h2v2H2z" fill="#b7c9bd" opacity=".7"/><path d="M2 0h2v2H2zM0 2h2v2H0z" fill="#071315" opacity=".85"/></pattern>
+<pattern id="corkGrain" width="18" height="22" patternUnits="userSpaceOnUse"><path d="M2 3q3-2 4 1M11 7q2-2 4 0M5 15q2-3 4-1M13 19q2-2 3 0" fill="none" stroke="#704b30" stroke-width="1.1" opacity=".8"/><circle cx="9" cy="3" r=".8" fill="#f0d2a6"/><circle cx="2" cy="19" r=".65" fill="#563a28"/><circle cx="16" cy="12" r=".7" fill="#e8c89c"/></pattern>
+<clipPath id="corkClip"><path d="M94 342L106 342L109 432Q100 441 91 432Z"/></clipPath>
 </defs>
 <!-- slender graphite blank -->
 <path id="rodBlankShadow" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="#02090a" stroke-width="8" stroke-linecap="round"/>
 <path id="rodBlank" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="url(#blank)" stroke-width="5.3" stroke-linecap="round"/>
 <path d="M97 29 Q94 120 96 205 Q97 270 98 321" fill="none" stroke="#d3e0d7" stroke-width=".8" opacity=".62"/>
+<path d="M99 27 C99 115 97 245 99 329" fill="none" stroke="url(#carbonWeave)" stroke-width="3.1" opacity=".36"/>
+<path d="M98 31 C96 118 96 240 98 321" fill="none" stroke="#f2fff6" stroke-width=".35" opacity=".55"/>
+<path d="M100 35 C99 120 99 245 100 319" fill="none" stroke="#02090b" stroke-width=".45" opacity=".7"/>
 <path d="M102 34 Q99 130 100 220" fill="none" stroke="#071012" stroke-width="1" opacity=".8"/>
 <!-- tip and line guides -->
 <g fill="none" stroke="url(#steel)" stroke-width="2.3">
@@ -371,6 +377,9 @@ html.game-fallback .toast{z-index:60}
 <path d="M92 322L107 322L109 345L90 345Z" fill="url(#steel)" stroke="#172526" stroke-width="2"/>
 <path d="M94 342L106 342L109 432Q100 441 91 432Z" fill="url(#cork2)" stroke="#39291f" stroke-width="2"/>
 <path d="M96 349L97 428" stroke="#f0d0a3" stroke-width="1.2" opacity=".48"/>
+<rect x="89" y="341" width="22" height="101" fill="url(#corkGrain)" clip-path="url(#corkClip)" opacity=".82"/>
+<path d="M93 346Q96 385 94 429" fill="none" stroke="#f5d9b3" stroke-width=".55" opacity=".55"/>
+<path d="M106 349Q104 390 107 427" fill="none" stroke="#49301f" stroke-width=".8" opacity=".55"/>
 <g stroke="#68482f" stroke-width="1" opacity=".7"><path d="M93 358l13 4M92 374l15 3M92 390l15 4M92 408l15 3M93 423l13 3"/></g>
 <path d="M91 432q9 7 18 0l-1 9q-8 6-16 0Z" fill="#182526" stroke="url(#steel)" stroke-width="2"/>
 <!-- spinning reel: compact, clearly attached to the rod -->
@@ -378,6 +387,9 @@ html.game-fallback .toast{z-index:60}
 <ellipse cx="121" cy="331" rx="10" ry="13" fill="url(#spool)" stroke="#d4ded5" stroke-width="1.6"/>
 <ellipse cx="121" cy="331" rx="6.5" ry="9" fill="none" stroke="#c5d1c8" stroke-width="1.2"/>
 <path d="M114 324q7 7 14 14M114 338q7-7 14-14" stroke="#536b66" stroke-width="1.1"/>
+<ellipse cx="121" cy="331" rx="8.2" ry="10.7" fill="none" stroke="#e2e8df" stroke-width=".65" opacity=".7"/>
+<path d="M113 326q8-5 16 0M113 329q8-5 16 0M113 332q8-5 16 0M114 335q7-4 14 0" fill="none" stroke="#d2ddd4" stroke-width=".55" opacity=".8"/>
+<circle cx="121" cy="331" r="1.35" fill="#f4f3e8" stroke="#344744" stroke-width=".55"/>
 <path d="M112 317q-7-10-15-5l-3 8" fill="none" stroke="url(#steel)" stroke-width="3" stroke-linecap="round"/>
 <path d="M97 320l-4 7" stroke="#c6d0c8" stroke-width="2.4" stroke-linecap="round"/>
 <path d="M126 343q12 4 13 15" fill="none" stroke="url(#steel)" stroke-width="2.5" stroke-linecap="round"/>
