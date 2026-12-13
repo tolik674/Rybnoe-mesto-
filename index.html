@@ -939,28 +939,28 @@ const carbon=mat(0x172b2d,.24),carbonHighlight=mat(0x536b68,.28),metal=new THREE
 const rodBase=new THREE.Vector3(0,0,0);
 const rodLength=4.65;
 const rodSegments=[];
-for(let i=0;i<10;i++){
- const lower=.0105*(1-i/10)+.0018, upper=.0105*(1-(i+1)/10)+.0014;
- const mesh=new THREE.Mesh(new THREE.CylinderGeometry(upper,lower,1,14,2),carbon);
+for(let i=0;i<18;i++){
+ const lower=.0085*(1-i/18)+.00135, upper=.0085*(1-(i+1)/18)+.00085;
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(upper,lower,1,16,2),carbon);
  mesh.castShadow=true;rod.add(mesh);rodSegments.push(mesh);
 }
-const grip=new THREE.Mesh(new THREE.CylinderGeometry(.088,.108,.82,20),cork);grip.position.set(0,.36,.12);grip.castShadow=true;rod.add(grip);
-const buttCap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.09,20),rubber);buttCap.position.set(0,-.08,.12);rod.add(buttCap);
-const foreGrip=new THREE.Mesh(new THREE.CylinderGeometry(.052,.061,.32,18),cork);foreGrip.position.set(0,.91,.06);rod.add(foreGrip);
-const reelSeat=new THREE.Mesh(new THREE.CylinderGeometry(.061,.061,.38,18),darkMetal);reelSeat.position.set(0,.78,.07);rod.add(reelSeat);
+const grip=new THREE.Mesh(new THREE.CylinderGeometry(.019,.024,.82,24),cork);grip.position.set(0,.36,.12);grip.castShadow=true;rod.add(grip);
+const buttCap=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,.07,24),rubber);buttCap.position.set(0,-.08,.12);rod.add(buttCap);
+const foreGrip=new THREE.Mesh(new THREE.CylinderGeometry(.014,.018,.32,20),cork);foreGrip.position.set(0,.91,.06);rod.add(foreGrip);
+const reelSeat=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.38,20),darkMetal);reelSeat.position.set(0,.78,.07);rod.add(reelSeat);
 const reel=new THREE.Group();
-const spool=new THREE.Mesh(new THREE.CylinderGeometry(.158,.158,.22,32),metal);spool.rotation.x=Math.PI/2;reel.add(spool);
-const spoolCore=new THREE.Mesh(new THREE.CylinderGeometry(.073,.073,.24,24),darkMetal);spoolCore.rotation.x=Math.PI/2;reel.add(spoolCore);
-for(let j=0;j<3;j++){const rim=new THREE.Mesh(new THREE.TorusGeometry(.154-j*.015,.014,8,32),metal);rim.position.z=(j-1)*.085;reel.add(rim)}
-const reelArm=new THREE.Mesh(new THREE.BoxGeometry(.055,.28,.07),metal);reelArm.position.set(.19,-.18,.02);reelArm.rotation.z=-.45;reel.add(reelArm);
-const handleKnob=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.14,12),rubber);handleKnob.rotation.z=Math.PI/2;handleKnob.position.set(.28,-.29,.03);reel.add(handleKnob);
-reel.position.set(.13,.72,.2);rod.add(reel);
+const spool=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.085,32),metal);spool.rotation.x=Math.PI/2;reel.add(spool);
+const spoolCore=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.095,24),darkMetal);spoolCore.rotation.x=Math.PI/2;reel.add(spoolCore);
+for(let j=0;j<3;j++){const rim=new THREE.Mesh(new THREE.TorusGeometry(.052-j*.005,.0045,8,32),metal);rim.position.z=(j-1)*.085;reel.add(rim)}
+const reelArm=new THREE.Mesh(new THREE.BoxGeometry(.022,.14,.03),metal);reelArm.position.set(.075,-.09,.02);reelArm.rotation.z=-.45;reel.add(reelArm);
+const handleKnob=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.07,12),rubber);handleKnob.rotation.z=Math.PI/2;handleKnob.position.set(.115,-.145,.03);reel.add(handleKnob);
+reel.position.set(.055,.72,.075);rod.add(reel);
 const guideParts=[];
-for(let i=1;i<=9;i++){const u=i/9.6;const guide=new THREE.Group();const radius=.035*(1-u*.55);const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.007,10,24),metal);ring.rotation.x=Math.PI/2;ring.castShadow=true;guide.add(ring);const inner=new THREE.Mesh(new THREE.TorusGeometry(radius*.78,.0025,6,24),darkMetal);inner.rotation.x=Math.PI/2;guide.add(inner);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.004,.008,.12,8),darkMetal);foot.position.y=-.055;guide.add(foot);const binding=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,.035,12),metal);binding.position.y=-.012;guide.add(binding);rod.add(guide);guideParts.push({guide,u})}
+for(let i=1;i<=9;i++){const u=i/9.6;const guide=new THREE.Group();const radius=.014*(1-u*.68);const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.0035,10,24),metal);ring.rotation.x=Math.PI/2;ring.castShadow=true;guide.add(ring);const inner=new THREE.Mesh(new THREE.TorusGeometry(radius*.78,.0015,6,24),darkMetal);inner.rotation.x=Math.PI/2;guide.add(inner);const foot=new THREE.Mesh(new THREE.CylinderGeometry(.0025,.004,.12,8),darkMetal);foot.position.y=-.055;guide.add(foot);const binding=new THREE.Mesh(new THREE.CylinderGeometry(.0045,.0045,.035,12),metal);binding.position.y=-.012;guide.add(binding);rod.add(guide);guideParts.push({guide,u})}
 rod.position.set(-.18,-.58,5.35);rod.scale.setScalar(.88);rod.rotation.set(-.045,-.06,-.23);scene.add(rod);
 function rodPoint(u,bend=0){const flex=u*u*(.78+.22*u);return new THREE.Vector3(Math.sin(u*.18)*.10+bend*flex, .18+u*rodLength, .08-u*1.45-bend*u*u*.10)}
 function placeCylinder(mesh,a,b){const d=new THREE.Vector3().subVectors(b,a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());mesh.scale.set(1,d.length(),1)}
-function updateRod(bend=0){const pts=[];for(let i=0;i<=10;i++)pts.push(rodPoint(i/10,bend));for(let i=0;i<10;i++)placeCylinder(rodSegments[i],pts[i],pts[i+1]);guideParts.forEach(({guide,u})=>{const p=rodPoint(u,bend);guide.position.copy(p);guide.rotation.z=-bend*u*.35});const svgBend=Math.max(-1.25,Math.min(1.25,bend))*76;const shaft='M99 24 C '+(99+svgBend*.12)+' 115 '+(97+svgBend)+' 245 '+(99+svgBend*.20)+' 330';const shadow=document.querySelector('#rodBlankShadow'),blank=document.querySelector('#rodBlank');if(shadow)shadow.setAttribute('d',shaft);if(blank)blank.setAttribute('d',shaft)}
+function updateRod(bend=0){const pts=[];for(let i=0;i<=18;i++)pts.push(rodPoint(i/18,bend));for(let i=0;i<18;i++)placeCylinder(rodSegments[i],pts[i],pts[i+1]);guideParts.forEach(({guide,u})=>{const p=rodPoint(u,bend);guide.position.copy(p);guide.rotation.z=-bend*u*.35});const svgBend=Math.max(-1.25,Math.min(1.25,bend))*76;const shaft='M99 24 C '+(99+svgBend*.12)+' 115 '+(97+svgBend)+' 245 '+(99+svgBend*.20)+' 330';const shadow=document.querySelector('#rodBlankShadow'),blank=document.querySelector('#rodBlank');if(shadow)shadow.setAttribute('d',shaft);if(blank)blank.setAttribute('d',shaft)}
 updateRod(0);
 const tipWorld=()=>{const p=rodPoint(1,rodBend);return rod.localToWorld(p.clone())};
 let rodBend=0;
