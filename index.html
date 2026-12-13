@@ -381,18 +381,18 @@ html.game-fallback .toast{z-index:60}
 <pattern id="corkGrain" width="18" height="22" patternUnits="userSpaceOnUse"><path d="M2 3q3-2 4 1M11 7q2-2 4 0M5 15q2-3 4-1M13 19q2-2 3 0" fill="none" stroke="#704b30" stroke-width="1.1" opacity=".8"/><circle cx="9" cy="3" r=".8" fill="#f0d2a6"/><circle cx="2" cy="19" r=".65" fill="#563a28"/><circle cx="16" cy="12" r=".7" fill="#e8c89c"/></pattern>
 <clipPath id="corkClip"><path d="M94 342L106 342L109 432Q100 441 91 432Z"/></clipPath>
 </defs>
- <g id="slimRodArtwork" transform="translate(45 0) scale(.55 1)">
+ <g id="slimRodArtwork" transform="translate(53.5 0) scale(.46 1)">
 
 <!-- slender graphite blank -->
-<path id="rodBlankShadow" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="#02090a" stroke-width="5.2" stroke-linecap="round"/>
-<path id="rodBlank" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="url(#blank)" stroke-width="3.4" stroke-linecap="round"/>
+<path id="rodBlankShadow" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="#02090a" stroke-width="3.9" stroke-linecap="round"/>
+<path id="rodBlank" d="M99 24 C99 115 97 245 99 330" fill="none" stroke="url(#blank)" stroke-width="2.45" stroke-linecap="round"/>
 <path d="M97 29 Q94 120 96 205 Q97 270 98 321" fill="none" stroke="#d3e0d7" stroke-width=".8" opacity=".62"/>
 <path d="M99 27 C99 115 97 245 99 329" fill="none" stroke="url(#carbonWeave)" stroke-width="1.9" opacity=".3"/>
 <path d="M98 31 C96 118 96 240 98 321" fill="none" stroke="#f2fff6" stroke-width=".35" opacity=".55"/>
 <path d="M100 35 C99 120 99 245 100 319" fill="none" stroke="#02090b" stroke-width=".45" opacity=".7"/>
 <path d="M102 34 Q99 130 100 220" fill="none" stroke="#071012" stroke-width="1" opacity=".8"/>
 <!-- tip and line guides -->
-<g fill="none" stroke="url(#steel)" stroke-width="2.3">
+<g fill="none" stroke="url(#steel)" stroke-width="1.65">
  <path d="M96 35q3-5 6 0"/><path d="M94 78q4-6 8 0"/><path d="M94 132q4-6 8 0"/><path d="M95 190q4-6 8 0"/><path d="M96 248q4-6 8 0"/>
 </g>
 <g fill="none" stroke="#e1e8df" stroke-width=".8" opacity=".8"><path d="M97 33q2-3 4 0M95 76q3-4 6 0M95 130q3-4 6 0M96 188q3-4 6 0M97 246q3-4 6 0"/></g>
@@ -492,17 +492,17 @@ const rodBase=new THREE.Vector3(0,0,0);
 const rodLength=4.65;
 const rodSegments=[];
 for(let i=0;i<10;i++){
- const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,1,16,2),carbon);
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(.0062,.0062,1,16,2),carbon);
  mesh.castShadow=true;rod.add(mesh);rodSegments.push(mesh);
 }
-const grip=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.82,20),cork);grip.position.set(0,.36,.12);grip.castShadow=true;rod.add(grip);
+const grip=new THREE.Mesh(new THREE.CylinderGeometry(.088,.108,.82,20),cork);grip.position.set(0,.36,.12);grip.castShadow=true;rod.add(grip);
 const buttCap=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.09,20),rubber);buttCap.position.set(0,-.08,.12);rod.add(buttCap);
-const foreGrip=new THREE.Mesh(new THREE.CylinderGeometry(.065,.075,.32,18),cork);foreGrip.position.set(0,.91,.06);rod.add(foreGrip);
-const reelSeat=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.38,18),darkMetal);reelSeat.position.set(0,.78,.07);rod.add(reelSeat);
+const foreGrip=new THREE.Mesh(new THREE.CylinderGeometry(.052,.061,.32,18),cork);foreGrip.position.set(0,.91,.06);rod.add(foreGrip);
+const reelSeat=new THREE.Mesh(new THREE.CylinderGeometry(.061,.061,.38,18),darkMetal);reelSeat.position.set(0,.78,.07);rod.add(reelSeat);
 const reel=new THREE.Group();
-const spool=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.22,32),metal);spool.rotation.x=Math.PI/2;reel.add(spool);
-const spoolCore=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.24,24),darkMetal);spoolCore.rotation.x=Math.PI/2;reel.add(spoolCore);
-for(let j=0;j<3;j++){const rim=new THREE.Mesh(new THREE.TorusGeometry(.185-j*.018,.018,8,32),metal);rim.position.z=(j-1)*.085;reel.add(rim)}
+const spool=new THREE.Mesh(new THREE.CylinderGeometry(.158,.158,.22,32),metal);spool.rotation.x=Math.PI/2;reel.add(spool);
+const spoolCore=new THREE.Mesh(new THREE.CylinderGeometry(.073,.073,.24,24),darkMetal);spoolCore.rotation.x=Math.PI/2;reel.add(spoolCore);
+for(let j=0;j<3;j++){const rim=new THREE.Mesh(new THREE.TorusGeometry(.154-j*.015,.014,8,32),metal);rim.position.z=(j-1)*.085;reel.add(rim)}
 const reelArm=new THREE.Mesh(new THREE.BoxGeometry(.055,.28,.07),metal);reelArm.position.set(.19,-.18,.02);reelArm.rotation.z=-.45;reel.add(reelArm);
 const handleKnob=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.14,12),rubber);handleKnob.rotation.z=Math.PI/2;handleKnob.position.set(.28,-.29,.03);reel.add(handleKnob);
 reel.position.set(.13,.72,.2);rod.add(reel);
@@ -941,7 +941,7 @@ function frame(now){let t=now/1000,dt=Math.min((now-last)/1000,.04);last=now;let
  #quickGear svg{width:29px!important;height:29px!important}
 }
 /* More legible, polished rod and fine monofilament */
-#fishingRod{width:min(16vw,62px)!important;filter:drop-shadow(0 4px 4px #02090bd9) drop-shadow(0 0 1px #e5f2e9a0)!important}
+#fishingRod{width:min(15vw,58px)!important;filter:drop-shadow(0 4px 4px #02090bd9) drop-shadow(0 0 1px #e5f2e9a0)!important}
 #fishingRod path{stroke-linecap:round;stroke-linejoin:round}
 #fishingLine{filter:drop-shadow(0 0 1px #071719) drop-shadow(0 0 1px #eaf9f5)!important}
 #fishingHook{width:19px!important;height:26px!important;overflow:visible;filter:drop-shadow(0 1px 2px #061315)!important}
