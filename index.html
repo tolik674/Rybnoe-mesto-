@@ -1003,7 +1003,7 @@ if(state==='waiting'){splashRing.scale.setScalar(.75+Math.sin(t*1.4)*.12);splash
 if(state==='pull'){const reelItem=SHOP_DB.find(x=>x.name===player.equipped.reel);const reelSpeed=reelItem?Number((reelItem.power.match(/[0-9.]+/)||[1])[0]):1;pullPosition+=pullHeld?-dt*(.48*Math.max(.75,Math.min(1.6,reelSpeed))):dt*.12;pullPosition=Math.max(0,Math.min(1,pullPosition));pullProgress=(.9-pullPosition)/.82;marker.style.left=(pullPosition*100)+'%';rodBend=.12+Math.max(0,pullProgress)*.34+(pullHeld ? .12 : .025)+Math.sin(t*4)*.018;rod.rotation.z=-.17-Math.sin(t*3.2)*.012;rod.rotation.x=-.12-Math.max(0,pullProgress)*.07;reel.rotation.z+=dt*(pullHeld?6:1);if(pullPosition<=.08){float.visible=false;splashRing.visible=false;pullHeld=false;setState('landing');finishCatch()}else if(pullPosition>=.98){float.visible=false;splashRing.visible=false;pullHeld=false;player.stats.misses++;document.querySelector('#catchArt').textContent='〰️';document.querySelector('#catchTitle').textContent='Рыба сорвалась!';document.querySelector('#lostModal').classList.add('open');setState('caught');saveGame()}}
 updateRod(rodBend);rod.updateMatrixWorld(true);const lineStart=tipWorld(),lineEnd=new THREE.Vector3(float.position.x,float.position.y+.3,float.position.z),pts=[];for(let i=0;i<48;i++){const u=i/47;const sag=state==='casting'?.18+Math.sin(Math.min(1,(now-castStart)/980)*Math.PI)*.42:state==='waiting'?.48:state==='bite'?.22:state==='pull'?.025:.16;const arc=Math.sin(Math.PI*u);const lift=state==='casting'?Math.sin(u*Math.PI)*(.10*Math.sin(Math.min(1,(now-castStart)/980)*Math.PI)):0;pts.push(new THREE.Vector3(lineStart.x+(lineEnd.x-lineStart.x)*u,lineStart.y+(lineEnd.y-lineStart.y)*u-sag*arc+lift,lineStart.z+(lineEnd.z-lineStart.z)*u))}lineGeo.setFromPoints(pts);renderer.render(scene,camera)}
 requestAnimationFrame(animate);
-let musicContext=null,musicEnabled=false,musicTimeout=null,ambientSource=null,ambientGain=null,birdTimeout=null;
+let musicContext=null,musicEnabled=false,musicTimeout=null,ambientSource=null,ambientGain=null,birdTimeout=null,insectTimeout=null;
 function startNatureAmbience(){
  if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();
  if(!ambientSource){
@@ -1011,21 +1011,23 @@ function startNatureAmbience(){
   for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*.45;
   ambientSource=musicContext.createBufferSource();ambientSource.buffer=buffer;ambientSource.loop=true;
   const filter=musicContext.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;
-  ambientGain=musicContext.createGain();ambientGain.gain.value=.006;
+  ambientGain=musicContext.createGain();ambientGain.gain.value=.0022;
   ambientSource.connect(filter);filter.connect(ambientGain);ambientGain.connect(musicContext.destination);ambientSource.start();
  }
- ambientGain.gain.setTargetAtTime(.006,musicContext.currentTime,.8);
- const chirp=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(2300+Math.random()*900,musicContext.currentTime);osc.frequency.exponentialRampToValueAtTime(1500+Math.random()*500,musicContext.currentTime+.16);gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.0018,musicContext.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+.22);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+.24);birdTimeout=setTimeout(chirp,3500+Math.random()*5000)};
+ ambientGain.gain.setTargetAtTime(.0022,musicContext.currentTime,.8);
+ const chirp=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(2300+Math.random()*900,musicContext.currentTime);osc.frequency.exponentialRampToValueAtTime(1500+Math.random()*500,musicContext.currentTime+.16);gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.0032,musicContext.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+.22);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+.24);birdTimeout=setTimeout(chirp,3500+Math.random()*5000)};
  clearTimeout(birdTimeout);birdTimeout=setTimeout(chirp,1200);
+ const insect=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(3900+Math.random()*900,musicContext.currentTime);gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.00055,musicContext.currentTime+.035);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+.42);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+.45);insectTimeout=setTimeout(insect,1700+Math.random()*2600)};
+ clearTimeout(insectTimeout);insectTimeout=setTimeout(insect,900);
 }
 document.querySelector('#music').addEventListener('click',()=>{
  musicEnabled=!musicEnabled;document.querySelector('#music').style.color=musicEnabled?'#f4d58c':'#fff4d7';
  if(!musicContext)musicContext=new (window.AudioContext||window.webkitAudioContext)();
  musicContext.resume();
- if(!musicEnabled){clearTimeout(musicTimeout);clearTimeout(birdTimeout);if(ambientGain)ambientGain.gain.setTargetAtTime(.0001,musicContext.currentTime,.25);return}
+ if(!musicEnabled){clearTimeout(musicTimeout);clearTimeout(birdTimeout);clearTimeout(insectTimeout);if(ambientGain)ambientGain.gain.setTargetAtTime(.0001,musicContext.currentTime,.25);return}
  startNatureAmbience();
  const notes=[196,246.94,293.66,246.94,220,261.63,293.66,220];let note=0;
- const play=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.003,musicContext.currentTime+1);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+4);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+4.1);musicTimeout=setTimeout(play,4300)};play();
+ const play=()=>{if(!musicEnabled)return;const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.value=notes[note++%notes.length];gain.gain.setValueAtTime(.0001,musicContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,musicContext.currentTime+1);gain.gain.exponentialRampToValueAtTime(.0001,musicContext.currentTime+4);osc.connect(gain);gain.connect(musicContext.destination);osc.start();osc.stop(musicContext.currentTime+4.1);musicTimeout=setTimeout(play,4300)};play();
 });
 function resizeGame(){
  const w=Math.max(1,document.documentElement.clientWidth||innerWidth);
