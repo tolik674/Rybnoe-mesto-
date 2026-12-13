@@ -396,8 +396,185 @@ html.game-fallback .toast{z-index:60}
 #quickGear button,#shopQuick,#bag,#music{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
 #quickGear button:active,#shopQuick:active,#bag:active,#music:active{transform:translateY(2px) scale(.96);filter:brightness(1.12)}
 </style>
+
+<!-- redeploy refresh: 2026-12-13 -->
+
+<style id="complete-visual-refresh">
+/* Full visual refresh: natural lakeside palette and illustrated navigation */
+#scene{background-color:#234c4b!important;background-image:
+ radial-gradient(ellipse at 50% 7%,rgba(255,228,177,.92) 0%,rgba(255,220,157,.32) 13%,transparent 31%),
+ linear-gradient(180deg,rgba(255,226,177,.12) 0%,rgba(14,47,43,.02) 36%,rgba(4,25,26,.34) 100%),
+ radial-gradient(ellipse at 8% 43%,#294b35 0%,#416d49 16%,transparent 32%),
+ radial-gradient(ellipse at 93% 42%,#254a36 0%,#52744d 17%,transparent 34%),
+ linear-gradient(180deg,#9fc2c1 0%,#d7cba8 24%,#6f927b 25%,#315c49 42%,#47746b 43%,#1b5157 100%)!important;
+ background-size:cover!important;background-position:center 54%!important}
+#scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ repeating-linear-gradient(176deg,transparent 0 8%,rgba(220,235,210,.055) 8.2% 8.45%,transparent 8.7% 14%),
+ radial-gradient(ellipse at 50% 100%,rgba(7,39,42,.08),transparent 55%);z-index:1}
+#scene:after{backdrop-filter:saturate(1.12) contrast(1.04)}
+.brand,.player-progress,.wallet,.level,.menu-btn,.quick-gear button{backdrop-filter:blur(16px) saturate(1.25);background:linear-gradient(145deg,rgba(22,57,49,.88),rgba(7,30,31,.78));border:1px solid rgba(239,220,173,.48);box-shadow:0 8px 24px #061b1b66,inset 0 1px #ffffff28}
+.brand{border-radius:18px;padding:12px 16px}
+.brand b{font-size:17px;letter-spacing:1.8px;color:#fff1d1;text-shadow:0 2px 9px #061b1b}
+.brand small{color:#c6d9c8}
+.player-progress{border-radius:18px;background:linear-gradient(145deg,rgba(22,57,49,.9),rgba(7,30,31,.82))}
+.wallet{display:flex;align-items:center;gap:7px;border-radius:15px;color:#f4d79a}
+.wallet svg{width:18px;height:18px;fill:none;stroke:#f4d79a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-btn{width:48px;height:48px;border-radius:16px;color:#f8e8c7;transition:transform .18s,background .18s}
+.menu-btn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #0007)}
+.menu-btn:active{transform:translateY(2px) scale(.96)}
+.quick-gear button{width:58px;height:62px;border-radius:18px;background:linear-gradient(150deg,rgba(39,83,65,.96),rgba(8,34,33,.96));border-color:#e6d2a277}
+.quick-gear svg{width:30px;height:30px;stroke:#f0dcae;stroke-width:1.9;filter:drop-shadow(0 2px 3px #0007)}
+.quick-gear span{font-size:9px;letter-spacing:.55px;color:#fff0d1}
+.action{border:1px solid #fff0c6;background:linear-gradient(145deg,#f8e5b5,#d7ad68 55%,#a87943);color:#263c32;border-radius:18px;box-shadow:0 5px 0 #75512e,0 12px 28px #0008,inset 0 1px #fff}
+.gauge{box-shadow:0 4px 16px #0009,inset 0 1px 3px #fff9}
+.float-level-badge{background:linear-gradient(145deg,#e9d5a0,#9e7544)!important;border:2px solid #fff0c8!important;box-shadow:0 5px 18px #0008!important}
+.float-badge-art svg{width:21px;height:21px;fill:none;stroke:#304d3d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(orientation:landscape){.menu-btn{width:48px;height:48px}.quick-gear button{width:56px;height:60px}}
+@media(max-width:520px){.menu-btn{width:43px;height:43px}.menu-btn svg{width:23px;height:23px}.quick-gear button{width:52px;height:57px}}
+</style>
+<style id="colorful-game-icons-and-lake">
+#scene{background-color:#234b49!important;background-image:linear-gradient(180deg,rgba(6,25,28,.02),rgba(5,24,23,.10) 52%,rgba(4,22,20,.30)),url('https://images.unsplash.com/photo-1650493359585-f394207e8460?auto=format&fit=crop&w=2400&q=90')!important;background-position:center 54%!important;background-size:cover!important}
+.image-menu{background:linear-gradient(150deg,#356b82,#102d43)!important;border:2px solid #d5b878!important;border-radius:17px!important;box-shadow:0 5px 0 #10202b,0 9px 18px #0009,inset 0 1px 4px #ffffff8a!important}
+.image-menu svg{width:42px;height:42px;filter:drop-shadow(0 2px 2px #0008)}
+#shopQuick{background:linear-gradient(145deg,#f5d18a,#8b4c30)!important}#bag{background:linear-gradient(145deg,#f7d38d,#744322)!important}#music{background:linear-gradient(145deg,#4e86a0,#18394c)!important}
+.quick-gear button{background:linear-gradient(145deg,#315d79,#122e43)!important;border:2px solid #d6bd83!important;border-radius:16px!important}
+.quick-gear button:nth-child(1) svg{stroke:#f0b85e!important;fill:#df8b32!important}.quick-gear button:nth-child(2) svg{stroke:#d9e7ee!important;fill:#9ab9c8!important}.quick-gear button:nth-child(3) svg{stroke:#ff8e75!important;fill:#ef775c!important}
+.quick-gear button svg{filter:drop-shadow(0 2px 2px #06131d)!important;stroke-width:2.5!important}.wallet{color:#ffe19a!important}.wallet svg{stroke:#ffc94f!important}
+@media(max-width:520px){.image-menu svg{width:38px;height:38px}}
+</style>
+<style id="toolbar-icon-fixes">
+#shopQuick svg,#bag svg{width:42px!important;height:42px!important;overflow:visible;filter:drop-shadow(0 2px 2px #160e08)!important}
+#quickGear svg{width:34px!important;height:34px!important;overflow:visible;filter:drop-shadow(0 2px 2px #07151d)!important}
+#quickGear svg path{stroke-linecap:round;stroke-linejoin:round}
+#quickGear button{background:linear-gradient(150deg,#244c62,#102b3c)!important;border:1px solid #d9c18c!important;box-shadow:0 5px 13px #0009,inset 0 1px 2px #ffffff55!important}
+#quickGear button span{font-weight:800;text-shadow:0 1px 3px #000}
+@media(max-width:520px){#shopQuick svg,#bag svg{width:36px!important;height:36px!important}#quickGear svg{width:30px!important;height:30px!important}}
+</style>
+<style id="icon-visibility-hotfix">#shopQuick,#bag,#music{width:60px!important;height:60px!important}#shopQuick svg,#bag svg,#music svg{width:46px!important;height:46px!important}#quickGear button{width:62px!important;height:66px!important;border:2px solid #ffe1a0!important;background:linear-gradient(145deg,#f6c66e,#a34f30)!important}#quickGear button:nth-child(2){background:linear-gradient(145deg,#e8f6ff,#397e9c)!important}#quickGear button:nth-child(3){background:linear-gradient(145deg,#ffc0ad,#bd435e)!important}#quickGear svg{width:40px!important;height:40px!important}@media(max-width:520px){#shopQuick,#bag,#music{width:54px!important;height:54px!important}#quickGear button{width:56px!important;height:60px!important}}</style>
+<style id="svg-art-quality-refinement">.image-menu svg,.quick-gear svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision;overflow:visible}.image-menu svg path,.image-menu svg rect,.image-menu svg circle,.quick-gear svg path,.quick-gear svg circle,.quick-gear svg ellipse{vector-effect:non-scaling-stroke}.image-menu svg{filter:drop-shadow(0 1px 1px #fff4) drop-shadow(0 3px 3px #0009)!important}.quick-gear svg{filter:drop-shadow(0 1px 1px #fff5) drop-shadow(0 3px 3px #06131d)!important}</style>
+<style id="pond-and-tackle-detail-update">
+/* Natural pond backdrop */
+#scene{background-image:linear-gradient(180deg,rgba(8,28,25,.04),rgba(5,24,22,.12) 50%,rgba(3,20,19,.34)),url('https://images.unsplash.com/photo-1650493359585-f394207e8460?auto=format&fit=crop&w=2400&q=90')!important;background-position:center 52%!important;background-size:cover!important;background-repeat:no-repeat!important}
+#scene:before{background:linear-gradient(180deg,rgba(12,31,26,.02),transparent 38%,rgba(3,23,22,.18))!important}
+/* Smaller navigation icons without changing button function */
+#shopQuick,#bag,#music{width:46px!important;height:46px!important;border-radius:14px!important}
+#shopQuick svg,#bag svg,#music svg{width:34px!important;height:34px!important}
+#quickGear button{width:49px!important;height:52px!important;border-radius:14px!important}
+#quickGear svg{width:31px!important;height:31px!important}
+#quickGear button span{font-size:7.5px!important;letter-spacing:.35px!important}
+@media(max-width:520px){
+ #shopQuick,#bag,#music{width:43px!important;height:43px!important}
+ #shopQuick svg,#bag svg,#music svg{width:31px!important;height:31px!important}
+ #quickGear button{width:47px!important;height:49px!important}
+ #quickGear svg{width:29px!important;height:29px!important}
+}
+/* More legible, polished rod and fine monofilament */
+#fishingRod{width:min(15vw,58px)!important;filter:drop-shadow(0 4px 4px #02090bd9) drop-shadow(0 0 1px #e5f2e9a0)!important}
+#fishingRod path{stroke-linecap:round;stroke-linejoin:round}
+#fishingLine{filter:drop-shadow(0 0 1px #071719) drop-shadow(0 0 1px #eaf9f5)!important}
+#fishingHook{width:19px!important;height:26px!important;overflow:visible;filter:drop-shadow(0 1px 2px #061315)!important}
+#fishingOverlay.waiting #fishingLine,#fishingOverlay.biting #fishingLine,#fishingOverlay.pulling #fishingLine{opacity:1}
+#fishingOverlay.pulling #fishingHook{filter:drop-shadow(0 0 3px #e6f4ed)!important}
+</style>
+<style id="distinct-water-landscapes">
+/* Каждая локация получает собственный цвет и силуэт пейзажа, без тяжёлых 3D-объектов. */
+#scene.loc-reedlake:before{
+ background:
+  radial-gradient(ellipse at 50% 29%,rgba(255,224,157,.32),transparent 34%),
+  linear-gradient(180deg,transparent 0 28%,rgba(63,105,62,.12) 29%,rgba(26,67,48,.22) 49%,rgba(4,33,31,.18) 100%),
+  repeating-linear-gradient(88deg,transparent 0 5.5%,rgba(186,190,117,.14) 5.7% 5.95%,transparent 6.2% 8.5%) !important;
+}
+#scene.loc-mountain{
+ background-color:#557b83!important;
+ background-image:
+  linear-gradient(180deg,rgba(150,190,205,.12),rgba(23,66,77,.18)),
+  linear-gradient(180deg,#a9c5cb 0%,#d5d8c8 24%,#728f86 25%,#456c68 39%,#47777c 40%,#153e4b 100%) !important;
+}
+#scene.loc-mountain:before{
+ background:
+  linear-gradient(132deg,transparent 0 24%,rgba(67,91,94,.92) 24.2% 34%,transparent 34.2%),
+  linear-gradient(48deg,transparent 0 52%,rgba(83,112,111,.9) 52.2% 63%,transparent 63.2%),
+  linear-gradient(180deg,transparent 0 38%,rgba(28,70,72,.18) 39%,rgba(9,43,48,.2) 100%) !important;
+}
+#scene.loc-river{
+ background-color:#476e78!important;
+ background-image:
+  linear-gradient(180deg,rgba(120,153,166,.08),rgba(10,40,56,.2)),
+  linear-gradient(180deg,#a9c0c4 0%,#c5c9b7 22%,#657f78 23%,#3d625e 39%,#527d83 40%,#173f50 100%) !important;
+}
+#scene.loc-river:before{
+ background:
+  linear-gradient(90deg,rgba(35,62,57,.48),transparent 27%,transparent 73%,rgba(35,62,57,.48)),
+  repeating-linear-gradient(176deg,transparent 0 8%,rgba(215,233,225,.12) 8.2% 8.5%,transparent 8.8% 15%),
+  linear-gradient(180deg,transparent 0 42%,rgba(6,36,48,.25) 100%) !important;
+}
+#scene.loc-forest{
+ background-color:#355c49!important;
+ background-image:
+  radial-gradient(ellipse at 50% 22%,rgba(236,211,153,.3),transparent 36%),
+  linear-gradient(180deg,#9fb9a2 0%,#b7bd91 25%,#547451 26%,#294f3d 47%,#47736b 48%,#17454a 100%) !important;
+}
+#scene.loc-forest:before{
+ background:
+  radial-gradient(ellipse at 8% 44%,rgba(19,54,35,.9) 0 14%,transparent 34%),
+  radial-gradient(ellipse at 92% 42%,rgba(24,61,39,.88) 0 15%,transparent 36%),
+  linear-gradient(180deg,transparent 0 44%,rgba(5,34,31,.2) 100%) !important;
+}
+#scene.loc-canal{
+ background-color:#536d60!important;
+ background-image:
+  linear-gradient(180deg,rgba(122,135,102,.12),rgba(13,42,35,.2)),
+  linear-gradient(180deg,#aebba1 0%,#c0bd9a 23%,#6e805f 24%,#405d46 43%,#496b62 44%,#1d4542 100%) !important;
+}
+#scene.loc-canal:before{
+ background:
+  linear-gradient(90deg,rgba(35,62,39,.52),transparent 22%,transparent 78%,rgba(35,62,39,.52)),
+  repeating-linear-gradient(0deg,transparent 0 12%,rgba(208,206,158,.08) 12.2% 12.5%,transparent 12.8% 20%),
+  linear-gradient(180deg,transparent 0 46%,rgba(5,32,29,.2) 100%) !important;
+}
+#scene.loc-reedlake:after{background:linear-gradient(180deg,rgba(255,224,166,.03),rgba(48,91,46,.12) 48%,rgba(7,35,27,.24))!important}
+#scene.loc-mountain:after{background:linear-gradient(180deg,rgba(126,173,191,.04),rgba(53,102,116,.10) 48%,rgba(12,45,54,.22))!important}
+#scene.loc-river:after{background:linear-gradient(180deg,rgba(140,166,179,.06),rgba(48,88,106,.12) 48%,rgba(12,39,52,.25))!important}
+</style>
+<style id="location-card-polish">
+#panelContent .item-card.selected-place{border-color:rgba(219,185,116,.72);background:linear-gradient(110deg,rgba(91,119,83,.2),rgba(25,43,37,.92));box-shadow:inset 0 0 0 1px rgba(219,185,116,.12),0 5px 18px #07130f55}
+#panelContent .item-card.selected-place button{opacity:.72;cursor:default}
+#panelContent .item-card .item-art svg{display:block;width:100%;height:100%;border-radius:10px}
+</style>
+<style id="hud-location-and-landscape-refinement">
+.current-location{display:inline-flex;align-items:center;max-width:46vw;margin-left:8px;padding:3px 8px;border:1px solid rgba(230,207,151,.34);border-radius:999px;background:rgba(7,27,27,.38);color:#f0dfb7;font-size:10px;font-weight:700;letter-spacing:.15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+@media(orientation:landscape){.current-location{max-width:180px}}
+@media(max-width:390px){.current-location{max-width:112px;font-size:9px;margin-left:4px;padding:2px 6px}}
+/* Location-specific silhouettes add depth behind the water without extra draw calls. */
+#scene.loc-mountain:before{background:
+ linear-gradient(137deg,transparent 0 17%,#526d70 17.2% 27%,transparent 27.2%),
+ linear-gradient(43deg,transparent 0 42%,#6b8580 42.2% 55%,transparent 55.2%),
+ linear-gradient(128deg,transparent 0 62%,#405f61 62.2% 74%,transparent 74.2%),
+ linear-gradient(180deg,transparent 0 35%,rgba(16,55,59,.16) 36%,rgba(7,35,41,.3) 100%)!important}
+#scene.loc-river:before{background:
+ linear-gradient(90deg,rgba(31,62,55,.64) 0 9%,transparent 27% 73%,rgba(31,62,55,.64) 91%),
+ radial-gradient(ellipse at 12% 40%,rgba(39,75,54,.78) 0 9%,transparent 26%),
+ radial-gradient(ellipse at 88% 37%,rgba(42,78,58,.72) 0 10%,transparent 27%),
+ linear-gradient(180deg,transparent 0 40%,rgba(8,42,51,.26) 100%)!important}
+#scene.loc-forest:before{background:
+ radial-gradient(ellipse at 4% 40%,#183e2b 0 7%,transparent 23%),
+ radial-gradient(ellipse at 14% 35%,#31583a 0 8%,transparent 25%),
+ radial-gradient(ellipse at 88% 37%,#244b31 0 9%,transparent 25%),
+ radial-gradient(ellipse at 98% 43%,#183c2a 0 8%,transparent 22%),
+ linear-gradient(180deg,transparent 0 45%,rgba(5,34,28,.25) 100%)!important}
+#scene.loc-canal:before{background:
+ linear-gradient(90deg,rgba(44,65,39,.74) 0 7%,rgba(120,132,91,.34) 7.2% 13%,transparent 25% 75%,rgba(120,132,91,.34) 87% 92%,rgba(44,65,39,.74) 93%),
+ repeating-linear-gradient(0deg,transparent 0 12%,rgba(215,213,169,.09) 12.2% 12.5%,transparent 12.8% 20%),
+ linear-gradient(180deg,transparent 0 45%,rgba(5,32,29,.24) 100%)!important}
+#scene.loc-reedlake:before{background:
+ repeating-linear-gradient(88deg,transparent 0 4.8%,rgba(190,191,119,.22) 5% 5.3%,transparent 5.5% 8.2%),
+ radial-gradient(ellipse at 9% 46%,rgba(46,82,43,.72) 0 11%,transparent 28%),
+ radial-gradient(ellipse at 91% 44%,rgba(42,78,42,.7) 0 12%,transparent 29%),
+ linear-gradient(180deg,transparent 0 42%,rgba(4,32,29,.2) 100%)!important}
+</style>
+
 <style id="final-location-landscape-and-rod">
-/* Final scene layer: each location has a distinct horizon, shoreline and water tone. */
+/* Final scene layer: each location has its own shoreline and water tone. */
 #scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;animation:landscapeDrift 34s ease-in-out infinite alternate;transform-origin:center center;background-size:100% 100%;background-repeat:no-repeat}
 #scene canvas{z-index:1}
 #scene::after{z-index:2}
@@ -985,178 +1162,3 @@ function ring(px,py,a){let rr=a*34;x.strokeStyle='rgba(226,240,223,'+clamp(.5-a*
 function frame(now){let t=now/1000,dt=Math.min((now-last)/1000,.04);last=now;let s=mode();if(s!==prev){if(s==='cast')castAt=now;if(s==='wait'||s==='bite')rings.push({x:w*.60,y:h*.59,a:0});prev=s}scene(t);if((s==='wait'||s==='bite'||s==='pull')&&now-lastRipple>620){rings.push({x:w*.60+Math.sin(t)*3,y:h*.59,a:0});lastRipple=now}for(let i=rings.length-1;i>=0;i--){rings[i].a+=dt;if(rings[i].a>2.2)rings.splice(i,1);else ring(rings[i].x,rings[i].y,rings[i].a)}requestAnimationFrame(frame)}
 })();
 </script></body></html>
-<!-- redeploy refresh: 2026-12-13 -->
-
-<style id="complete-visual-refresh">
-/* Full visual refresh: natural lakeside palette and illustrated navigation */
-#scene{background-color:#234c4b!important;background-image:
- radial-gradient(ellipse at 50% 7%,rgba(255,228,177,.92) 0%,rgba(255,220,157,.32) 13%,transparent 31%),
- linear-gradient(180deg,rgba(255,226,177,.12) 0%,rgba(14,47,43,.02) 36%,rgba(4,25,26,.34) 100%),
- radial-gradient(ellipse at 8% 43%,#294b35 0%,#416d49 16%,transparent 32%),
- radial-gradient(ellipse at 93% 42%,#254a36 0%,#52744d 17%,transparent 34%),
- linear-gradient(180deg,#9fc2c1 0%,#d7cba8 24%,#6f927b 25%,#315c49 42%,#47746b 43%,#1b5157 100%)!important;
- background-size:cover!important;background-position:center 54%!important}
-#scene:before{content:"";position:absolute;inset:0;pointer-events:none;background:
- repeating-linear-gradient(176deg,transparent 0 8%,rgba(220,235,210,.055) 8.2% 8.45%,transparent 8.7% 14%),
- radial-gradient(ellipse at 50% 100%,rgba(7,39,42,.08),transparent 55%);z-index:1}
-#scene:after{backdrop-filter:saturate(1.12) contrast(1.04)}
-.brand,.player-progress,.wallet,.level,.menu-btn,.quick-gear button{backdrop-filter:blur(16px) saturate(1.25);background:linear-gradient(145deg,rgba(22,57,49,.88),rgba(7,30,31,.78));border:1px solid rgba(239,220,173,.48);box-shadow:0 8px 24px #061b1b66,inset 0 1px #ffffff28}
-.brand{border-radius:18px;padding:12px 16px}
-.brand b{font-size:17px;letter-spacing:1.8px;color:#fff1d1;text-shadow:0 2px 9px #061b1b}
-.brand small{color:#c6d9c8}
-.player-progress{border-radius:18px;background:linear-gradient(145deg,rgba(22,57,49,.9),rgba(7,30,31,.82))}
-.wallet{display:flex;align-items:center;gap:7px;border-radius:15px;color:#f4d79a}
-.wallet svg{width:18px;height:18px;fill:none;stroke:#f4d79a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.menu-btn{width:48px;height:48px;border-radius:16px;color:#f8e8c7;transition:transform .18s,background .18s}
-.menu-btn svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #0007)}
-.menu-btn:active{transform:translateY(2px) scale(.96)}
-.quick-gear button{width:58px;height:62px;border-radius:18px;background:linear-gradient(150deg,rgba(39,83,65,.96),rgba(8,34,33,.96));border-color:#e6d2a277}
-.quick-gear svg{width:30px;height:30px;stroke:#f0dcae;stroke-width:1.9;filter:drop-shadow(0 2px 3px #0007)}
-.quick-gear span{font-size:9px;letter-spacing:.55px;color:#fff0d1}
-.action{border:1px solid #fff0c6;background:linear-gradient(145deg,#f8e5b5,#d7ad68 55%,#a87943);color:#263c32;border-radius:18px;box-shadow:0 5px 0 #75512e,0 12px 28px #0008,inset 0 1px #fff}
-.gauge{box-shadow:0 4px 16px #0009,inset 0 1px 3px #fff9}
-.float-level-badge{background:linear-gradient(145deg,#e9d5a0,#9e7544)!important;border:2px solid #fff0c8!important;box-shadow:0 5px 18px #0008!important}
-.float-badge-art svg{width:21px;height:21px;fill:none;stroke:#304d3d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(orientation:landscape){.menu-btn{width:48px;height:48px}.quick-gear button{width:56px;height:60px}}
-@media(max-width:520px){.menu-btn{width:43px;height:43px}.menu-btn svg{width:23px;height:23px}.quick-gear button{width:52px;height:57px}}
-</style>
-<style id="colorful-game-icons-and-lake">
-#scene{background-color:#234b49!important;background-image:linear-gradient(180deg,rgba(6,25,28,.02),rgba(5,24,23,.10) 52%,rgba(4,22,20,.30)),url('https://images.unsplash.com/photo-1650493359585-f394207e8460?auto=format&fit=crop&w=2400&q=90')!important;background-position:center 54%!important;background-size:cover!important}
-.image-menu{background:linear-gradient(150deg,#356b82,#102d43)!important;border:2px solid #d5b878!important;border-radius:17px!important;box-shadow:0 5px 0 #10202b,0 9px 18px #0009,inset 0 1px 4px #ffffff8a!important}
-.image-menu svg{width:42px;height:42px;filter:drop-shadow(0 2px 2px #0008)}
-#shopQuick{background:linear-gradient(145deg,#f5d18a,#8b4c30)!important}#bag{background:linear-gradient(145deg,#f7d38d,#744322)!important}#music{background:linear-gradient(145deg,#4e86a0,#18394c)!important}
-.quick-gear button{background:linear-gradient(145deg,#315d79,#122e43)!important;border:2px solid #d6bd83!important;border-radius:16px!important}
-.quick-gear button:nth-child(1) svg{stroke:#f0b85e!important;fill:#df8b32!important}.quick-gear button:nth-child(2) svg{stroke:#d9e7ee!important;fill:#9ab9c8!important}.quick-gear button:nth-child(3) svg{stroke:#ff8e75!important;fill:#ef775c!important}
-.quick-gear button svg{filter:drop-shadow(0 2px 2px #06131d)!important;stroke-width:2.5!important}.wallet{color:#ffe19a!important}.wallet svg{stroke:#ffc94f!important}
-@media(max-width:520px){.image-menu svg{width:38px;height:38px}}
-</style>
-<style id="toolbar-icon-fixes">
-#shopQuick svg,#bag svg{width:42px!important;height:42px!important;overflow:visible;filter:drop-shadow(0 2px 2px #160e08)!important}
-#quickGear svg{width:34px!important;height:34px!important;overflow:visible;filter:drop-shadow(0 2px 2px #07151d)!important}
-#quickGear svg path{stroke-linecap:round;stroke-linejoin:round}
-#quickGear button{background:linear-gradient(150deg,#244c62,#102b3c)!important;border:1px solid #d9c18c!important;box-shadow:0 5px 13px #0009,inset 0 1px 2px #ffffff55!important}
-#quickGear button span{font-weight:800;text-shadow:0 1px 3px #000}
-@media(max-width:520px){#shopQuick svg,#bag svg{width:36px!important;height:36px!important}#quickGear svg{width:30px!important;height:30px!important}}
-</style>
-<style id="icon-visibility-hotfix">#shopQuick,#bag,#music{width:60px!important;height:60px!important}#shopQuick svg,#bag svg,#music svg{width:46px!important;height:46px!important}#quickGear button{width:62px!important;height:66px!important;border:2px solid #ffe1a0!important;background:linear-gradient(145deg,#f6c66e,#a34f30)!important}#quickGear button:nth-child(2){background:linear-gradient(145deg,#e8f6ff,#397e9c)!important}#quickGear button:nth-child(3){background:linear-gradient(145deg,#ffc0ad,#bd435e)!important}#quickGear svg{width:40px!important;height:40px!important}@media(max-width:520px){#shopQuick,#bag,#music{width:54px!important;height:54px!important}#quickGear button{width:56px!important;height:60px!important}}</style>
-<style id="svg-art-quality-refinement">.image-menu svg,.quick-gear svg{shape-rendering:geometricPrecision;text-rendering:geometricPrecision;overflow:visible}.image-menu svg path,.image-menu svg rect,.image-menu svg circle,.quick-gear svg path,.quick-gear svg circle,.quick-gear svg ellipse{vector-effect:non-scaling-stroke}.image-menu svg{filter:drop-shadow(0 1px 1px #fff4) drop-shadow(0 3px 3px #0009)!important}.quick-gear svg{filter:drop-shadow(0 1px 1px #fff5) drop-shadow(0 3px 3px #06131d)!important}</style>
-<style id="pond-and-tackle-detail-update">
-/* Natural pond backdrop */
-#scene{background-image:linear-gradient(180deg,rgba(8,28,25,.04),rgba(5,24,22,.12) 50%,rgba(3,20,19,.34)),url('https://images.unsplash.com/photo-1650493359585-f394207e8460?auto=format&fit=crop&w=2400&q=90')!important;background-position:center 52%!important;background-size:cover!important;background-repeat:no-repeat!important}
-#scene:before{background:linear-gradient(180deg,rgba(12,31,26,.02),transparent 38%,rgba(3,23,22,.18))!important}
-/* Smaller navigation icons without changing button function */
-#shopQuick,#bag,#music{width:46px!important;height:46px!important;border-radius:14px!important}
-#shopQuick svg,#bag svg,#music svg{width:34px!important;height:34px!important}
-#quickGear button{width:49px!important;height:52px!important;border-radius:14px!important}
-#quickGear svg{width:31px!important;height:31px!important}
-#quickGear button span{font-size:7.5px!important;letter-spacing:.35px!important}
-@media(max-width:520px){
- #shopQuick,#bag,#music{width:43px!important;height:43px!important}
- #shopQuick svg,#bag svg,#music svg{width:31px!important;height:31px!important}
- #quickGear button{width:47px!important;height:49px!important}
- #quickGear svg{width:29px!important;height:29px!important}
-}
-/* More legible, polished rod and fine monofilament */
-#fishingRod{width:min(15vw,58px)!important;filter:drop-shadow(0 4px 4px #02090bd9) drop-shadow(0 0 1px #e5f2e9a0)!important}
-#fishingRod path{stroke-linecap:round;stroke-linejoin:round}
-#fishingLine{filter:drop-shadow(0 0 1px #071719) drop-shadow(0 0 1px #eaf9f5)!important}
-#fishingHook{width:19px!important;height:26px!important;overflow:visible;filter:drop-shadow(0 1px 2px #061315)!important}
-#fishingOverlay.waiting #fishingLine,#fishingOverlay.biting #fishingLine,#fishingOverlay.pulling #fishingLine{opacity:1}
-#fishingOverlay.pulling #fishingHook{filter:drop-shadow(0 0 3px #e6f4ed)!important}
-</style>
-<style id="distinct-water-landscapes">
-/* Каждая локация получает собственный цвет и силуэт пейзажа, без тяжёлых 3D-объектов. */
-#scene.loc-reedlake:before{
- background:
-  radial-gradient(ellipse at 50% 29%,rgba(255,224,157,.32),transparent 34%),
-  linear-gradient(180deg,transparent 0 28%,rgba(63,105,62,.12) 29%,rgba(26,67,48,.22) 49%,rgba(4,33,31,.18) 100%),
-  repeating-linear-gradient(88deg,transparent 0 5.5%,rgba(186,190,117,.14) 5.7% 5.95%,transparent 6.2% 8.5%) !important;
-}
-#scene.loc-mountain{
- background-color:#557b83!important;
- background-image:
-  linear-gradient(180deg,rgba(150,190,205,.12),rgba(23,66,77,.18)),
-  linear-gradient(180deg,#a9c5cb 0%,#d5d8c8 24%,#728f86 25%,#456c68 39%,#47777c 40%,#153e4b 100%) !important;
-}
-#scene.loc-mountain:before{
- background:
-  linear-gradient(132deg,transparent 0 24%,rgba(67,91,94,.92) 24.2% 34%,transparent 34.2%),
-  linear-gradient(48deg,transparent 0 52%,rgba(83,112,111,.9) 52.2% 63%,transparent 63.2%),
-  linear-gradient(180deg,transparent 0 38%,rgba(28,70,72,.18) 39%,rgba(9,43,48,.2) 100%) !important;
-}
-#scene.loc-river{
- background-color:#476e78!important;
- background-image:
-  linear-gradient(180deg,rgba(120,153,166,.08),rgba(10,40,56,.2)),
-  linear-gradient(180deg,#a9c0c4 0%,#c5c9b7 22%,#657f78 23%,#3d625e 39%,#527d83 40%,#173f50 100%) !important;
-}
-#scene.loc-river:before{
- background:
-  linear-gradient(90deg,rgba(35,62,57,.48),transparent 27%,transparent 73%,rgba(35,62,57,.48)),
-  repeating-linear-gradient(176deg,transparent 0 8%,rgba(215,233,225,.12) 8.2% 8.5%,transparent 8.8% 15%),
-  linear-gradient(180deg,transparent 0 42%,rgba(6,36,48,.25) 100%) !important;
-}
-#scene.loc-forest{
- background-color:#355c49!important;
- background-image:
-  radial-gradient(ellipse at 50% 22%,rgba(236,211,153,.3),transparent 36%),
-  linear-gradient(180deg,#9fb9a2 0%,#b7bd91 25%,#547451 26%,#294f3d 47%,#47736b 48%,#17454a 100%) !important;
-}
-#scene.loc-forest:before{
- background:
-  radial-gradient(ellipse at 8% 44%,rgba(19,54,35,.9) 0 14%,transparent 34%),
-  radial-gradient(ellipse at 92% 42%,rgba(24,61,39,.88) 0 15%,transparent 36%),
-  linear-gradient(180deg,transparent 0 44%,rgba(5,34,31,.2) 100%) !important;
-}
-#scene.loc-canal{
- background-color:#536d60!important;
- background-image:
-  linear-gradient(180deg,rgba(122,135,102,.12),rgba(13,42,35,.2)),
-  linear-gradient(180deg,#aebba1 0%,#c0bd9a 23%,#6e805f 24%,#405d46 43%,#496b62 44%,#1d4542 100%) !important;
-}
-#scene.loc-canal:before{
- background:
-  linear-gradient(90deg,rgba(35,62,39,.52),transparent 22%,transparent 78%,rgba(35,62,39,.52)),
-  repeating-linear-gradient(0deg,transparent 0 12%,rgba(208,206,158,.08) 12.2% 12.5%,transparent 12.8% 20%),
-  linear-gradient(180deg,transparent 0 46%,rgba(5,32,29,.2) 100%) !important;
-}
-#scene.loc-reedlake:after{background:linear-gradient(180deg,rgba(255,224,166,.03),rgba(48,91,46,.12) 48%,rgba(7,35,27,.24))!important}
-#scene.loc-mountain:after{background:linear-gradient(180deg,rgba(126,173,191,.04),rgba(53,102,116,.10) 48%,rgba(12,45,54,.22))!important}
-#scene.loc-river:after{background:linear-gradient(180deg,rgba(140,166,179,.06),rgba(48,88,106,.12) 48%,rgba(12,39,52,.25))!important}
-</style>
-<style id="location-card-polish">
-#panelContent .item-card.selected-place{border-color:rgba(219,185,116,.72);background:linear-gradient(110deg,rgba(91,119,83,.2),rgba(25,43,37,.92));box-shadow:inset 0 0 0 1px rgba(219,185,116,.12),0 5px 18px #07130f55}
-#panelContent .item-card.selected-place button{opacity:.72;cursor:default}
-#panelContent .item-card .item-art svg{display:block;width:100%;height:100%;border-radius:10px}
-</style>
-<style id="hud-location-and-landscape-refinement">
-.current-location{display:inline-flex;align-items:center;max-width:46vw;margin-left:8px;padding:3px 8px;border:1px solid rgba(230,207,151,.34);border-radius:999px;background:rgba(7,27,27,.38);color:#f0dfb7;font-size:10px;font-weight:700;letter-spacing:.15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
-@media(orientation:landscape){.current-location{max-width:180px}}
-@media(max-width:390px){.current-location{max-width:112px;font-size:9px;margin-left:4px;padding:2px 6px}}
-/* Location-specific silhouettes add depth behind the water without extra draw calls. */
-#scene.loc-mountain:before{background:
- linear-gradient(137deg,transparent 0 17%,#526d70 17.2% 27%,transparent 27.2%),
- linear-gradient(43deg,transparent 0 42%,#6b8580 42.2% 55%,transparent 55.2%),
- linear-gradient(128deg,transparent 0 62%,#405f61 62.2% 74%,transparent 74.2%),
- linear-gradient(180deg,transparent 0 35%,rgba(16,55,59,.16) 36%,rgba(7,35,41,.3) 100%)!important}
-#scene.loc-river:before{background:
- linear-gradient(90deg,rgba(31,62,55,.64) 0 9%,transparent 27% 73%,rgba(31,62,55,.64) 91%),
- radial-gradient(ellipse at 12% 40%,rgba(39,75,54,.78) 0 9%,transparent 26%),
- radial-gradient(ellipse at 88% 37%,rgba(42,78,58,.72) 0 10%,transparent 27%),
- linear-gradient(180deg,transparent 0 40%,rgba(8,42,51,.26) 100%)!important}
-#scene.loc-forest:before{background:
- radial-gradient(ellipse at 4% 40%,#183e2b 0 7%,transparent 23%),
- radial-gradient(ellipse at 14% 35%,#31583a 0 8%,transparent 25%),
- radial-gradient(ellipse at 88% 37%,#244b31 0 9%,transparent 25%),
- radial-gradient(ellipse at 98% 43%,#183c2a 0 8%,transparent 22%),
- linear-gradient(180deg,transparent 0 45%,rgba(5,34,28,.25) 100%)!important}
-#scene.loc-canal:before{background:
- linear-gradient(90deg,rgba(44,65,39,.74) 0 7%,rgba(120,132,91,.34) 7.2% 13%,transparent 25% 75%,rgba(120,132,91,.34) 87% 92%,rgba(44,65,39,.74) 93%),
- repeating-linear-gradient(0deg,transparent 0 12%,rgba(215,213,169,.09) 12.2% 12.5%,transparent 12.8% 20%),
- linear-gradient(180deg,transparent 0 45%,rgba(5,32,29,.24) 100%)!important}
-#scene.loc-reedlake:before{background:
- repeating-linear-gradient(88deg,transparent 0 4.8%,rgba(190,191,119,.22) 5% 5.3%,transparent 5.5% 8.2%),
- radial-gradient(ellipse at 9% 46%,rgba(46,82,43,.72) 0 11%,transparent 28%),
- radial-gradient(ellipse at 91% 44%,rgba(42,78,42,.7) 0 12%,transparent 29%),
- linear-gradient(180deg,transparent 0 42%,rgba(4,32,29,.2) 100%)!important}
-</style>
