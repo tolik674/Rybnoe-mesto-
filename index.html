@@ -928,7 +928,7 @@ function makeLakeSurfaceTexture(){
 }
 const lakeSurfaceTexture=makeLakeSurfaceTexture();
 const lakeSurface=new THREE.Mesh(new THREE.PlaneGeometry(76,48),new THREE.MeshBasicMaterial({map:lakeSurfaceTexture,transparent:true,opacity:.72,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
-lakeSurface.rotation.x=-Math.PI/2;lakeSurface.position.set(0,-.028,-17);lakeSurface.renderOrder=1;scene.add(lakeSurface);
+lakeSurface.rotation.x=-Math.PI/2;lakeSurface.position.set(0,-.028,-17);lakeSurface.renderOrder=-1;scene.add(lakeSurface);
 
 // Detailed carbon spinning rod with cork handle, metal reel and individually modelled guides.
 const rod=new THREE.Group();
