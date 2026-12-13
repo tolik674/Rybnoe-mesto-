@@ -732,8 +732,9 @@ html:not(.game-fallback) #fishingRod,html:not(.game-fallback) #fishingLine,html:
 .catch-card{border-color:#e9d3a4!important;background:linear-gradient(155deg,#456a50,#1b3d35 60%,#102923)!important}
 @media(max-width:600px){
  .hud{padding:calc(env(safe-area-inset-top) + 7px) 9px calc(env(safe-area-inset-bottom) + 10px)!important}
- .top{gap:6px!important}
- .hud-left{gap:6px!important}
+ .top{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-areas:"left" "stats";row-gap:6px!important}
+ .hud-left{grid-area:left;gap:6px!important}
+ .stats{grid-area:stats;justify-content:flex-end!important}
  .float-level-badge{flex-basis:38px!important;width:38px!important;height:50px!important}
  .float-badge-art{font-size:26px!important}
  .float-level-badge b{top:19px!important;font-size:10px!important}
