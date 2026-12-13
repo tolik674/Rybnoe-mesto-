@@ -880,7 +880,7 @@ function resizeGame(){
  camera.updateProjectionMatrix();
  // На узком вертикальном экране уменьшаем удочку и опускаем её,
  // чтобы рукоять и вершинка целиком оставались в пределах кадра.
- rod.position.set(portrait?.38:1.05,portrait?-.92:-.5,portrait?5.65:5.35);
+ rod.position.set(portrait?.28:.35,portrait?-.92:-.5,portrait?5.65:5.35);
  rod.scale.setScalar(portrait?.46:.72);
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,portrait?1.35:1.5));
  renderer.setSize(w,h);
