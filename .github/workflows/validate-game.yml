@@ -46,6 +46,9 @@ jobs:
             'fightRunUntil',
             'DAILY_CHALLENGES',
             'function updateDailyChallenges',
+            'currentWeather',
+            'weatherLabel',
+            'inFishRun',
             'id="gauge"',
             'id="fishingOverlay"'
           ];
