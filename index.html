@@ -777,6 +777,112 @@ html:not(.game-fallback) #fishingRod,html:not(.game-fallback) #fishingLine,html:
 #scene.weather-rain::after{background:linear-gradient(180deg,rgba(37,58,67,.25),rgba(35,65,70,.12) 48%,rgba(4,28,35,.3)),repeating-linear-gradient(102deg,transparent 0 18px,rgba(220,239,242,.17) 19px 20px,transparent 21px 35px);background-size:100% 100%,100% 160px;animation:lakeRain .85s linear infinite}
 @keyframes lakeRain{from{background-position:0 0,0 0}to{background-position:0 0,-34px 160px}}
 </style>
+<style id="hd-responsive-overhaul">
+/* HD-ready responsive interface: independent layouts for portrait and landscape phones */
+:root{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px)}
+html,body{width:100%;height:100%;height:100dvh;min-height:100dvh;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{user-select:none;-webkit-user-select:none}
+button{font:inherit;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffe5a8;outline-offset:3px}
+#scene{position:fixed;inset:0;width:100%;height:100%;height:100dvh;overflow:hidden;background-position:center 52%;background-size:cover}
+#scene canvas{width:100%;height:100%;image-rendering:auto}
+.hud{position:fixed;inset:0;width:100%;height:100%;height:100dvh;min-height:0;padding:calc(var(--safe-top) + clamp(7px,1.8vh,18px)) calc(var(--safe-right) + clamp(8px,2vw,22px)) calc(var(--safe-bottom) + 10px) calc(var(--safe-left) + clamp(8px,2vw,22px));pointer-events:none}
+.hud button,.quick-gear button{pointer-events:auto}
+.top{width:100%;gap:clamp(6px,1.2vw,16px)}
+.hud-left{min-width:0;max-width:min(62vw,520px)}
+.player-progress{min-width:0;max-width:100%}
+.player-progress-head{gap:7px;flex-wrap:wrap}
+.current-location{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats{min-width:0}
+.tools{gap:clamp(5px,1vw,10px)}
+.menu-btn{width:clamp(42px,5.2vw,58px);height:clamp(42px,5.2vw,58px);display:grid;place-items:center;flex:0 0 auto}
+.menu-btn svg{width:72%;height:72%;shape-rendering:geometricPrecision}
+.quick-gear{max-width:calc(100vw - 20px);gap:clamp(5px,1vw,10px)}
+.quick-gear button{min-width:48px;min-height:48px}
+.bottom{width:min(100%,440px);max-width:calc(100vw - 24px);right:calc(var(--safe-right) + 14px);bottom:calc(var(--safe-bottom) + 12px)}
+.bottom .action{width:100%;min-height:54px;font-size:clamp(14px,1.7vw,18px);font-weight:800;letter-spacing:.15px}
+.hint{max-width:100%;font-size:clamp(11px,1.2vw,14px);line-height:1.35}
+.gauge{width:100%}
+#fishingRod{width:clamp(66px,9vw,112px)!important;max-height:78dvh;bottom:0!important}
+.modal,.catch-modal{padding:calc(var(--safe-top) + 8px) calc(var(--safe-right) + 8px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 8px)}
+.panel{width:min(620px,100%);max-height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 16px);overflow:hidden}
+.panel-content{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.tab,.item-card button,.catch-actions button,.close{min-height:42px}
+.item-card{gap:10px}
+.item-art svg,.fish-illustration{shape-rendering:geometricPrecision}
+.achievement-section{margin:14px 0 4px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px;color:#f4e5bf;font-size:13px;letter-spacing:.35px}
+.section-heading span{font-size:11px;color:#d7c18e}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.achievement-card{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #d9c18d38;border-radius:14px;background:linear-gradient(145deg,#25483dcc,#102d2be8);box-shadow:inset 0 1px #ffffff12}
+.achievement-card.unlocked{border-color:#d8b66e9c;background:linear-gradient(145deg,#53633dcc,#213e34ed)}
+.achievement-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:#071b1b88;font-size:19px}
+.achievement-info{min-width:0;flex:1;display:grid;gap:4px}
+.achievement-info b{font-size:11px;color:#fff0ce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.achievement-info small{font-size:9px;color:#c5d5c2;line-height:1.25}
+.achievement-track{height:5px;overflow:hidden;border-radius:8px;background:#071b1b}
+.achievement-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#9cba7b,#e8c77f)}
+.achievement-progress{font-variant-numeric:tabular-nums}
+.achievement-state{color:#e8d39e;font-size:16px;font-weight:900}
+@media(orientation:portrait){
+ .top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important}
+ .hud-left{width:min(66vw,430px);gap:7px}
+ .player-progress{width:min(48vw,245px)!important}
+ .stats{align-items:flex-end!important}
+ .tools{justify-content:flex-end}
+ .bottom{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--safe-bottom) + 12px);width:min(440px,calc(100vw - 28px))}
+ .quick-gear{left:50%!important;right:auto!important;top:auto!important;bottom:calc(var(--safe-bottom) + 91px)!important;transform:translateX(-50%)!important;flex-direction:row!important}
+ #fishingRod{width:clamp(62px,16vw,100px)!important;left:50%!important}
+ .modal{align-items:flex-end}
+ .panel{width:100%;max-height:min(82dvh,760px)}
+}
+@media(orientation:landscape){
+ .hud{padding-left:calc(var(--safe-left) + 14px);padding-right:calc(var(--safe-right) + 14px)}
+ .top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important}
+ .hud-left{width:auto;max-width:55vw}
+ .player-progress{width:min(260px,25vw)!important}
+ .stats{display:flex!important;flex-direction:column!important;align-items:flex-end!important}
+ .tools{position:fixed!important;left:calc(var(--safe-left) + 12px)!important;right:auto!important;bottom:calc(var(--safe-bottom) + 12px)!important;top:auto!important;display:flex!important;flex-direction:row!important}
+ .quick-gear{left:calc(var(--safe-left) + 12px)!important;top:38%!important;bottom:auto!important;transform:none!important;flex-direction:column!important}
+ .bottom{left:auto;right:calc(var(--safe-right) + 16px);bottom:calc(var(--safe-bottom) + 12px);width:min(360px,34vw);transform:none}
+ #fishingRod{width:clamp(58px,7vw,90px)!important;left:50%!important}
+ .modal{align-items:center}
+ .panel{width:min(720px,76vw);max-height:calc(100dvh - 20px)}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .hud{padding-top:calc(var(--safe-top) + 5px);padding-bottom:calc(var(--safe-bottom) + 5px)}
+ .float-level-badge{height:43px;width:34px;flex-basis:34px}
+ .float-badge-art{font-size:25px}
+ .float-level-badge b{top:15px;font-size:10px}
+ .player-progress{padding:4px 7px!important}
+ .player-progress-head{font-size:8px}
+ .xp-track{height:5px;margin-top:3px}
+ .xp-caption,.weather-label{font-size:8px}
+ .menu-btn{width:40px;height:40px}
+ .quick-gear button{width:46px!important;height:46px!important;min-height:46px;padding:5px}
+ .quick-gear svg{width:23px;height:23px}
+ .quick-gear span{font-size:7px}
+ .bottom{width:min(310px,31vw)}
+ .bottom .action{min-height:42px;padding:8px 12px;font-size:13px}
+ .hint{font-size:10px;margin-bottom:4px}
+ .gauge{height:12px;margin-bottom:5px}
+ #fishingRod{max-height:70dvh}
+}
+@media(max-width:390px) and (orientation:portrait){
+ .hud-left{width:67vw;gap:5px}
+ .float-level-badge{width:34px;height:48px;flex-basis:34px}
+ .float-badge-art{font-size:27px}
+ .float-level-badge b{top:17px;font-size:10px}
+ .player-progress{width:calc(67vw - 43px)!important;padding:5px 7px!important}
+ .player-progress-head{font-size:8px}
+ .wallet{padding:7px 8px!important;font-size:11px}
+ .menu-btn{width:38px;height:38px}
+ .achievement-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
 </head>
 <body>
 <div id="scene"></div>
@@ -1206,6 +1312,18 @@ function waterArt(name){
  else if(key.includes('Камышовое')){sky='#b8d0ce';far='#607b68';near='#294b38';water='#397b75';sun='#f0dca8'}
  return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'sky" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="#d4d5b6"/></linearGradient><linearGradient id="'+id+'water" x2="0" y2="1"><stop stop-color="'+water+'"/><stop offset="1" stop-color="#183f3b"/></linearGradient></defs><rect width="100" height="100" rx="13" fill="url(#'+id+'sky)"/><circle cx="75" cy="22" r="9" fill="'+sun+'" opacity=".9"/><path d="M0 54L18 28 33 48 49 21 72 52 86 34 100 50V70H0Z" fill="'+far+'"/><path d="M0 59Q18 50 35 60T70 58T100 57V100H0Z" fill="url(#'+id+'water)"/><path d="M0 68Q22 62 42 69T100 66M8 81q18-5 34 0m18-8q17-4 31 0" fill="none" stroke="#c5d9c1" stroke-width="1.5" opacity=".55"/><path d="M0 54L8 39 16 54 23 42 31 58M73 55l8-18 8 18 6-12 7 14" fill="'+near+'"/><path d="M0 91q24-8 47 0t53-1" fill="none" stroke="#a8c9b2" stroke-width="2" opacity=".45"/></svg>';
 }
+function renderAchievements(){
+ const trophies=(player.trophies||[]).length;
+ const goals=[
+  {name:'Первый улов',icon:'🎣',value:Number(player.caught||0),target:1,desc:'Поймайте первую рыбу'},
+  {name:'Опытный рыбак',icon:'🏅',value:Number(player.caught||0),target:25,desc:'Поймайте 25 рыб'},
+  {name:'Охотник за редкостями',icon:'💎',value:Number(player.rare||0),target:5,desc:'Поймайте 5 редких рыб'},
+  {name:'Тяжёлый трофей',icon:'⚖️',value:Number(player.biggest||0),target:5,desc:'Поймайте рыбу весом от 5 кг',format:v=>v.toFixed(2)+' кг'},
+  {name:'Меткий заброс',icon:'🌊',value:Number(player.stats?.casts||0),target:50,desc:'Сделайте 50 забросов'},
+  {name:'Хранитель трофеев',icon:'🐟',value:trophies,target:10,desc:'Соберите 10 чучел'}
+ ];
+ return '<section class="achievement-section"><div class="section-heading"><b>Достижения рыбака</b><span>'+goals.filter(g=>g.value>=g.target).length+'/'+goals.length+'</span></div><div class="achievement-grid">'+goals.map(g=>{const done=g.value>=g.target,pct=Math.min(100,Math.round(g.value/g.target*100));return '<article class="achievement-card '+(done?'unlocked':'')+'"><div class="achievement-icon">'+g.icon+'</div><div class="achievement-info"><b>'+g.name+'</b><small>'+g.desc+'</small><div class="achievement-track"><i style="width:'+pct+'%"></i></div><small class="achievement-progress">'+(g.format?g.format(g.value):Math.floor(g.value))+' / '+(g.format?g.format(g.target):g.target)+(done?' · Получено':'')+'</small></div><span class="achievement-state">'+(done?'✓':'·')+'</span></article>'}).join('')+'</div></section>';
+}
 function renderPanel(){
  const names={bag:'Рюкзак рыбака',shop:'Магазин снастей',fish:'Энциклопедия рыб',profile:'Профиль и статистика',gear:'Экипировка',history:'История улова',places:'Выбор водоёма'};
  panelTitle.textContent=names[panelMode]||'Рыбное место';
@@ -1216,7 +1334,7 @@ function renderPanel(){
  if(panelMode==='places'){const places=[['Камышовое озеро',1,'Тихий водоём среди густого камыша, с деревянным мостиком и отражениями леса. Карась, плотва, окунь, лещ, карп, линь и щука.'],['Горная река',10,'Холодная быстрая вода среди скал: форель, голец, хариус и таймень.'],['Большая река',15,'Широкие глубокие плёсы и сильное течение: язь, жерех, судак, осётр и белуга.'],['Лесное озеро',5,'Затенённый лесной водоём с тихими заводями: краснопёрка, ротан и золотой карась.'],['Старый канал',12,'Заросшие берега, коряги и глубокие ямы: угорь и налим.']];panelContent.innerHTML='<div class="gear-summary"><b>Выберите место рыбалки</b><br>Новые водоёмы открываются с ростом уровня. Рыба и уловы зависят от выбранного места.</div>'+places.map(([name,level,desc])=>'<div class="item-card '+(player.location===name?'selected-place':'')+'"><div class="item-art">'+waterArt(name)+'</div><div><b>'+name+(player.location===name?' • выбрано':'')+'</b><small>'+desc+'<br>Доступ с '+level+' уровня</small></div><button data-place="'+name+'" '+(player.level<level||player.location===name?'disabled':'')+'>'+(player.location===name?'Выбрано':player.level<level?'Ур. '+level:'Выбрать')+'</button></div>').join('');panelContent.querySelectorAll('[data-place]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.place;const req=places.find(x=>x[0]===name);if(!req||player.level<req[1])return;player.location=name;saveGame();renderPanel();hint.textContent='Вы выбрали водоём: '+name+'.'}));return}
   if(panelMode==='fish'){panelContent.innerHTML=FISH_DB.map(f=>fishCard(f,player.fish.includes(f[0]))).join('');return}
  if(panelMode==='history'){const rows=(player.history||[]).map((h,i)=>'<div class="item-card"><div class="item-art">'+fishIllustration(h.name)+'</div><div><b>'+h.name+'</b><small>'+Number(h.weight).toFixed(2)+' кг • '+(h.date||'Дата неизвестна')+'</small></div><span class="slot-label">№'+(i+1)+'</span></div>').join('');panelContent.innerHTML='<div class="gear-summary"><b>Последние уловы</b><br>Здесь сохраняются последние 30 пойманных рыб.</div>'+(rows||'<div class="gear-summary">Пока уловов нет. Первый улов появится здесь после рыбалки.</div>');return}
- if(panelMode==='profile'){const trophies=player.trophies||[];const trophyCards=trophies.map((t,i)=>'<div class="item-card trophy-card"><div class="item-art">'+fishIllustration(t.name)+'</div><div><b>'+t.name+'</b><small>'+t.rarity+' • '+Number(t.weight).toFixed(2)+' кг • '+(t.date||'')+'</small></div><span class="slot-label">Чучело №'+(i+1)+'</span></div>').join('');panelContent.innerHTML='<div class="profile-grid"><div class="statbox"><b>'+player.level+'</b><small>Уровень</small></div><div class="statbox"><b>'+player.xp+'/'+(player.level*100)+'</b><small>Опыт</small></div><div class="statbox"><b>'+player.caught+'</b><small>Поймано рыб</small></div><div class="statbox"><b>'+player.biggest.toFixed(2)+' кг</b><small>Рекордный улов</small></div><div class="statbox"><b>'+player.rare+'</b><small>Редких и выше</small></div><div class="statbox"><b>'+player.stats.casts+'</b><small>Забросов</small></div><div class="statbox"><b>'+player.stats.bites+'</b><small>Поклёвок</small></div><div class="statbox"><b>'+player.stats.misses+'</b><small>Неудач</small></div></div><div class="gear-summary" style="margin-top:12px"><b>Коллекция чучел · '+trophies.length+'</b><br>Трофеи сохраняются в профиле игрока.</div>'+(trophyCards||'<div class="gear-summary">Пока нет чучел. Выберите «Сделать чучело» после поимки рыбы.</div>')+dailyChallengeHtml();panelContent.querySelectorAll('[data-claim-daily]').forEach(b=>b.addEventListener('click',()=>claimDailyChallenge(b.dataset.claimDaily)));return}
+ if(panelMode==='profile'){const trophies=player.trophies||[];const trophyCards=trophies.map((t,i)=>'<div class="item-card trophy-card"><div class="item-art">'+fishIllustration(t.name)+'</div><div><b>'+t.name+'</b><small>'+t.rarity+' • '+Number(t.weight).toFixed(2)+' кг • '+(t.date||'')+'</small></div><span class="slot-label">Чучело №'+(i+1)+'</span></div>').join('');panelContent.innerHTML='<div class="profile-grid"><div class="statbox"><b>'+player.level+'</b><small>Уровень</small></div><div class="statbox"><b>'+player.xp+'/'+(player.level*100)+'</b><small>Опыт</small></div><div class="statbox"><b>'+player.caught+'</b><small>Поймано рыб</small></div><div class="statbox"><b>'+player.biggest.toFixed(2)+' кг</b><small>Рекордный улов</small></div><div class="statbox"><b>'+player.rare+'</b><small>Редких и выше</small></div><div class="statbox"><b>'+player.stats.casts+'</b><small>Забросов</small></div><div class="statbox"><b>'+player.stats.bites+'</b><small>Поклёвок</small></div><div class="statbox"><b>'+player.stats.misses+'</b><small>Неудач</small></div></div><div class="gear-summary" style="margin-top:12px"><b>Коллекция чучел · '+trophies.length+'</b><br>Трофеи сохраняются в профиле игрока.</div>'+(trophyCards||'<div class="gear-summary">Пока нет чучел. Выберите «Сделать чучело» после поимки рыбы.</div>')+renderAchievements()+dailyChallengeHtml();panelContent.querySelectorAll('[data-claim-daily]').forEach(b=>b.addEventListener('click',()=>claimDailyChallenge(b.dataset.claimDaily)));return}
  if(panelMode==='gear'){
  const slots=[['rod','Удилище'],['sea','Морское удилище'],['reel','Катушка'],['line','Леска'],['hook','Крючок'],['float','Поплавок'],['bait','Наживка'],['net','Сачок'],['lure','Приманка']];
  const equipped=slots.filter(([key])=>player.equipped[key]);
